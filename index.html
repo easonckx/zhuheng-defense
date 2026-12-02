@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102e3b">
+<title>铸衡智策 · 新文科实践创新大赛决赛答辩</title>
+<link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="cover.css">
+</head>
+<body>
+<main class="deck-viewport"><div class="deck-stage">
+<section class="slide active" aria-labelledby="project">
+<header><div class="identity"><img class="contest" src="assets/competition.png" alt="大学生新文科实践创新大赛"><i></i><img class="university" src="assets/university.png" alt="对外经济贸易大学"></div><p class="edition"><b>2026</b><span>全国决赛答辩</span></p></header>
+<div class="hero">
+<div class="intro">
+<p class="team"><i></i>智启新程实践队</p>
+<h1 id="project">铸衡智策</h1>
+<p class="subtitle">数智赋能制造业转型的<br>专家综合决策与多智能体推演系统</p>
+<dl><div><dt>参赛组别</dt><dd>经管法</dd></div><div><dt>指导老师</dt><dd>柴佳琪</dd></div></dl>
+</div>
+<figure class="atlas" aria-label="实践路线示意，从北京到哈尔滨，两幅地图分别展示当地市辖区">
+<div class="grid"></div>
+<svg class="route" viewBox="0 0 860 572" aria-hidden="true">
+<path class="guide" d="M230 387 C365 390 425 335 464 260 S533 157 624 144"/>
+<path class="travel" pathLength="1" d="M230 387 C365 390 425 335 464 260 S533 157 624 144"/>
+</svg>
+<div class="city harbin"><img src="assets/hrb.svg" alt=""><div class="label"><span>HARBIN</span><b>哈尔滨</b></div></div>
+<div class="city beijing"><img src="assets/bj.svg" alt=""><div class="label"><span>BEIJING</span><b>北京</b></div></div>
+</figure>
+</div>
+<footer><div class="foot-head"><h2>团队实践成果</h2><span></span></div>
+<div class="achievements">
+<section><h3>竞赛与荣誉</h3><ul><li>“挑战杯”东北振兴产业升级专项赛<br><strong>学校推荐作品</strong></li><li>“千村千企千红”社会实践<strong>铜奖作品</strong></li></ul></section>
+<section><h3>专项与案例</h3><ul><li>全国暑期大学生“三下乡”社会实践<br><strong>“财经报国”专项团队</strong></li><li>2026 年“小我融入大我，青春献给祖国”<br>高校师生主题社会实践<strong>优秀案例</strong></li></ul></section>
+<section><h3>媒体报道</h3><ul><li><strong class="press">CHINA DAILY</strong><br>中国日报报道团队</li><li><strong>齐鲁晚报</strong>报道团队</li></ul></section>
+</div></footer>
+</section></div></main>
+<script>
+const stage = document.querySelector('.deck-stage');
+function fit() {
+  const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const x = (innerWidth - 1920 * scale) / 2;
+  const y = (innerHeight - 1080 * scale) / 2;
+  stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+}
+fit();
+addEventListener('resize', fit);
+</script>
+</body>
+</html>
+
