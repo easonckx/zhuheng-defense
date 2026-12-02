@@ -1,36 +1,72 @@
-:root{--stage-bg:#102731;--slide-bg:#f9f8f2;--ink:#102f3d;--muted:#4c626a;--aqua:#08796e}
-*{box-sizing:border-box}
-body{color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
-h1,h2,h3,figure,p,dl,dd,ul{margin:0}
-header{height:131px;margin:0 94px;display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #b7c7c6;position:relative;z-index:2}
-.identity,.edition,.team,.foot-head,dl,dl div{display:flex;align-items:center}
-.identity{gap:30px}.contest{width:344px}.university{width:265px}.identity i{width:1px;height:42px;background:#aab8b8}
-.edition{gap:20px;color:#31515a;font-size:24px;letter-spacing:2px}
-.edition b{font:500 28px/1 Georgia,serif;letter-spacing:2px;border-right:1px solid #9daead;padding-right:20px}
-.hero{position:relative;height:620px}.intro{position:absolute;left:94px;top:67px;z-index:1}
-.team{gap:16px;color:var(--aqua);font-size:26px;font-weight:650;letter-spacing:3px}
-.team i{display:block;width:56px;height:3px;background:var(--aqua)}
-h1{font:900 158px/1.24 "Noto Serif SC","STZhongsong","Songti SC","SimSun",serif;letter-spacing:5px;margin:14px 0 8px -5px}
-.subtitle{font-size:43px;line-height:1.48;font-weight:540;letter-spacing:1px}
-dl{gap:45px;margin-top:48px}dl div{gap:14px}dt{font-size:23px;color:var(--muted)}dd{font-size:27px;font-weight:700}
-.atlas{position:absolute;right:60px;top:2px;width:860px;height:572px}
-.grid{position:absolute;inset:0;background-image:linear-gradient(#97b2b13d 1px,transparent 1px),linear-gradient(90deg,#97b2b13d 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000 6%,#0009 41%,transparent 74%)}
-.route{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:2.6px}
-.guide{stroke:#b7ccca;stroke-dasharray:3 7}.travel{stroke:#14867e;stroke-dasharray:1;animation:draw 1.25s .12s both ease-out}
-.city{position:absolute}.city img{height:100%;width:100%;filter:drop-shadow(0 11px 9px #254b4c26)}
-.harbin{width:400px;height:275px;left:437px;top:24px}.beijing{width:407px;height:287px;left:34px;top:253px}
-.label{position:absolute;display:flex;flex-direction:column;gap:2px;color:#143c48}
-.label span{font:600 17px/1.2 "Segoe UI",sans-serif;letter-spacing:3px;color:#376868}
-.label b{font-size:38px;line-height:1.3;letter-spacing:2px}
-.harbin .label{left:247px;top:234px}.beijing .label{left:277px;top:192px}
-footer{background:#123743;color:#fff;height:329px;padding:31px 94px 24px}
-.foot-head{gap:26px;margin-bottom:22px}.foot-head h2{font-size:26px;font-weight:600;letter-spacing:3px}.foot-head span{height:1px;background:#56737b;flex:1}
-.achievements{display:grid;grid-template-columns:1fr 1.16fr .87fr;gap:42px}
-.achievements section+section{border-left:1px solid #466672;padding-left:42px}
-.achievements h3{font-size:22px;color:#a3e1d1;font-weight:600;letter-spacing:2px;margin-bottom:13px}
-ul{list-style:none;padding:0}li{position:relative;font-size:25px;line-height:1.42;padding-left:16px;color:#eaf2f2}li+li{margin-top:10px}li:before{content:"";position:absolute;width:4px;height:4px;background:#a5d8c9;left:0;top:16px}strong{color:#fff;font-weight:650}.press{font:700 29px Georgia,serif}
-.intro,.city{animation:arrive .7s both}.harbin{animation-delay:.16s}
-@keyframes arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.travel,.intro,.city{animation:none}}
-.deck-stage{transition:none!important}
+@font-face {
+  font-family: "Smiley Sans";
+  src: url("assets/smiley-sans.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --stage-bg: #172533;
+  --slide-bg: #fff;
+  --deep: #102a48;
+  --ink: #172533;
+  --blue: #134cd3;
+  --orange: #ff9e50;
+  --line: #cdd4dc;
+  --display: "Smiley Sans", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+}
+* { box-sizing: border-box }
+body { color: var(--ink); font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif }
+h1,h2,h3,figure,p,dl,dd,ul { margin: 0 }
+header,.identity,.edition,.team,dl,dl div,.foot-head,.atlas,.city,figcaption,#next-photo { display: flex; align-items: center }
+header { height: 114px; padding: 0 86px; justify-content: space-between; border-bottom: 1px solid var(--line) }
+.identity { gap: 30px }
+.contest { width: 344px }
+.university { width: 265px }
+.identity i { height: 40px; width: 1px; background: var(--line) }
+.edition { gap: 18px; color: var(--deep); font-size: 25px }
+.edition b { border-right: 1px solid var(--line); padding-right: 18px; font: 400 30px var(--display); color: var(--blue) }
+.hero { height: 620px; display: grid; grid-template-columns: 46% 54% }
+.intro { padding: 56px 34px 50px 86px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; color: white; background: var(--deep) }
+.team { gap: 18px; color: #dae6f3; font-size: 26px; letter-spacing: .07em }
+.team i { height: 3px; width: 42px; background: var(--orange) }
+h1 { margin: 21px 0 20px -6px; font: 400 164px/1.12 var(--display); white-space: nowrap }
+h1 span { color: var(--orange) }
+.subtitle { color: #f0f4f9; font-size: 38px; line-height: 1.48 }
+dl { margin-top: 50px; gap: 40px }
+dl div { gap: 12px }
+dt { font-size: 22px; color: #bccddd }
+dd { font-size: 25px; font-weight: 600 }
+.field { min-width: 0; display: grid; grid-template-rows: 455px 165px }
+.field-photo { position: relative; overflow: hidden; background: #344652 }
+.field-photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 53%; transition: opacity .42s ease-out }
+.field-photo img.alternate { opacity: 0 }
+figcaption { position: absolute; right: 0; bottom: 0; min-height: 49px; background: #112435ed; color: #fff; font-size: 21px; padding-left: 21px; gap: 22px }
+#next-photo { gap: 14px; align-self: stretch; border: 0; border-left: 1px solid #61707f; background: transparent; color: white; padding: 0 17px; font: inherit; cursor: pointer }
+#next-photo:hover { background: var(--blue) }
+#next-photo:focus-visible { outline: 3px solid var(--orange); outline-offset: -4px }
+#photo-count { font: 500 17px/1 "Segoe UI",sans-serif; font-variant-numeric: tabular-nums }
+.atlas { background: #eef3f9; padding: 0 50px; justify-content: space-between; gap: 16px }
+.city { gap: 10px }
+.city img { width: 188px; height: 158px; object-fit: contain }
+.city b,.city small { display: block; white-space: nowrap }
+.city b { color: var(--deep); font: 400 42px/1.2 var(--display) }
+.city small { margin-top: 4px; color: #486382; font-size: 16px; letter-spacing: .12em }
+.connection { flex: 1; height: 2px; background: #bacbe0; position: relative }
+.connection i { display: block; width: 100%; height: 100%; background: var(--blue); transform-origin: left; animation: trace 1s ease-out both }
+.connection:after { content: ""; position: absolute; width: 8px; height: 8px; border-right: 2px solid var(--blue); border-top: 2px solid var(--blue); right: 0; top: -4px; transform: rotate(45deg) }
+footer { height: 346px; padding: 31px 86px 24px; background: #fff }
+.foot-head { gap: 27px; margin-bottom: 18px }
+.foot-head h2 { font: 400 43px/1.2 var(--display) }
+.foot-head span { height: 1px; flex: 1; background: var(--line) }
+.achievements { display: grid; grid-template-columns: 1.02fr 1.13fr .85fr; gap: 35px }
+.achievements section + section { padding-left: 38px; border-left: 1px solid var(--line) }
+.achievements h3 { margin-bottom: 10px; color: var(--blue); font-size: 23px; font-weight: 600 }
+ul { list-style: none; padding: 0 }
+li { margin-top: 8px; color: #3a4b5c; font-size: 25px; line-height: 1.38 }
+strong { color: var(--ink); font-weight: 650 }
+.press { font: 700 28px/1 Georgia,serif; color: var(--deep) }
+.deck-stage { transition: none!important }
+@keyframes trace { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@media (prefers-reduced-motion: reduce) {
+  .connection i { animation: none }
+  .field-photo img { transition: none!important }
+}

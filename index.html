@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102e3b">
+<meta name="theme-color" content="#102a48">
 <title>铸衡智策 · 新文科实践创新大赛决赛答辩</title>
 <link rel="stylesheet" href="stage.css">
-<link rel="stylesheet" href="cover.css">
+<link rel="preload" href="assets/smiley-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="cover.css?v=field">
 </head>
 <body>
 <main class="deck-viewport"><div class="deck-stage">
@@ -15,19 +16,24 @@
 <div class="hero">
 <div class="intro">
 <p class="team"><i></i>智启新程实践队</p>
-<h1 id="project">铸衡智策</h1>
+<h1 id="project">铸衡<span>智策</span></h1>
 <p class="subtitle">数智赋能制造业转型的<br>专家综合决策与多智能体推演系统</p>
 <dl><div><dt>参赛组别</dt><dd>经管法</dd></div><div><dt>指导老师</dt><dd>柴佳琪</dd></div></dl>
 </div>
-<figure class="atlas" aria-label="实践路线示意，从北京到哈尔滨，两幅地图分别展示当地市辖区">
-<div class="grid"></div>
-<svg class="route" viewBox="0 0 860 572" aria-hidden="true">
-<path class="guide" d="M230 387 C365 390 425 335 464 260 S533 157 624 144"/>
-<path class="travel" pathLength="1" d="M230 387 C365 390 425 335 464 260 S533 157 624 144"/>
-</svg>
-<div class="city harbin"><img src="assets/hrb.svg" alt=""><div class="label"><span>HARBIN</span><b>哈尔滨</b></div></div>
-<div class="city beijing"><img src="assets/bj.svg" alt=""><div class="label"><span>BEIJING</span><b>北京</b></div></div>
-</figure>
+<div class="field">
+  <figure class="field-photo">
+    <img src="assets/assembly.webp" alt="车身沿汽车总装生产线排列">
+    <img src="assets/walk.webp" alt="实践队员戴着安全帽走访生产车间" class="alternate" aria-hidden="true">
+    <figcaption><span id="photo-caption" aria-live="polite">汽车总装生产线</span>
+      <button type="button" id="next-photo" aria-label="切换现场照片"><span id="photo-count">01 / 02</span><span aria-hidden="true">→</span></button>
+    </figcaption>
+  </figure>
+  <figure class="atlas" aria-label="实践路线：北京到哈尔滨">
+    <div class="city"><img src="assets/bj.svg" alt="北京市辖区地图"><div><b>北京</b><small>BEIJING</small></div></div>
+    <div class="connection" aria-hidden="true"><i></i></div>
+    <div class="city"><img src="assets/hrb.svg" alt="哈尔滨市辖区地图"><div><b>哈尔滨</b><small>HARBIN</small></div></div>
+  </figure>
+</div>
 </div>
 <footer><div class="foot-head"><h2>团队实践成果</h2><span></span></div>
 <div class="achievements">
@@ -46,6 +52,19 @@ function fit() {
 }
 fit();
 addEventListener('resize', fit);
+
+const photos = document.querySelectorAll('.field-photo img');
+const captions = ['汽车总装生产线', '实践队走访生产车间'];
+let photoIndex = 0;
+document.querySelector('#next-photo').addEventListener('click', () => {
+  photoIndex = 1 - photoIndex;
+  photos.forEach((photo, i) => {
+    photo.classList.toggle('alternate', i !== photoIndex);
+    photo.setAttribute('aria-hidden', String(i !== photoIndex));
+  });
+  document.querySelector('#photo-caption').textContent = captions[photoIndex];
+  document.querySelector('#photo-count').textContent = photoIndex ? '02 / 02' : '01 / 02';
+});
 </script>
 </body>
 </html>
