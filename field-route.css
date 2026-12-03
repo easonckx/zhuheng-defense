@@ -10,16 +10,15 @@
 .route-atlas {display:flex;flex-direction:column;min-height:0;gap:10px}
 .route-title {display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .route-title h3 {font:400 37px/1.3 var(--display)}.route-title>span{font-size:21px;color:#526875}
-.route-boards {display:grid;grid-template-columns:1.53fr 1fr;gap:15px;flex:1;min-height:150px;max-height:385px}
+.route-boards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;flex:1;min-height:150px;max-height:385px}
 .route-board {position:relative;min-width:0;min-height:0;background:#eaf0ed;border-radius:6px;overflow:hidden}
 .route-board+ .route-board {background:#e8eef2}
 .route-board h4 {position:absolute;top:9px;left:16px;margin:0;z-index:1;font:400 28px/1.2 var(--display);color:#204754}
-.route-board svg {width:100%;height:100%;display:block;padding:25px 8px 0}
-.route-district {font:15px "Microsoft YaHei",sans-serif;fill:#445f64;paint-order:stroke;stroke:#e4ede6;stroke-width:3px}
+.route-board svg {width:100%;height:100%;display:block;padding:6px 5px 0}
 .map-visit{visibility:hidden}.map-visit.visible {visibility:visible}
 .map-visit.visible .map-pin {animation:map-arrive .35s ease-out backwards;animation-delay:var(--lag)}
 @keyframes map-arrive {from{opacity:0;transform:translateY(-11px)}to{opacity:1;transform:none}}
-.pin-foot {fill:#134c46}.pin-line {fill:none;stroke:#30575d;stroke-width:1.8}
+.pin-foot {fill:#134c46}.pin-line {fill:none;stroke:#30575d;stroke-width:1.15}
 .pin-head{fill:#1e5351;stroke:#fff;stroke-width:1.5}.selected .pin-head {fill:#854325}
 .pin-number {font:bold 12px "Segoe UI",sans-serif;fill:white}
 .visit-index {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 8px}
@@ -38,7 +37,7 @@
  .route-duration>div{font-size:15px}.route-duration small{font-size:13px}
  .route-title h3{font-size:21px}.route-title>span{font-size:12px}
  .route-boards {display:flex;flex-direction:column;gap:6px;min-height:0;max-height:none}
- .route-board {height:178px}.route-board+ .route-board{height:136px}
+ .route-board {height:clamp(200px,57vw,285px)}
  .route-board h4{font-size:17px;top:6px;left:8px}.route-board svg{padding:4px}
  .visit-index {grid-template-columns:repeat(2,minmax(0,1fr))}
  .visit-index button{font-size:15px;padding:6px 0}.visit-index button span{font-size:13px}

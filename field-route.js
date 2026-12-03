@@ -31,34 +31,47 @@ const fieldRoute = (() => {
     entries.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
     markers.forEach((el,i)=>el.classList.toggle('selected',i===index));
   }
+  // Only the number is offset. The small dot marks the visit on the city surface.
+  const numberPositions = [
+    [[149,217],[182,139],[150,147],[270,205],[209,148],[248,230],[148,173],
+     [202,253],[231,259],[129,196],[246,181],[167,242],[233,155]],
+    [[146,111],[114,152],[83,100]]
+  ];
   function buildBoard(city,cityIndex) {
-    const card=document.createElement('section');card.className='route-board';card.dataset.city=city.key;
-    const heading=document.createElement('h4');heading.textContent=cityIndex?'哈尔滨':'北京';card.append(heading);
-    const svg=svgElement(card,'svg',{viewBox: cityIndex?'622 18 372 334':'25 18 604 334',role:'img','aria-label':heading.textContent+'城区实践分布'});
-    const palette=colorPalettes[cityIndex];
-    for(let depth=13;depth>=1;depth-=3)svgElement(svg,'path',{d:city.outline,fill:cityIndex?'#76929f':'#6b918a',transform:'translate(0 '+depth+')'});
-    city.parts.forEach((part,i)=>svgElement(svg,'path',{d:part.d,fill:palette[i%palette.length],stroke:'#f6f8f2','stroke-width':1.3,'stroke-linejoin':'round'}));
-    const districts=city.labels;
-    districts.forEach(([x,y,name])=>svgElement(svg,'text',{x,y,class:'route-district','text-anchor':'middle'}).textContent=name);
-    // The foot of each pin stays at its projected position. Displace only the number to keep nearby visits legible.
-    const offsets=[[0,-20],[-7,-25],[-23,-18],[0,-18],[-5,-15],[5,-32],[0,-46],[-14,8],[23,-8],[-13,-25],[12,-32],[-10,15],[10,-22],[-38,-24],[1,27],[32,-36]];
-    const occupied = [];
-    fieldGeography.points.forEach(([x,y],i)=>{
-      if((i>=13)!==Boolean(cityIndex))return;
-      const [idealX,idealY]=offsets[i];
-      const candidates=[[idealX,idealY]];
-      for(const length of [24,36,48,60]){
-        for(let angle=0;angle<Math.PI*2;angle+=Math.PI/6)candidates.push([length*Math.cos(angle),length*Math.sin(angle)]);
-      }
-      const [dx,dy]=candidates.find(([a,b])=>occupied.every(([u,v])=>Math.hypot(x+a-u,y+b-v)>25)) || offsets[i];
-      occupied.push([x+dx,y+dy]);
-      const g=svgElement(svg,'g',{class:'map-visit',transform:'translate('+x+' '+y+')','aria-hidden':'true'});
-      const pin=svgElement(g,'g',{class:'map-pin'});
-      svgElement(pin,'circle',{r:3.2,class:'pin-foot'});
-      svgElement(pin,'path',{d:'M0 0l'+dx+' '+dy,class:'pin-line'});
-      svgElement(pin,'circle',{cx:dx,cy:dy,r:10.5,class:'pin-head'});
-      svgElement(pin,'text',{x:dx,y:dy+4.5,'text-anchor':'middle',class:'pin-number'}).textContent=i+1;
-      markers[i]=g;
+    const card = document.createElement('section');
+    card.className = 'route-board';
+    card.dataset.city = city.key;
+    const heading = document.createElement('h4');
+    heading.textContent = cityIndex ? '哈尔滨' : '北京';
+    card.append(heading);
+
+    const svg = svgElement(card,'svg',{
+      viewBox:'0 0 420 300', role:'img',
+      'aria-label':heading.textContent+'完整市域及实践地点分布'
+    });
+    const palette = colorPalettes[cityIndex];
+    const edge = cityIndex ? '#7895ac' : '#71988f';
+    for (let depth=4; depth>=0; depth--) {
+      svgElement(svg,'path',{d:city.outline,fill:edge,transform:'translate(0 '+depth+')'});
+    }
+    city.parts.forEach((part,i) => {
+      const district = svgElement(svg,'path',{
+        d:part.d,fill:palette[i%palette.length],stroke:'#f6f8f2',
+        'stroke-width':0.65,'stroke-linejoin':'round'
+      });
+      svgElement(district,'title',{}).textContent = part.name;
+    });
+    const first = markers.length;
+    city.points.forEach(([x,y],localIndex) => {
+      const i = first + localIndex;
+      const [labelX,labelY] = numberPositions[cityIndex][localIndex];
+      const g = svgElement(svg,'g',{class:'map-visit','aria-hidden':'true'});
+      const pin = svgElement(g,'g',{class:'map-pin'});
+      svgElement(pin,'path',{d:'M'+x+' '+y+' L'+labelX+' '+labelY,class:'pin-line'});
+      svgElement(pin,'circle',{cx:x,cy:y,r:2,class:'pin-foot'});
+      svgElement(pin,'circle',{cx:labelX,cy:labelY,r:9.5,class:'pin-head'});
+      svgElement(pin,'text',{x:labelX,y:labelY+4,'text-anchor':'middle',class:'pin-number'}).textContent = i+1;
+      markers.push(g);
     });
     document.querySelector('.route-boards').append(card);
   }
