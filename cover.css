@@ -97,7 +97,8 @@ dl { margin-top: 0 }
   position: absolute;
   inset: 0 0 auto;
   z-index: 5;
-  background: white;
+  background: #f5f4ef;
+  border-bottom: 0;
   gap: 46px;
 }
 .deck-header .identity, .deck-header .brand-pair { flex: none }
@@ -123,7 +124,7 @@ dl { margin-top: 0 }
 .chapters a:hover, .chapters a[aria-current] { color: var(--blue); border-color: var(--blue) }
 .chapters a:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px }
 /* Auditorium edition, measured on the 1920 × 1080 presentation canvas. */
-.chapters a {font-size:32px}
+.chapters a {font-size:29px;font-weight:500}
 .hero {height:584px}
 .intro {width:55%;padding:24px 30px 24px 74px}
 .team {font-size:34px;color:#fff}

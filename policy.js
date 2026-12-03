@@ -66,11 +66,10 @@ const policyDeck = (() => {
       paper('walk','资金有限，制造企业该先改哪个环节？','企业决策 · 智启新程实践队走访','改造会怎样影响订单交付、现金周转和市场回报？',true);
       $('#paper-title').replaceChildren('资金有限，',document.createElement('br'),'制造企业该先改哪个环节？');
     }else if(n>=2)showDoc(n-2);
-    $('#step-back').hidden=!active;
   }
   function move(dir){if(!active||dialog.open)return false;const n=step+dir;if(n<0||n>10)return false;paint(n,true);return true}
   function enter(){active=true;paint(0)}
-  function close(){active=false;clearFly();$('#step-back').hidden=true;if(dialog.open)dialog.close()}
+  function close(){active=false;clearFly();if(dialog.open)dialog.close()}
   let printAt=0;addEventListener('beforeprint',()=>{printAt=step;paint(10)});addEventListener('afterprint',()=>paint(printAt));
   return {enter,close,move,end:()=>paint(10)};
 })();

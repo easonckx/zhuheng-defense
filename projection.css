@@ -1,9 +1,11 @@
-.present-tools {display:flex;gap:10px;align-items:center}
-.present-tools button {font:32px/1 system-ui;color:#183955;background:transparent;border:1px solid #bec9d3;border-radius:5px;min-width:52px;height:50px;cursor:pointer}
-.present-tools button:focus-visible {outline:3px solid var(--orange)}
 .story .cell:disabled {pointer-events:none}
 .story-foot {height:auto;bottom:17px}
-.deck-header {padding-inline:52px;gap:24px}
+.deck-header {padding-inline:52px;gap:24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+.deck-header .chapters {justify-self:center}
+.deck-header .brand-pair {justify-self:end}
+.deck-header img {mix-blend-mode:multiply}
+.hall::before {content:"";position:absolute;inset:0 0 auto;height:64px;background:linear-gradient(#f5f4ef,rgba(245,244,239,.30) 42%,transparent)}
+
 .subtitle {line-height:1.46}
 .achievements li {line-height:1.55;margin:11px 0}
 .achievements h3 {margin-bottom:12px}
@@ -27,12 +29,14 @@
 }
 @media screen and (orientation:portrait) {
  .deck-stage>.slide {padding-top:64px;overflow-y:auto;overscroll-behavior:contain}
- .deck-header {height:64px;padding:0 12px;gap:9px}
+ .deck-header {height:64px;display:flex;padding:0 10px;gap:6px}
  .deck-header .identity {gap:0}.identity .contest,.identity i {display:none}
  .identity .university {width:clamp(70px,19vw,145px)}
- .brand-pair {display:none}
+ .brand-pair {display:flex;gap:4px}
+ .brand-pair img {height:clamp(21px,5.5vw,37px)}
+ .brand-pair img:last-child {height:clamp(24px,6vw,41px)}
+ .hall::before {height:34px}
  .chapters {margin-left:auto;gap:6px}.chapters a {font-size:16px;padding:11px 3px}
- .present-tools {gap:3px}.present-tools button {font-size:22px;min-width:38px;height:42px}
  .hero {height:auto;min-height:58svh;display:flex;flex-direction:column;justify-content:space-between}
  .intro {width:100%;height:auto;padding:35px 22px 24px}
  .team {font-size:19px}.team i {width:22px}
@@ -68,13 +72,13 @@
  .cell img {display:none}.cities {gap:7px}.story-foot {position:static;margin-top:20px}
  .story:not(.docked) .story-foot {display:none}
 }
-@media print {.present-tools {display:none}.deck-stage {width:auto!important;height:auto!important}}
+@media print {.deck-stage {width:auto!important;height:auto!important}}
 /* The same three inks follow each chain from its heading to its policies. */
-.policy {background:#f4f3ef}
+.policy {background:#f5f4ef}
 .chain-head strong:nth-child(2),.policy-row:not(:last-child) .cell:nth-child(2){--ink-chain:#193f79;--wash:#e6edf5}
 .chain-head strong:nth-child(3),.policy-row:not(:last-child) .cell:nth-child(3){--ink-chain:#216054;--wash:#e4eee8}
 .chain-head strong:nth-child(4),.policy-row:not(:last-child) .cell:nth-child(4){--ink-chain:#805325;--wash:#f3ebdc}
-.chain-head strong {display:flex;align-items:center;gap:.35em;padding:.37em .45em;background:var(--ink-chain);color:#fff;border:0;border-radius:4px;line-height:1.18}
+.chain-head strong {display:flex;align-items:center;gap:.35em;padding:.37em .45em;background:transparent;color:var(--ink-chain);border:0;border-bottom:2px solid var(--ink-chain);line-height:1.18}
 .chain-head svg {width:.8em;height:.8em;flex:none;opacity:.88}
 .policy-row {border:0}
 .cell {background:var(--wash,#e4e7ea);color:var(--ink-chain,#234158);border-radius:3px}
@@ -94,16 +98,16 @@
 .story[data-step="10"] .paper-copy p {color:#deeaec}
 @media screen and (orientation:landscape){
  h1 {font-size:162px}.subtitle {font-size:43px}.achievements li {font-size:30px}.achievements h3 {font-size:30px}
- .macro h2 {font-size:59px}.direction>span {font-size:94px}
+ .macro h2 {font-size:55px}.direction>span {font-size:88px}
  .policy-body {top:229px;bottom:63px;gap:44px}
  .chain-head,.policy-row {grid-template-columns:140px repeat(3,minmax(0,1fr));column-gap:16px}
  .chain-head {height:75px;align-items:stretch;margin-bottom:17px}
- .chain-head strong {font-size:39px}
+ .chain-head strong {font-size:36px}
  #policy-levels {gap:16px;min-height:0}
  .policy-row h3 {font-size:29px;line-height:1.4}
  .policy-row h3 small {font-size:20px}
  .cell {padding:15px 18px;grid-template-columns:minmax(0,1fr) 38px;gap:9px}
- .cell img {width:38px;height:52px}.cell b {font-size:34px}.cell span {font-size:26px}
+ .cell img {width:38px;height:52px}.cell b {font-size:32px}.cell span {font-size:25px}
  .cities {gap:16px}
  .story[data-step="10"] .cell span {font-size:30px;line-height:1.48}
  .spotlight {align-self:start;width:100%}

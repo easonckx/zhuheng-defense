@@ -7,16 +7,16 @@
 <title>铸衡智策 · 新文科实践创新大赛决赛答辩</title>
 <link rel="stylesheet" href="stage.css?v=tapstage1">
 <link rel="preload" href="assets/smiley-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="cover.css?v=tapstage1"><link rel="stylesheet" href="policy.css?v=tapstage1">
+<link rel="stylesheet" href="cover.css?v=mast2"><link rel="stylesheet" href="policy.css?v=tapstage1">
 
-<link rel="stylesheet" href="projection.css?v=ink2">
+<link rel="stylesheet" href="projection.css?v=mast2">
 <link rel="stylesheet" href="theory.css?v=motion2">
 <link rel="stylesheet" href="field-route.css?v=citywide2">
-<link rel="stylesheet" href="innovation.css?v=chain1">
+<link rel="stylesheet" href="innovation.css?v=mast2">
 </head>
 <body>
 <main class="deck-viewport"><div class="deck-stage">
-<header class="deck-header"><div class="identity"><img class="contest" src="assets/competition.png" alt="大学生新文科实践创新大赛"><i></i><img class="university" src="assets/university.png" alt="对外经济贸易大学"></div><nav class="chapters" aria-label="答辩章节"></nav><div class="brand-pair"><img src="assets/team-logo.png" alt="智启新程实践队标识"><img src="assets/product-logo.png" alt="铸衡智策产品标识"></div><div class="present-tools"><button id="step-back" hidden aria-label="上一步" title="上一步">↶</button><button id="screen" aria-label="进入全屏" title="进入全屏">⛶</button></div></header>
+<header class="deck-header"><div class="identity"><img class="contest" src="assets/competition.png" alt="大学生新文科实践创新大赛"><i></i><img class="university" src="assets/university.png" alt="对外经济贸易大学"></div><nav class="chapters" aria-label="答辩章节"></nav><div class="brand-pair"><img src="assets/team-logo.png" alt="智启新程实践队标识"><img src="assets/product-logo.png" alt="铸衡智策产品标识"></div></header>
 <section id="cover" class="slide active" data-chapter="封面" aria-labelledby="project">
 <div class="hero">
 <div class="intro">
@@ -90,7 +90,7 @@
 <script src="route-geography.js?v=citywide2"></script>
 <script src="field-route.js?v=citywide2"></script>
 <script src="theory.js?v=chain1"></script>
-<script src="policy.js?v=graph1"></script>
+<script src="policy.js?v=mast2"></script>
 <script src="innovation.js?v=chain1"></script>
 <script>
 const stage = document.querySelector('.deck-stage');
@@ -134,8 +134,8 @@ function showSlide() {
   }
   if (entering){policyDeck.enter();if(returnToPolicy)policyDeck.end();}
   returnToPolicy=false;
-  if(enteringInnovation){innovationDeck.enter();document.querySelector('#step-back').hidden=false;}
-  if(enteringTheory){theoryDeck.enter(returnToField);document.querySelector('#step-back').hidden=false;}
+  if(enteringInnovation)innovationDeck.enter();
+  if(enteringTheory)theoryDeck.enter(returnToField);
   returnToField=false;
   for (const link of links) {
     if (chapter && link.hash === '#' + chapter.id) link.setAttribute('aria-current', 'location');
@@ -154,17 +154,6 @@ function advance(dir){
 stage.addEventListener('click',e=>{
   if(!e.target.closest('.slide.active')||e.target.closest('a,button,details,input,header')||getSelection()?.toString())return;
   advance(1);
-});
-document.querySelector('#step-back').onclick=()=>advance(-1);
-const fs=document.querySelector('#screen'), root=document.documentElement;
-const fullscreen=()=>document.fullscreenElement||document.webkitFullscreenElement;
-if(!(root.requestFullscreen||root.webkitRequestFullscreen))fs.hidden=true;
-fs.onclick=async()=>{try{
-  if(fullscreen())await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
-  else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
-}catch{fs.title='当前浏览器限制全屏，可使用浏览器的全屏模式'}};
-for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{
-  fs.title=fullscreen()?'退出全屏':'进入全屏';fs.setAttribute('aria-label',fs.title);fit();
 });
 addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]')||e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.target.closest('input,textarea,select'))return;
