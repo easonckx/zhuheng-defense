@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102a48">
 <title>铸衡智策 · 新文科实践创新大赛决赛答辩</title>
-<link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="stage.css?v=tapstage1">
 <link rel="preload" href="assets/smiley-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="cover.css?v=halltype1"><link rel="stylesheet" href="policy.css?v=halltype1">
+<link rel="stylesheet" href="cover.css?v=tapstage1"><link rel="stylesheet" href="policy.css?v=tapstage1">
 
+<link rel="stylesheet" href="projection.css?v=tapstage1">
 </head>
 <body>
 <main class="deck-viewport"><div class="deck-stage">
-<header class="deck-header"><div class="identity"><img class="contest" src="assets/competition.png" alt="大学生新文科实践创新大赛"><i></i><img class="university" src="assets/university.png" alt="对外经济贸易大学"></div><nav class="chapters" aria-label="答辩章节"></nav><div class="brand-pair"><img src="assets/team-logo.png" alt="智启新程实践队标识"><img src="assets/product-logo.png" alt="铸衡智策产品标识"></div></header>
+<header class="deck-header"><div class="identity"><img class="contest" src="assets/competition.png" alt="大学生新文科实践创新大赛"><i></i><img class="university" src="assets/university.png" alt="对外经济贸易大学"></div><nav class="chapters" aria-label="答辩章节"></nav><div class="brand-pair"><img src="assets/team-logo.png" alt="智启新程实践队标识"><img src="assets/product-logo.png" alt="铸衡智策产品标识"></div><div class="present-tools"><button id="step-back" hidden aria-label="上一步" title="上一步">↶</button><button id="screen" aria-label="进入全屏" title="进入全屏">⛶</button></div></header>
 <section id="cover" class="slide active" data-chapter="封面" aria-labelledby="project">
 <div class="hero">
 <div class="intro">
@@ -50,19 +51,19 @@
     <div class="ledger"><div class="chain-head"><span></span><strong>创新链</strong><strong>生产链</strong><strong>价值链</strong></div><div id="policy-levels"></div></div>
     <aside class="spotlight" aria-label="当前文件"><div class="paper-view"><img id="paper-img" alt=""></div><div class="paper-copy"><small id="paper-meta"></small><h3 id="paper-title"></h3><p id="paper-detail"></p></div></aside>
   </div>
-  <div class="story-foot"><span class="stage-label"></span><div class="policy-tools"><button id="story-pause">▶ 点击播放</button><button id="story-overview">全览</button><button id="story-replay">重播</button></div></div>
+  <div class="story-foot"><span class="stage-label"></span></div>
 </div>
 </section>
 </div></main>
 <dialog id="evidence-dialog"><button id="close-evidence" aria-label="关闭大图">关闭 ×</button><img alt=""><p></p><a target="_blank" rel="noopener">查看原文 ↗</a></dialog>
-<script src="policy.js?v=halltype1"></script>
+<script src="policy.js?v=tapstage1"></script>
 <script>
 const stage = document.querySelector('.deck-stage');
 function fit() {
-  const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
-  const x = (innerWidth - 1920 * scale) / 2;
-  const y = (innerHeight - 1080 * scale) / 2;
-  stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+  const portrait=innerHeight>innerWidth;
+  const scale=portrait?1:Math.min(innerWidth/1880,innerHeight/1060);
+  stage.style.width=innerWidth/scale+'px';stage.style.height=innerHeight/scale+'px';
+  stage.style.transform='scale('+scale+')';
 }
 fit();
 addEventListener('resize', fit);
@@ -99,18 +100,30 @@ function showSlide() {
 }
 showSlide();
 addEventListener('hashchange', showSlide);
-addEventListener('keydown', event => {
-  if (document.querySelector('#evidence-dialog').open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  const step = {ArrowLeft: -1, PageUp: -1, ArrowRight: 1, PageDown: 1}[event.key];
-  if (!step || event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-  const index = slides.findIndex(slide => slide.classList.contains('active'));
-  const next = slides[index + step];
-  if (next) { event.preventDefault(); location.hash = next.id; }
+function advance(dir){
+  const index=slides.findIndex(s=>s.classList.contains('active'));
+  if(slides[index].id==='policy'&&policyDeck.move(dir))return;
+  if(slides[index+dir])location.hash=slides[index+dir].id;
+}
+stage.addEventListener('click',e=>{
+  if(!e.target.closest('.slide.active')||e.target.closest('a,button,details,input,header')||getSelection()?.toString())return;
+  advance(1);
 });
-
-</script>
-</body>
-</html>
-
-
-
+document.querySelector('#step-back').onclick=()=>advance(-1);
+const fs=document.querySelector('#screen'), root=document.documentElement;
+const fullscreen=()=>document.fullscreenElement||document.webkitFullscreenElement;
+if(!(root.requestFullscreen||root.webkitRequestFullscreen))fs.hidden=true;
+fs.onclick=async()=>{try{
+  if(fullscreen())await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+  else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
+}catch{fs.title='当前浏览器限制全屏，可使用浏览器的全屏模式'}};
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{
+  fs.title=fullscreen()?'退出全屏':'进入全屏';fs.setAttribute('aria-label',fs.title);fit();
+});
+addEventListener('keydown',e=>{
+  if(document.querySelector('dialog').open||e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.target.closest('input,textarea,select'))return;
+  if(e.key===' '&&e.target.closest('a,button,summary'))return;
+  const dir={ArrowLeft:-1,PageUp:-1,ArrowRight:1,PageDown:1,' ':1}[e.key];
+  if(dir){e.preventDefault();if(!e.repeat)advance(dir)}
+});
+</script></body></html>

@@ -17,14 +17,14 @@ const policyDeck = (() => {
   ];
   const $=s=>document.querySelector(s), story=$('.story'), panel=$('.spotlight'), dialog=$('#evidence-dialog');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)'), docs=groups.flatMap(g=>g.docs), cells=[], rows=[];
-  const pauseButton=$('#story-pause'), overview=$('#story-overview'), label=$('.stage-label');
-  let started=false, active=false, paused=true, finished=false, timer=0, remaining=0, due=0, cursor=0, fly=null, dialogHold=false;
+  const label=$('.stage-label');
+  let active=false, step=0, fly=null;
   function detail(doc){
     dialog.querySelector('img').src='assets/'+doc[4]+'.webp';dialog.querySelector('img').alt=doc[4]==='beijing-field'?'实践队在北汽极狐园调研':doc[6];
     dialog.querySelector('p').textContent=doc[6]+' · '+doc[2];dialog.querySelector('a').href=doc[5];
-    dialogHold=true;hold();dialog.showModal();
+    dialog.showModal();
   }
-  $('#close-evidence').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{dialogHold=false;resume()});
+  $('#close-evidence').onclick=()=>dialog.close();
   groups.forEach((g,gi)=>{
     const row=document.createElement('section');row.className='policy-row';row.innerHTML='<h3><small>0'+(gi+1)+'</small>'+g.title+'</h3>';
     const parent=gi===2?document.createElement('div'):row;
@@ -36,8 +36,6 @@ const policyDeck = (() => {
     }
     $('#policy-levels').append(row);rows.push(row);
   });
-  const events=[];
-  function at(time,fn){events.push([time,fn])}
   function paper(image,title,meta,body,photo){
     panel.classList.toggle('long-title',title.length>35);panel.classList.toggle('photo',photo);$('#paper-img').src='assets/'+image+'.webp';$('#paper-img').alt=photo?meta:title+'原文图';
     $('#paper-meta').textContent=meta;$('#paper-title').textContent=title;$('#paper-detail').textContent=body;
@@ -52,54 +50,29 @@ const policyDeck = (() => {
   function clearFly(){if(fly){fly.anim.cancel();fly.el.remove();fly=null}}
   function file(i){
     clearFly();const c=cells[i];c.classList.remove('reviewing');c.disabled=false;c.classList.add('seen');
-    if(reduced.matches)return;
+    if(reduced.matches||matchMedia('(orientation:portrait)').matches)return;
     const src=$('#paper-img'),target=c.querySelector('img'),s=story.getBoundingClientRect(),a=src.getBoundingClientRect(),b=target.getBoundingClientRect(),scale=s.width/story.offsetWidth;
     const el=src.cloneNode();el.removeAttribute('id');el.alt='';el.style.cssText='position:absolute;z-index:3;pointer-events:none;transform-origin:0 0;background:#fff;object-fit:contain;border:1px solid #bccbd7;left:'+((a.left-s.left)/scale)+'px;top:'+((a.top-s.top)/scale)+'px;width:'+a.width/scale+'px;height:'+a.height/scale+'px';
     story.append(el);const anim=el.animate([{transform:'none',opacity:1},{transform:'translate('+((b.left-a.left)/scale)+'px,'+((b.top-a.top)/scale)+'px) scale('+b.width/a.width+','+b.height/a.height+')',opacity:.8}],{duration:560,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
     fly={el,anim};anim.onfinish=()=>{if(fly?.el===el)clearFly()};
   }
-  function final(){
-    clearTimeout(timer);timer=0;clearFly();finished=true;story.classList.add('docked','framed','has-file');
-    rows.forEach(r=>r.classList.add('shown'));cells.forEach(c=>{c.classList.remove('reviewing');c.classList.add('seen');c.disabled=false});
-    paper('walk','资金有限，制造企业该先改哪个环节？','企业决策 · 智启新程实践队走访','改造会怎样影响订单交付、现金周转和市场回报？',true);
-    label.textContent='企业决策';sync();
+  // 0 opening, 1 research question, 2–9 documents, 10 enterprise decision.
+  function paint(n,animate=false){
+    const previous=step;step=n;clearFly();
+    if(animate&&previous>=2&&previous<=9&&n===previous+1)file(previous-2);
+    story.dataset.step=String(n);
+    story.classList.toggle('docked',n>=1);story.classList.toggle('framed',n>=2);story.classList.toggle('has-file',n>=2);
+    rows.forEach((r,i)=>r.classList.toggle('shown',n>=[2,5,8][i]));
+    cells.forEach((c,i)=>{const seen=n>i+2;c.classList.toggle('seen',seen);c.classList.toggle('reviewing',i+2===n);c.disabled=!seen});
+    if(n===10){
+      paper('walk','资金有限，制造企业该先改哪个环节？','企业决策 · 智启新程实践队走访','改造会怎样影响订单交付、现金周转和市场回报？',true);
+      label.textContent='企业决策';
+    }else if(n>=2)showDoc(n-2);else label.textContent=n?'研究问题':'';
+    $('#step-back').hidden=!active;
   }
-  at(5100,()=>{story.classList.add('docked');label.textContent='国家方向'});
-  at(6900,()=>{story.classList.add('framed')});
-  docs.forEach((_,i)=>{at(7400+i*3650,()=>showDoc(i));at(7400+i*3650+3000,()=>file(i))});
-  at(37000,final);
-  function sync(){
-    const ready=!started&&!finished;
-    story.classList.toggle('ready',ready);
-    pauseButton.disabled=overview.disabled=finished;
-    $('#story-replay').disabled=ready;
-    pauseButton.textContent=ready?'▶ 点击播放':paused?'继续':'暂停';
-  }
-  function hold(){
-    if(timer){clearTimeout(timer);timer=0;remaining=Math.max(0,due-performance.now())}
-    fly?.anim.pause();
-  }
-  function resume(){
-    if(!active||paused||finished||document.hidden||dialogHold||timer)return;
-    fly?.anim.play();due=performance.now()+remaining;timer=setTimeout(()=>{
-      timer=0;const [time,fn]=events[cursor++];fn();
-      if(!finished&&cursor<events.length){remaining=events[cursor][0]-time;resume()}
-    },remaining);
-  }
-  function enter(){
-    hold();clearFly();active=true;finished=started=false;paused=true;cursor=0;remaining=events[0][0];
-    story.className='story';label.textContent='';cells.forEach(c=>{c.classList.remove('seen','reviewing');c.disabled=true});rows.forEach(r=>r.classList.remove('shown'));sync();
-
-  }
-  function close(){active=false;hold();clearFly();if(dialog.open)dialog.close()}
-  function toggle(){if(!active||finished)return;started=true;paused=!paused;if(paused)hold();else resume();sync()}
-  pauseButton.onclick=toggle;overview.onclick=final;$('#story-replay').onclick=()=>{enter();toggle()};
-  story.addEventListener('click',e=>{
-    if(active&&!started&&!finished&&!e.target.closest('a,button,input')&&!getSelection()?.toString())toggle();
-  });
-  document.addEventListener('visibilitychange',()=>document.hidden?hold():resume());
-  document.addEventListener('keydown',e=>{if(active&&!dialog.open&&e.code==='Space'&&!e.repeat&&!e.target.closest('button,a,input')){e.preventDefault();toggle()}});
-
-  addEventListener('beforeprint',final);
-  return {enter,close};
+  function move(dir){if(!active||dialog.open)return false;const n=step+dir;if(n<0||n>10)return false;paint(n,true);return true}
+  function enter(){active=true;paint(0)}
+  function close(){active=false;clearFly();$('#step-back').hidden=true;if(dialog.open)dialog.close()}
+  let printAt=0;addEventListener('beforeprint',()=>{printAt=step;paint(10)});addEventListener('afterprint',()=>paint(printAt));
+  return {enter,close,move};
 })();
