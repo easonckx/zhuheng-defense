@@ -20,7 +20,6 @@ const theoryDeck = (() => {
     const wasField=step>=firstField, field=n>=firstField;
     step=n;
     root.dataset.step=n;
-    root.querySelector('#theory-eyebrow').textContent=field?'实践调研　/　北京 · 哈尔滨':'理论框架';
     root.querySelector('#theory-title').textContent=field?'带着这些问题，我们走进北京和哈尔滨':'三链两协同研究框架';
     summary.hidden=field;
     note.hidden=field;

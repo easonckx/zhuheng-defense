@@ -1,25 +1,33 @@
 const productDeck=(()=>{
-  const root=document.querySelector('#product'), canvas=root.querySelector('.pd-canvas'), title=root.querySelector('h2'), kicker=root.querySelector('.pd-kicker'), nav=root.querySelector('.pd-nav');
-  const items=[
-    ['data','企业数据底座','先把企业当前的情况记清楚','企业快照｜数据核对','把企业资料里的背景、决策和结果核对清楚。这里导入一份合成工厂记录，缺失字段保留为待补充。','导入企业文件|核对背景与决策|确认并保存记录','本次录制 · 合成企业资料','04-center'],
-    ['knowledge','知识库 AI','这个判断，有什么依据？','原文检索｜引用溯源','以库存和现金的关系为例，从一个经营问题查回原文。','提出经营问题|检索相关段落|打开原文核对','答辩演示版 · 本地原文检索','06'],
-    ['cases','企业案例库 AI','别人的做法，哪些能用在我这里？','案例匹配｜条件对照','比较两家示例企业，先看相似之处，再看经验适用的条件。','选择相似企业|并排比较条件|辨别可借鉴的做法','答辩演示版 · 合成案例匹配','08'],
-    ['experts','多专家智能体','原料涨价，怎样兼顾交付和现金？','专家分工｜约束校验｜方案比较','围绕同一项任务，把采购、生产和财务的建议放到一起比较。','确认目标与约束|汇总各角色意见|比较候选方案','答辩演示版 · 预设协作回放','11'],
-    ['sandbox','多智能体商业沙盘','一项采购决策，会影响谁？','多主体交互｜事件驱动｜逐日结算','在合成市场里看供方、工厂与客户如何响应，沿事件记录追踪订单与资金。','设定市场与规则|推进主体交易|回看消息与结算','本次录制 · 合成市场规则推演','13'],
-    ['lab','动态决策实验室','只改供货价格，结果差在哪里？','条件干预｜分支推演｜同期比较','从第 3 天分出两条路径，一条维持原价，一条把供货单价调到 13 元，再比较第 4 天的结果。','保留同一起点|仅调整供货单价|对照双方现金与毛利','答辩演示版 · 分支实验','16-result'],
-    ['report','经营测算与报告','怎样复核这次判断？','经营指标｜报告导出｜记录复核','保存并重新打开本次测算，让管理者能找到结论所用的条件和记录。','汇总模拟记录|计算经营指标|保存并重开报告','本次录制 · 合成项目','17']
+  const root=document.querySelector('#product'),canvas=root.querySelector('.pd-canvas'),title=root.querySelector('h2');
+  const dialog=document.querySelector('#pd-figure'), figureTitle=dialog.querySelector('strong'),figureImage=dialog.querySelector('img');
+  const modules=[
+    {key:'knowledge',name:'知识库AI',intro:'从政策、行业研究和企业资料中检索相关段落，把经营问题和原文依据连起来。',traits:['资料有来源','判断有依据','引用可追溯'],figure:'知识库四层结构与混合检索',source:'商业计划书 · 核心技术',alt:'企业与行业资料经过切分、去重和索引，关键词与向量检索结果经排序后返回原文引用。'},
+    {key:'cases',name:'企业案例库AI',intro:'先比较行业、规模和资源条件，找到画像相近的企业，再比较市场环境和经营事件，判断哪些做法可以借鉴、哪些条件仍有差异。',traits:['比企业画像','比经营情景','辨适用条件'],figure:'企业画像与经营情景匹配',source:'原答辩 PPT · 知识与案例',alt:'企业特征和外部情境共同进入案例匹配，输出相似之处、关键差异和可借鉴的行动。'},
+    {key:'experts',name:'多专家智能体',intro:'总控智能体把同一项转型任务分给生产、财务、市场等角色，汇总各方依据和分歧，在同一预算与交付要求下比较方案。',traits:['多专业会商','意见可对照','方案可比较'],figure:'专业智能体任务编排',source:'商业计划书 · 核心技术',alt:'总控智能体分解任务，领域专家调用知识与工具，交换意见并交叉复核，保留人工确认环节。'},
+    {key:'sandbox',name:'多智能体模拟沙盘',intro:'将方案放进由供应商、工厂和客户组成的模拟市场，逐步观察一次采购调整怎样改变供货、排产、交付和现金。',traits:['多主体交互','逐日结算','追踪影响路径'],figure:'市场主体与产业链传导',source:'原答辩 PPT · 模拟沙盘',alt:'目标企业与供应商通过采购与供应相连，与客户通过订单与交付相连，融资、物流和竞争也会影响经营。'},
+    {key:'lab',name:'动态决策实验室',intro:'保留一条基准路径，在另一条路径上改变价格、需求或账期，比较同一时点的现金、库存与交付，找出原方案在什么条件下需要调整。',traits:['同起点分支','单条件干预','同期看差异'],figure:'基准路径与干预路径',source:'原答辩 PPT · 动态实验室',alt:'从共同初始条件分出基准路径与调整路径，继续推演到同一时点比较，并可重新调整条件。'},
+    {key:'report',name:'经营测算与报告',intro:'根据沙盘里的交易、收付款和库存变化计算经营指标，把模拟假设和计算记录一起存入报告，方便复核。',traits:['指标可核对','假设可回查','报告可导出'],figure:'从经营数据到决策档案',source:'商业计划书 · 核心技术',alt:'规则、模型和仿真产生的数值与证据、参数、日志共同写入决策档案，供管理者确认和复核。'}
   ];
   const intro=`<div class="pd-over"><div class="pd-intro"><div class="pd-mark">制造业转型决策支持</div><h3>铸衡智策</h3><p class="pd-full">数智赋能制造业转型的<br>专家综合决策与多智能体推演系统</p><p class="pd-definition">面向正在考虑转型的制造企业，结合企业数据、行业知识和可比案例，组织专家比较方案，再把方案放进模拟市场，观察它对交付、现金和经营回报的影响。</p></div><div class="pd-choices"><div class="pd-caption">管理者要做的三个判断</div><div><small>必要性</small><h4>现在要不要转？</h4><p>维持现状，会继续损失什么？</p></div><div><small>可行性</small><h4>现有条件能不能转？</h4><p>资金、技术和交付窗口够不够？</p></div><div><small>优先级</small><h4>先转哪个环节？</h4><p>哪些改动值得先试，哪些可以等？</p></div></div></div>`;
-  const btn=(n,sub)=>`<button type="button" data-go="${n+2}"><strong>${items[n][1]}</strong><span>${sub}</span></button>`;
-  const arch=`<div class="pd-arch"><div class="pd-method"><b>决策起点</b><em>企业事实</em></div><div class="pd-method"><b>知识依据</b><em>两库并行</em></div><div class="pd-method"><b>方案比较</b><em>多方会商</em></div><div class="pd-method"><b>经营推演</b><em>模拟与干预</em></div><div class="pd-method"><b>比较结果</b><em>管理者复核</em></div>
-  <div class="pd-tier">${btn(0,'订单 · 产能 · 现金')}<i>企业快照 →</i></div><div class="pd-tier">${btn(1,'政策、研究与原文引用')}${btn(2,'相似做法与适用条件')}<i>依据与案例 →</i></div><div class="pd-tier">${btn(3,'目标、预算与交付约束')}<i>候选方案 →</i></div><div class="pd-tier pd-iterate">${btn(4,'模拟供应商、工厂与客户')}<b>↓ 市场响应　↑ 调整条件</b>${btn(5,'从同一起点比较两条路径')}<i>经营记录 →</i></div><div class="pd-tier">${btn(6,'现金、交付与收益差异')}<i>保留判断依据</i></div><div class="pd-loop">↶　订单、价格或账期变了，回到原来的条件，重新比较方案</div></div>`;
-  let pos=0;
-  const labels=['产品定义','功能架构',...items.map(i=>i[1])];
-  function show(n){canvas.querySelector('video')?.pause();pos=n;root.scrollTop=0;const item=items[n-2];kicker.textContent=item?'产品实演　／　'+item[1]:'实践成果　／　'+labels[n];title.textContent=n===0?'企业转型前，需要判断什么？':n===1?'一项转型决策，怎样从依据走到结果？':item[2];if(n<2)canvas.innerHTML=n?arch:intro;else {
-    const [key,name,question,tags,note,flow,boundary]=item;
-    canvas.innerHTML=`<div class="pd-demo"><div class="pd-film"><video controls playsinline muted preload="metadata" aria-label="${name}真实界面演示" poster="assets/product/${key}.jpg" src="assets/product/${key}.mp4"></video><div><b>产品界面实录</b><span>${boundary}</span></div></div><div class="pd-aside"><div class="pd-caption">这一页看什么</div><p>${note}</p><div class="pd-tags">${tags.split('｜').map(t=>'<span>'+t+'</span>').join('')}</div><div class="pd-caption">运行过程</div><ol>${flow.split('|').map((t,i)=>'<li><small>0'+(i+1)+'</small>'+t+'</li>').join('')}</ol>${key==='lab'?'<div class="pd-out"><b>第 4 天 · 相对基准</b>工厂现金 −120 元，供方现金 +120 元。此时毛利差额为 0。</div>':key==='report'?'<div class="pd-out"><b>同一份调研的三类成果</b>报告记录发现，产品用于比较方案，《智行记》和云展厅向公众展示调研过程。</div>':''}</div></div>`;
+
+  const groups=[['知识依据',[0,1]],['方案分析',[2]],['市场推演',[3,4]],['经营评价',[5]]];
+  const join='<svg class="pd-join" viewBox="0 0 60 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100H50m-9-7 10 7-10 7"/></svg>';
+  const arch='<div class="pd-stack">'+groups.map(([label,indices],i)=>`<div class="pd-group"><div class="pd-layer">${label}</div><div class="pd-nodes">${indices.map(j=>`<button type="button" data-go="${j+2}">${modules[j].name}</button>`).join('')}</div></div>${i<3?join:''}`).join('')+'</div>';
+  let pos=0,first=true;
+  function closeFigure(){if(dialog.open)dialog.close()}
+  function show(n){closeFigure();canvas.querySelector('video')?.pause();pos=n;root.scrollTop=0;
+    const item=modules[n-2];title.textContent=n===0?'企业转型前，需要判断什么？':n===1?'功能架构':item.name;
+    if(n<2){canvas.innerHTML=n?arch:intro;return}
+    const {key,name,intro:copy,traits,figure,alt}=item;
+    canvas.innerHTML=`<div class="pd-demo"><div class="pd-film"><video controls playsinline muted preload="metadata" aria-label="${name}界面实录" poster="assets/product/${key}.jpg" src="assets/product/${key}.mp4"></video></div><div class="pd-detail"><p class="pd-copy">${copy}</p><div class="pd-traits">${traits.map(t=>'<strong>'+t+'</strong>').join('')}</div><figure class="pd-technical"><figcaption>${figure}</figcaption><button type="button" data-figure aria-label="查看${figure}原图"><img src="assets/product/figures/${key}.webp" alt="${alt}"></button></figure></div></div>`;
     canvas.querySelector('video').play().catch(()=>{});
-  }nav.innerHTML=labels.map((l,i)=>`<button type="button" data-go="${i}" ${i===n?'aria-current="step"':''}>${l}</button>`).join('');}
-  root.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const keyboard=e.detail===0;show(+b.dataset.go);if(keyboard)nav.querySelector('[aria-current]')?.focus({preventScroll:true})}});
-  return {enter(){show(0)},close(){canvas.querySelector('video')?.pause()},move(dir){const n=pos+dir;if(n<0||n>=labels.length)return false;show(n);return true}};
+  }
+  dialog.querySelector('button').onclick=closeFigure;
+  dialog.addEventListener('click',e=>{if(e.target===dialog)closeFigure()});
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('[data-go]');if(b){show(+b.dataset.go);if(e.detail===0)title.focus({preventScroll:true});return}
+    if(e.target.closest('[data-figure]')){const m=modules[pos-2];figureTitle.textContent=m.figure+'　·　'+m.source;figureImage.src='assets/product/figures/'+m.key+'.webp';figureImage.alt=m.alt;dialog.showModal()}
+  });
+  return {enter(){show(first&&new URLSearchParams(location.search).get('view')==='architecture'?1:0);first=false},close(){closeFigure();canvas.querySelector('video')?.pause()},move(dir){const n=pos+dir;if(n<0||n>=modules.length+2)return false;show(n);return true}};
 })();
