@@ -13,64 +13,104 @@ const theoryDeck=(()=>{
  ];
  const decisions=['转型条件如何判断？','产业链影响如何预判？','国际化路径如何选择？'];
  const triSubs=['资金、工艺、人员与订单','上下游变化与交付、回款','出口、渠道合作与本地经营'];
- const defs=el(svg,'defs'),mark=el(defs,'marker',{id:'th-arrow',markerWidth:8,markerHeight:8,refX:6,refY:4,orient:'auto'});el(mark,'path',{d:'M1 1L7 4 1 7',fill:'none',stroke:'#6d8d91'});
- const layer=el(svg,'g'),edges=el(svg,'g'),inside=el(svg,'g'),marks=el(svg,'g'),question=el(svg,'g');
- const paths=dim.map(()=>el(edges,'line',{stroke:'#87a1a7','stroke-width':3,'stroke-linecap':'round'}));
- const faces=dim.map(d=>{const g=el(marks,'g');el(g,'circle',{r:36,fill:d[3],stroke:'#fff','stroke-width':3});el(g,'path',{d:d[4],stroke:'white',fill:'none','stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round'});const title=txt(g,0,75,d[0],35,'middle','node-name'),sub=txt(g,0,105,d[2],22);return {g,title,sub}});
- let step=0,active=false,frame=0,countFrame=0,state=null,small=false;
+ const defs=el(svg,'defs');
+ const gradient=el(defs,'linearGradient',{id:'th-wash',x2:'100%',y2:'100%'});el(gradient,'stop',{offset:'0%','stop-color':'#e1eded'});el(gradient,'stop',{offset:'100%','stop-color':'#f0e9da'});
+ dim.forEach((d,i)=>{const g=el(defs,'linearGradient',{id:'th-node-'+i,x2:'100%',y2:'65%'});el(g,'stop',{offset:'0%','stop-color':['#dce7f2','#d9eae1','#f3e7d4','#e0e8ed','#dcecef'][i]});el(g,'stop',{offset:'85%','stop-color':'#fffdf8'})});
+ const layer=el(svg,'g',{'data-layer':'framework'}), skin=el(svg,'polygon',{fill:'url(#th-wash)'}),edges=el(svg,'g',{'data-layer':'edges'}),inside=el(svg,'g'),marks=el(svg,'g',{'data-layer':'nodes'}),question=el(svg,'g');
+ const pairs=[[0,1],[1,2],[2,3],[3,4],[4,0],[2,0],[3,0]];
+ const routes=pairs.map(()=>{const g=el(edges,'g'),path=el(g,'path',{fill:'none',stroke:'#718d96','stroke-width':2.5,'stroke-linecap':'round'}),dots=[0,1].map(()=>el(g,'circle',{r:3.5,fill:'#708b93'}));return {g,path,dots}});
+ const plateRadius=16;
+ const faces=dim.map((d,i)=>{const g=el(marks,'g'),plate=el(g,'rect',{rx:plateRadius,fill:'url(#th-node-'+i+')',stroke:d[3],'stroke-opacity':.47,'stroke-width':1.7});
+  const badge=el(g,'g');el(badge,'circle',{r:23,fill:d[3]});el(badge,'path',{d:d[4],stroke:'white',fill:'none','stroke-width':3.1,'stroke-linecap':'round','stroke-linejoin':'round',transform:'scale(.69)'});
+  const label=el(g,'g'),a=txt(label,0,-4,d[0],30,'start','node-name'),b=txt(label,0,23,d[2],17,'start');b.style.fill='#476172';
+  const decision=el(g,'g');txt(decision,0,-4,decisions[i]||'',27,'start','node-name');txt(decision,0,23,triSubs[i]||'',18,'start');return {g,plate,badge,label,decision};
+ });
+ let step=0,active=false,frame=0,countFrame=0,state=null,small=false,layoutMode=null;
  const groupOpacity=(g,x)=>{g.setAttribute('opacity',x);g.style.pointerEvents='none'};
  function geometry(){
   small=portrait.matches;svg.setAttribute('viewBox',small?'0 0 670 850':'0 0 1600 650');
-  return small?{c:[335,342],p:[[335,78],[521,283],[477,586],[194,586],[145,283]],l:[[143,355],[335,355],[526,355],[121,658],[121,90]],t:[[335,118],[162,525],[503,525]]}
-              :{c:[800,276],p:[[800,60],[1190,228],[1050,502],[550,502],[410,228]],l:[[510,271],[845,271],[1185,271],[385,504],[385,77]],t:[[800,70],[396,430],[1204,430]]};
+  return small?{c:[335,344],p:[[335,99],[548,292],[477,590],[192,590],[122,292]],l:[[112,365],[335,365],[558,365],[112,686],[112,112]],t:[[335,107],[159,578],[511,578]]}
+              :{c:[800,274],p:[[800,70],[1245,232],[1090,524],[510,524],[355,232]],l:[[492,287],[896,287],[1299,287],[492,521],[492,94]],t:[[800,69],[372,493],[1228,493]]};
  }
- function layerArt(L){
-  layer.replaceChildren();const w=small?660:1540,left=small?5:30;
-  const bands=small?[[14,182,'#e6edef'],[228,324,'#e6eee8'],[577,210,'#e6ebf1']]:[[9,155,'#e6edef'],[187,238,'#e6eee8'],[451,178,'#e6ebf1']];
-  bands.forEach(([y,h,fill],i)=>{el(layer,'rect',{x:left,y,width:w,height:h,rx:8,fill});txt(layer,left+(small?20:35),y+(small?33:57),['外部作用','内部转化','空间连接'][i],small?23:33,'start','node-name');if(!small)txt(layer,left+35,y+100,['全球价值链','链环创新与价值创造','区域创新与吸收能力'][i],22,'start')});
+ function layerArt(G){
+  layer.replaceChildren();
+  const rows=small?[[14,192],[237,300],[563,218]]:[[11,159],[190,232],[448,175]];
+  rows.forEach(([y,h],i)=>{const x=small?5:16,w=small?660:1568;
+   el(layer,'rect',{x,y,width:w,height:h,rx:small?12:14,fill:['#e5edee','#203d49','#eee8db'][i]});
+   const side=el(layer,'g');const cx=small?32:61,cy=y+(small?31:49);
+   el(side,'circle',{cx,cy,r:small?14:18,fill:['#456476','#245950','#785f3e'][i]});const num=txt(side,cx,cy+(small?6:7),'0'+(i+1),small?16:19);num.style.fill='white';
+   if(i===1)side.classList.add('th-inverse');txt(side,cx+(small?24:32),cy+(small?8:13),['外部作用','内部转化','空间连接'][i],small?24:34,'start','node-name');
+   if(!small){txt(side,45,cy+62,['全球价值链','创新、生产与价值创造','区域创新与吸收能力'][i],21,'start');line(side,281,y+24,281,y+h-24)}
+  });
   if(small){
-   txt(layer,425,98,'技术来源 · 供应网络与标准',25);txt(layer,425,141,'国际市场与合作方式',25);
-   line(layer,200,351,277,351,true);line(layer,392,351,465,351,true);
-   txt(layer,335,302,'工程转化　　　　 产品与服务',22);txt(layer,335,505,'← 需求与使用反馈',25);
-   txt(layer,420,671,'北京创新资源 ⇄ 哈尔滨制造场景',22);txt(layer,420,717,'识别、消化、转化、利用',22);
-   line(layer,335,197,335,225,true);line(layer,335,577,335,555,true);
+   txt(layer,445,108,'技术来源 · 供应网络与标准',23);txt(layer,445,146,'国际市场与合作方式',23);
+   txt(layer,222,312,'工程转化',18).classList.add('th-inverse');txt(layer,448,312,'产品与服务',18).classList.add('th-inverse');
+   txt(layer,335,469,'需求与使用反馈',22).classList.add('th-inverse');
+   txt(layer,461,677,'北京创新资源 ⇄ 哈尔滨制造场景',22);txt(layer,461,722,'资源合作与适配',22);
   }else{
-   ['技术与知识来源','供应网络与标准','国际市场与合作方式'].forEach((v,i)=>txt(layer,672+i*325,99,v,31));
-   line(layer,575,269,778,269,true);line(layer,910,269,1118,269,true);txt(layer,675,245,'工程转化',24);txt(layer,1015,245,'产品与服务',24);
-   el(layer,'path',{d:'M1185 383v15H510v-13',fill:'none',stroke:'#5a8680','stroke-width':2,'stroke-dasharray':'6 5','marker-end':'url(#th-arrow)'});txt(layer,845,392,'需求与使用反馈',20);
-   txt(layer,678,536,'北京创新资源',30);txt(layer,1250,536,'哈尔滨制造场景',30);line(layer,786,524,1110,524,true);line(layer,1110,544,786,544,true,true);
-   txt(layer,950,505,'资源合作与适配',23);txt(layer,950,588,'吸收能力 · 识别、消化、转化、利用',24);
-   [510,845,1185].forEach(x=>line(layer,x,164,x,185,true));[510,1185].forEach(x=>line(layer,x,450,x,427,true));
+   ['技术与知识来源','供应网络与标准','国际市场与合作方式'].forEach((v,i)=>{const x=685+i*292;el(layer,'circle',{cx:x,cy:94,r:4,fill:'#547781'});txt(layer,x+16,104,v,27,'start')});
+   txt(layer,695,261,'工程转化',22).classList.add('th-inverse');txt(layer,1097,261,'产品与服务',22).classList.add('th-inverse');txt(layer,900,375,'需求与使用反馈',22).classList.add('th-inverse');
+   txt(layer,717,521,'北京创新资源',29);txt(layer,1330,521,'哈尔滨制造场景',29);
+   line(layer,824,505,1195,505).setAttribute('marker-end','url(#th-flow)');line(layer,1195,529,824,529,false,true).setAttribute('marker-end','url(#th-flow)');txt(layer,1006,489,'资源合作与适配',22);txt(layer,1006,583,'识别、消化、转化、利用',23);
   }
  }
+ const feedback=el(edges,'path',{fill:'none',stroke:'#b4d6ce','stroke-width':2,'stroke-dasharray':'5 6'});
+ const arrow=el(defs,'marker',{id:'th-flow',markerWidth:7,markerHeight:7,refX:6,refY:3.5,orient:'auto'});el(arrow,'path',{d:'M1 1L6 3.5 1 6',fill:'none',stroke:'#86a79e','stroke-width':1.2});feedback.setAttribute('marker-end','url(#th-flow)');
  function pose(n,G){
   const layered=n===10,tri=n>=11,seen=Math.floor((n+1)/2),focus=n<10&&n%2===0?n/2:-1;
-  const pts=dim.map((_,i)=>{
-   let xy,scale=1,a=1;
-   if(layered){xy=G.l[i];scale=small?.84:.90}
-   else if(tri){xy=G.t[[0,1,2,1,2][i]];a=i<3?1:0;scale=small?.86:1.08}
-   else if(i===focus){xy=G.c;scale=small?1.35:1.78}
-   else {xy=G.p[i];a=i<seen?1:0;scale=small?.83:.94;if(!a)xy=G.c}
-   return [...xy,scale,a]
+  const pts=dim.map((_,i)=>{let xy,s=small?.82:1,a=1;
+   if(layered){xy=G.l[i];s=small?.79:1}
+   else if(tri){xy=G.t[[0,1,2,1,2][i]];a=i<3?1:0;s=small?.9:1.09}
+   else if(i===focus){xy=G.c;s=small?1.20:1.62}
+   else {xy=i<seen?G.p[i]:G.c;a=i<seen?1:0}
+   return [...xy,s,a,tri&&i<3?1:0];
   });
-  const links=dim.map((_,i)=>{if(layered)return 0;if(tri)return i===0||i===1||i===4?1:0;return i+1<seen||seen===5?1:0});
-  return {pts,links,layer:+layered,core:+(tri||n===9),q:+(focus>=0)};
+  const links=pairs.map(([i,j],k)=>layered?+([0,1,4,6].includes(k)):tri?+([0,1,5].includes(k)):+(k<5&&i<seen&&j<seen));
+  return {pts,links,layer:+layered,core:+(tri||n===9),q:+(focus>=0),area:+(n===9||tri)};
  }
- function blend(a,b,t){const mix=(u,v)=>u+(v-u)*t;return {pts:a.pts.map((p,i)=>p.map((x,j)=>mix(x,b.pts[i][j]))),links:a.links.map((x,i)=>mix(x,b.links[i])),layer:mix(a.layer,b.layer),core:mix(a.core,b.core),q:mix(a.q,b.q)}}
- function draw(s){state=s;faces.forEach(({g},i)=>{const [x,y,z,a]=s.pts[i];g.setAttribute('transform','translate('+x+' '+y+') scale('+z+')');groupOpacity(g,a);
-  const line=paths[i],other=s.pts[(i+1)%5];Object.entries({x1:x,y1:y,x2:other[0],y2:other[1],opacity:s.links[i]}).forEach(([k,v])=>line.setAttribute(k,v))});
+ const clip=t=>Math.min(1,Math.max(0,t)),mix=(a,b,t)=>a+(b-a)*t;
+ function blend(a,b,t){
+  const travel=d3.easeCubicInOut(t), enter=d3.easeCubicOut(clip((t-.27)/.73)),exit=d3.easeCubicOut(clip(t/.52));
+  const fade=(x,y)=>mix(x,y,y>x?enter:exit);
+  return {pts:a.pts.map((p,i)=>{const q=b.pts[i],dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy)||1,arc=Math.min(42,len*.07)*Math.sin(Math.PI*travel)*(i%2?-1:1);
+   return [mix(p[0],q[0],travel)-dy/len*arc,mix(p[1],q[1],travel)+dx/len*arc,mix(p[2],q[2],travel),fade(p[3],q[3]),mix(p[4],q[4],travel)]}),
+   links:a.links.map((v,i)=>fade(v,b.links[i])),layer:fade(a.layer,b.layer),core:fade(a.core,b.core),q:fade(a.q,b.q),area:fade(a.area,b.area)};
+ }
+ function box(p){return [mix(118,small?166:184,p[4]),mix(38,43,p[4])]}
+ // Intersect a ray with the actual rounded plate, in its current transformed coordinates.
+ function port(p,dx,dy){const len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,[hw,hh]=box(p),r=plateRadius;
+  let lo=0,hi=Math.hypot(hw,hh);
+  for(let j=0;j<14;j++){const m=(lo+hi)/2,x=Math.abs(ux*m)-hw+r,y=Math.abs(uy*m)-hh+r;
+   if(Math.hypot(Math.max(x,0),Math.max(y,0))+Math.min(Math.max(x,y),0)>r)hi=m;else lo=m}
+  return [p[0]+ux*lo*p[2],p[1]+uy*lo*p[2]]}
+ function draw(s){state=s;
+  faces.forEach(({g,plate,badge,label,decision},i)=>{const p=s.pts[i],[x,y,z,a,mode]=p,[w,h]=box(p);
+   g.setAttribute('transform','translate('+x+' '+y+') scale('+z+')');groupOpacity(g,a);
+   Object.entries({x:-w,y:-h,width:2*w,height:2*h}).forEach(([k,v])=>plate.setAttribute(k,v));
+   badge.setAttribute('transform','translate('+(-w+30)+' 0)');for(const g of [label,decision])g.setAttribute('transform','translate('+(-w+61)+' 0)');
+   groupOpacity(label,clip(1-mode*2.6));groupOpacity(decision,clip((mode-.53)/.47));
+  });
+  routes.forEach(({g,path,dots},k)=>{const [i,j]=pairs[k],a=s.pts[i],b=s.pts[j],dx=b[0]-a[0],dy=b[1]-a[1],u=port(a,dx,dy),v=port(b,-dx,-dy);
+   const separated=(v[0]-u[0])*dx+(v[1]-u[1])*dy>0;
+   groupOpacity(g,separated?s.links[k]*Math.min(a[3],b[3]):0);
+   path.setAttribute('d','M'+u+' L'+v);[u,v].forEach(([x,y],j)=>{dots[j].setAttribute('cx',x);dots[j].setAttribute('cy',y)});
+   const inner=s.layer>.6&&k<2;path.setAttribute('stroke',inner?'#bdcec8':'#839ca0');path.setAttribute('marker-end',s.layer>.85?'url(#th-flow)':'none');
+  });
+  const a=port(s.pts[2],0,1),b=port(s.pts[0],.65,1),y=Math.max(a[1],b[1])+(small?91:72),r=13;
+  feedback.setAttribute('d','M'+a+' V'+(y-r)+' Q'+a[0]+' '+y+' '+(a[0]-r)+' '+y+' H'+(b[0]+r)+' Q'+b[0]+' '+y+' '+b[0]+' '+(y-r)+' V'+b[1]);groupOpacity(feedback,clip((s.layer-.68)/.32));
+  skin.setAttribute('points',s.pts.map(v=>v[0]+','+v[1]).join(' '));groupOpacity(skin,s.area*.68);
   groupOpacity(layer,s.layer);groupOpacity(inside,s.core);groupOpacity(question,s.q)
  }
+
  function textAt(n,G){
-  let f=n<10&&n%2===0?n/2:-1;faces.forEach(({title,sub},i)=>{
-   title.textContent=n===11&&i<3?decisions[i]:dim[i][0];title.setAttribute('font-size',n===11?(small?30:36):35);
-   sub.textContent=n===11&&i<3?triSubs[i]:dim[i][2];
-   sub.setAttribute('font-size',small?21:22);sub.setAttribute('opacity',f===i?'0':'1')
-  });
-  inside.replaceChildren();const x=G.c[0],y=(small?370:286);txt(inside,x,y,n===11?'企业转型决策':'三链循环',small?43:49,'middle','core-name');
-  txt(inside,x,y+43,n===11?'比较可行的经营方案':'区域协同 · 开放协同',small?23:27);
+  const f=n<10&&n%2===0?n/2:-1;
+  if(n===9||n===11){inside.replaceChildren();const y=small?(n===11?438:355):300;
+   el(inside,'rect',{x:G.c[0]-(small?105:153),y:y-52,width:small?210:306,height:114,rx:18,fill:'#162f43'});
+   const a=txt(inside,G.c[0],y-2,n===11?'企业转型决策':'三链循环',small?30:41,'middle','core-name');a.style.fill='#fff';
+   const b=txt(inside,G.c[0],y+36,n===11?'比较可行的经营方案':'区域协同 · 开放协同',small?21:25);b.style.fill='#c2d9dd';
+  }
   if(f>=0){question.replaceChildren();const val=dim[f][1], split=small&&val.length>17?(val.includes('，')?val.indexOf('，')+1:Math.ceil(val.length/2)):0;
-   const lines=split?[val.slice(0,split),val.slice(split)]:[val];lines.forEach((v,j)=>txt(question,G.c[0],G.c[1]+(small?160:183)+j*43,v,small?30:43))
+   const lines=split?[val.slice(0,split),val.slice(split)]:[val];lines.forEach((v,j)=>txt(question,G.c[0],G.c[1]+(small?138:145)+j*43,v,small?30:42))
   }
   $('#theory-eyebrow').textContent=n<10?'理论框架　/　三链与两协同':n===10?'理论框架　/　作用机制':n===11?'企业场景　/　转型决策':'实践调研　/　北京 · 哈尔滨';
   $('#theory-title').textContent=n<10?'理解企业转型，要从哪五个维度看？':n===10?'以三链循环为主干，研究开放与区域条件':n===11?'企业转型，需要回答三个相互关联的问题':'带着这些问题，我们走进北京和哈尔滨';
@@ -80,12 +120,12 @@ const theoryDeck=(()=>{
   const run=now=>{const p=animated?Math.min(1,(now-start)/950):1;els.forEach(e=>e.textContent=Math.round(+e.dataset.count*(1-(1-p)**3)));if(p<1)countFrame=requestAnimationFrame(run)};run(start)}
  function paint(n,animate=true){
   cancelAnimationFrame(frame);cancelAnimationFrame(countFrame);const before=state;step=n;root.dataset.step=n;
-  const G=geometry();layerArt(G);textAt(n,G);stats.hidden=n!==12;svg.style.display=n===12?'none':'block';
+  const G=geometry();if(layoutMode!==small){layerArt(G);layoutMode=small}textAt(n,G);stats.hidden=n!==12;svg.style.display=n===12?'none':'block';
   if(n===12){counts(animate&&!reduce.matches);return}
   const target=pose(n,G);
   if(!animate||!before||reduce.matches){draw(target);return}
-  const start=performance.now(),duration=n>=9?760:600;
-  function run(now){const t=Math.min(1,(now-start)/duration);draw(blend(before,target,t*t*(3-2*t)));if(t<1)frame=requestAnimationFrame(run)}
+  const start=performance.now(),duration=(n>=9||before.layer>.02)?850:610;
+  function run(now){const t=Math.min(1,(now-start)/duration);draw(t===1?target:blend(before,target,t));if(t<1)frame=requestAnimationFrame(run)}
   run(start)
  }
  function enter(){active=true;paint(0,false)}
