@@ -70,3 +70,23 @@ strong { color: var(--ink); font-weight: 650 }
   .connection i { animation: none }
   .field-photo img { transition: none!important }
 }
+
+/* Photo-led cover preview. Both compositions use the same slide content. */
+.photo-cover .hero { position: relative; display: block; isolation: isolate; background: var(--deep) }
+.photo-cover .field { display: contents }
+.photo-cover .field-photo { position: absolute; inset: 0; z-index: 0 }
+.photo-cover .field-photo img { object-position: center 36%; filter: brightness(1.26) }
+.photo-cover .field-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #091c32f5 0%, #0c2542d9 28%, #0d29467d 48%, #09213b14 69%, transparent 88%),
+              linear-gradient(0deg, #091d32b3, transparent 27%);
+}
+.photo-cover .intro { position: relative; z-index: 1; height: 100%; width: 47%; background: transparent }
+.photo-cover .atlas { position: absolute; z-index: 1; bottom: 23px; right: 51px; width: 520px; height: 86px; padding: 0 17px; gap: 14px; background: #102a48e8; border-top: 2px solid #9bb2cc }
+.photo-cover .city { gap: 7px }
+.photo-cover .city img { width: 97px; height: 82px }
+.photo-cover .city b { font-size: 29px; color: white }
+.photo-cover .city small { font-size: 12px; color: #d7e4f2 }
+.photo-cover .connection i { background: var(--orange) }
+.photo-cover .connection::after { border-color: var(--orange) }
+.photo-cover figcaption { top: 18px; bottom: auto; right: 25px; z-index: 1; min-height: 40px; font-size: 18px }

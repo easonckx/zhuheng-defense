@@ -7,7 +7,11 @@
 <title>铸衡智策 · 新文科实践创新大赛决赛答辩</title>
 <link rel="stylesheet" href="stage.css">
 <link rel="preload" href="assets/smiley-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="cover.css?v=field">
+<link rel="stylesheet" href="cover.css?v=field-overlay">
+<script>
+const preview = new URLSearchParams(location.search);
+if (preview.get('cover') === 'photo') document.documentElement.classList.add('photo-cover');
+</script>
 </head>
 <body>
 <main class="deck-viewport"><div class="deck-stage">
@@ -55,16 +59,18 @@ addEventListener('resize', fit);
 
 const photos = document.querySelectorAll('.field-photo img');
 const captions = ['汽车总装生产线', '实践队走访生产车间'];
-let photoIndex = 0;
-document.querySelector('#next-photo').addEventListener('click', () => {
-  photoIndex = 1 - photoIndex;
+let photoIndex = document.documentElement.classList.contains('photo-cover') || preview.get('photo') === 'walk' ? 1 : 0;
+function showPhoto(index) {
+  photoIndex = index;
   photos.forEach((photo, i) => {
-    photo.classList.toggle('alternate', i !== photoIndex);
-    photo.setAttribute('aria-hidden', String(i !== photoIndex));
+    photo.classList.toggle('alternate', i !== index);
+    photo.setAttribute('aria-hidden', String(i !== index));
   });
-  document.querySelector('#photo-caption').textContent = captions[photoIndex];
-  document.querySelector('#photo-count').textContent = photoIndex ? '02 / 02' : '01 / 02';
-});
+  document.querySelector('#photo-caption').textContent = captions[index];
+  document.querySelector('#photo-count').textContent = index ? '02 / 02' : '01 / 02';
+}
+showPhoto(photoIndex);
+document.querySelector('#next-photo').addEventListener('click', () => showPhoto(1 - photoIndex));
 </script>
 </body>
 </html>
