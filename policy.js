@@ -17,7 +17,6 @@ const policyDeck = (() => {
   ];
   const $=s=>document.querySelector(s), story=$('.story'), panel=$('.spotlight'), dialog=$('#evidence-dialog');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)'), docs=groups.flatMap(g=>g.docs), cells=[], rows=[];
-  const label=$('.stage-label');
   let active=false, step=0, fly=null;
   function detail(doc){
     dialog.querySelector('img').src='assets/'+doc[4]+'.webp';dialog.querySelector('img').alt=doc[4]==='beijing-field'?'实践队在北汽极狐园调研':doc[6];
@@ -44,7 +43,6 @@ const policyDeck = (() => {
     let g=i<3?0:i<6?1:2;rows[g].classList.add('shown');story.classList.add('has-file');
     cells[i].classList.add('reviewing');
     const d=docs[i];paper(d[4],d[6],d[2],d[3],d[4]==='beijing-field');
-    label.textContent=groups[g].title+'　/　'+d[0];
     if(!reduced.matches)panel.animate([{opacity:.2,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:350});
   }
   function clearFly(){if(fly){fly.anim.cancel();fly.el.remove();fly=null}}
@@ -67,8 +65,7 @@ const policyDeck = (() => {
     if(n===10){
       paper('walk','资金有限，制造企业该先改哪个环节？','企业决策 · 智启新程实践队走访','改造会怎样影响订单交付、现金周转和市场回报？',true);
       $('#paper-title').replaceChildren('资金有限，',document.createElement('br'),'制造企业该先改哪个环节？');
-      label.textContent='企业决策';
-    }else if(n>=2)showDoc(n-2);else label.textContent=n?'研究问题':'';
+    }else if(n>=2)showDoc(n-2);
     $('#step-back').hidden=!active;
   }
   function move(dir){if(!active||dialog.open)return false;const n=step+dir;if(n<0||n>10)return false;paint(n,true);return true}
