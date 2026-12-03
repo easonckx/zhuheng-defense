@@ -73,7 +73,7 @@ const productionDeck = (() => {
   }
   run.onclick=()=>{arcPaused=!arcPaused;arcClock()};
   root.addEventListener('click',e=>{
-    if(!active || view!==1 || gallery.open || e.defaultPrevented || e.target.closest('button,a,input,select,textarea,summary,.prod-reel') || getSelection()?.toString())return;
+    if(!active || view!==1 || gallery.open || e.defaultPrevented || e.composedPath().some(el=>el instanceof Element && el.matches('button,a,input,select,textarea,summary,.prod-reel')) || getSelection()?.toString())return;
     // Handle the plot and the surrounding slide once, without also advancing the deck.
     e.stopPropagation();
     arcPaused=motion.matches;
