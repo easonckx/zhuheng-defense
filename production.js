@@ -1,51 +1,31 @@
 const productionDeck = (() => {
-  const root = document.querySelector('#production'), $ = s => root.querySelector(s);
-  const gallery = document.querySelector('#prod-gallery'), g = s => gallery.querySelector(s);
-  const sites = productionSites, routes = productionRoutes;
-  const src = key => 'assets/production/'+key+'.webp';
-  let view = 0, site = 0, lane = 0, frame = 0;
-  const rows = (arr) => arr.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('');
-  const pad = n => String(n+1).padStart(2,'0');
-  const mk = (label,fn) => {const b=document.createElement('button');b.type='button';b.innerHTML=label;b.onclick=fn;return b};
-  sites.forEach((s,i) => {
-    const b = mk(`<img alt="" loading="lazy" src="${src(s.p[0][0])}"><span><small>${pad(i)}　${s.tag}</small><strong>${s.n}</strong></span>`,()=>selectSite(i));$('.prod-index').append(b);
-  });
-  function selectSite(i) {
-    site=i;const s=sites[i];lane=s.lane;
-    const im=$('.prod-hero img');im.src=src(s.p[0][0]);im.alt=s.p[0][1];
-    $('.prod-caption').textContent=s.p[0][1]+'　·　共 '+s.p.length+' 张';
-    $('.prod-hero').setAttribute('aria-label','查看'+s.n+'的 '+s.p.length+' 张现场照片');
-    $('.prod-meta').textContent=s.date+'　/　'+s.city+'　/　'+s.tag;
-    $('.prod-record h3').textContent=s.n;$('.prod-question').textContent=s.q;
-    $('.prod-record dl').innerHTML=rows([['走访记录',s.work],['现场发现',s.finding],['改造建议',s.choice]]);
-    $('.prod-record dl').title='材料依据：'+s.source+'、《实践调研报告》第五章';
-    $('.prod-index').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
-  }
-  const junction = flip => `<svg class="prod-junction ${flip?'exit':''}" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M0 150 H12 C50 150 47 50 79 50 H100"/><path d="M0 150 H100"/><path d="M0 150 H12 C50 150 47 250 79 250 H100"/></g><circle cx="12" cy="150" r="5" fill="currentColor"/></svg>`;
-  $('.prod-diagram').innerHTML='<div class="prod-terminal"><small>起点</small><b>定位瓶颈</b><span>哪道工序<br>影响全线？</span></div>'+junction(false)+'<div class="prod-tracks"></div>'+junction(true)+'<div class="prod-terminal end"><small>验证</small><b>局部试点</b><span>记录基线<br>对照复查</span></div>';
-  routes.forEach((r,i)=>$('.prod-tracks').append(mk(`<i>${pad(i)}</i><span>${r.signal}</span><em aria-hidden="true">→</em><strong>${r.action}</strong>`,()=>chooseLane(i))));
-  function chooseLane(i){
-    lane=i; const r=routes[i];$('.prod-proof-title h3').textContent=r.a;
-    $('.prod-tracks').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
-    $('.prod-proof dl').innerHTML=rows([['先试什么',r.test],['怎么验收',r.measure],['谁来复核',r.owner]]);
-    const related=$('.prod-related');related.replaceChildren();sites.forEach((s,j)=>{if(s.lane===i)related.append(mk(s.n+' ↗',()=>{selectSite(j);show(0);$('.prod-to-route').focus({preventScroll:true})}))});
-  }
-  function show(v){
-    view=v;$('.prod-field').hidden=!!v;$('.prod-model').hidden=!v;
-    root.querySelectorAll('[data-view]').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===v)));
-    if(v)chooseLane(lane);
-    root.scrollTop=0;
-  }
-  root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(+b.dataset.view));
-  $('.prod-to-route').onclick=()=>{show(1);$('.prod-tracks button[aria-pressed=true]').focus({preventScroll:true})};
+  const root=document.querySelector('#production'), $=s=>root.querySelector(s);
+  const gallery=document.querySelector('#prod-gallery'), g=s=>gallery.querySelector(s);
+  const sites=productionSites, src=key=>'assets/production/'+key+'.webp';
+  let view=0,site=0,frame=0;
   function photo(n){
     const s=sites[site];frame=n;const [key,caption]=s.p[n];g('img').src=src(key);g('img').alt=caption;
-    g('h2').textContent=s.n;g('figcaption').textContent=caption+'　·　'+s.source;g('footer span').textContent=(n+1)+' / '+s.p.length;
-    g('[data-back]').disabled=n===0;g('[data-forward]').disabled=n===s.p.length-1;
+    g('h2').textContent=s.n;g('figcaption').textContent=caption+'　·　'+s.source;
+    g('footer span').textContent=(n+1)+' / '+s.p.length;g('[data-back]').disabled=n===0;g('[data-forward]').disabled=n===s.p.length-1;
   }
-  $('.prod-hero').onclick=()=>{photo(0);gallery.showModal()};
-  g('[data-dismiss]').onclick=()=>gallery.close();
-  g('[data-back]').onclick=()=>photo(frame-1);g('[data-forward]').onclick=()=>photo(frame+1);
+  sites.forEach((s,i)=>{
+    const group=document.createElement('section');group.className='prod-stop';group.setAttribute('aria-label',s.n);
+    const photos=document.createElement('div');photos.className='prod-prints';
+    s.p.slice(0,i===0?3:2).forEach(([key,caption])=>{const im=document.createElement('img');im.src=src(key);im.alt=caption;im.loading='lazy';photos.append(im)});
+    const caption=document.createElement('div');caption.className='prod-stop-name';
+    caption.innerHTML=`<div><small>${s.city}　·　${s.date}</small><h3>${s.n}</h3></div><button type="button" aria-label="放大查看${s.n}的${s.p.length}张照片">${s.p.length} 张 ↗</button>`;
+    caption.querySelector('button').onclick=()=>{site=i;photo(0);gallery.showModal()};
+    group.append(photos,caption);$('.prod-field').append(group);
+  });
+  const model={"nodes":[["实际排多少","订单 · 库存","按交期扣除可用库存，","在整线产能内排产。","订单减少时，避免满产积压。"],["产线怎么调","品种 · 业务量","同款持续放量，可优化专线；","多品种小批量，优先缩短换型时间。","看产品组合，也看批量。"],["设备要不要添","需求持续时间 · 成本","短时高峰先比较调班与分批生产；","长期放量再核算购置、用电和维护。","节省的人工能否覆盖设备总成本？"],["改造何时做","停线时间 · 在手订单","把停线和复产爬坡算入工期，","比较分段改造与集中切换。","给已承诺的交期留出余量。"]],"tech":[["设备与工艺","能生产哪些产品"],["自动化与节拍","单个工位能做多快"],["瓶颈与良品率","整线能稳定交付多少"]],"demand":[["订单量与交期","要交多少、什么时候交"],["产品组合","同款放量还是多品种小批量"],["需求持续时间","短时高峰还是长期增长"]]};
+  const input=(title,rows)=>`<section><h3>${title}</h3>${rows.map(([k,v])=>`<p><b>${k}</b>　${v}</p>`).join('')}</section>`;
+  $('.prod-mobile-model').innerHTML='<div class="pm-input">'+input('技术改变供给能力',model.tech)+input('市场需求反馈到生产',model.demand)+'</div><h3 class="pm-center">可用产能与交付任务，共同决定怎样生产</h3><div class="pm-actions">'+model.nodes.map(([title,axis,a,b,tail])=>`<section><small>${axis}</small><h3>${title}</h3><p>${a}${b}</p><p>${tail}</p></section>`).join('')+'</div><p class="pm-return"><b>试产反馈</b>　核对实际节拍、良品率与交期，找出等待或返工的工序，再调整排产或改造范围。</p>';
+  function show(v){
+    view=v;$('.prod-field').hidden=!!v;$('.prod-model').hidden=!v;$('.prod-finding').hidden=!v;
+    $('#prod-title').textContent=v?'技术与需求怎样共同影响生产决策？':'走进北京与哈尔滨的五处生产现场';
+    root.scrollTop=0;
+  }
+  g('[data-dismiss]').onclick=()=>gallery.close();g('[data-back]').onclick=()=>photo(frame-1);g('[data-forward]').onclick=()=>photo(frame+1);
   gallery.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const n=frame+(e.key==='ArrowRight'?1:-1);if(n>=0&&n<sites[site].p.length)photo(n)}});
-  return {enter(){selectSite(0);show(new URLSearchParams(location.search).get('scene')==='production-model'?1:0)},close(){if(gallery.open)gallery.close()},move(dir){const next=view+dir;if(next<0||next>1)return false;show(next);return true}};
+  return {enter(){show(new URLSearchParams(location.search).get('scene')==='production-model'?1:0)},close(){if(gallery.open)gallery.close()},move(dir){const next=view+dir;if(next<0||next>1)return false;show(next);return true}};
 })();
