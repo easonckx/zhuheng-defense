@@ -110,7 +110,7 @@ const productionDeck = (() => {
   motion.addEventListener('change',()=>{paused=motion.matches;arcPaused=motion.matches;schedule();arcClock()});
   function show(v){
     view=v;$('.prod-field').hidden=!!v;$('.prod-model').hidden=!v;$('.prod-finding').hidden=!v;
-    $('#prod-title').textContent=v?'技术与需求怎样共同影响生产决策？':'走进北京与哈尔滨的五处生产现场';
+    $('#prod-title').textContent=v?'技术与需求怎样共同影响生产决策？':'生产链：企业转型，怎么转？';
     if(v){arcPaused=motion.matches;drawArc(0,false);reelFrame(0)}else{schedule();arcClock()}
     root.scrollTop=0;
   }

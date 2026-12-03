@@ -33,7 +33,7 @@ const valueDeck=(()=>{
   });
   function show(n){
     phase=n;$('.val-wall').hidden=!!n;$('.val-model').hidden=!n;
-    $('#value-title').textContent=n?'这次转型，值不值得投？':'从销售现场到使用现场，客户看重什么？';
+    $('#value-title').textContent=n?'这次转型，值不值得投？':'价值链：企业转型，值不值得转？';
     root.scrollTop=0;
   }
   return {enter(last=false){show(last?1:0)},close(){if(gallery.open)gallery.close()},move(dir){const n=phase+dir;if(n<0||n>1)return false;show(n);return true}};
