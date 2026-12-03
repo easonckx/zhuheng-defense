@@ -69,3 +69,64 @@
  .story:not(.docked) .story-foot {display:none}
 }
 @media print {.present-tools {display:none}.deck-stage {width:auto!important;height:auto!important}}
+/* The same three inks follow each chain from its heading to its policies. */
+.policy {background:#f4f3ef}
+.chain-head strong:nth-child(2),.policy-row:not(:last-child) .cell:nth-child(2){--ink-chain:#193f79;--wash:#e6edf5}
+.chain-head strong:nth-child(3),.policy-row:not(:last-child) .cell:nth-child(3){--ink-chain:#216054;--wash:#e4eee8}
+.chain-head strong:nth-child(4),.policy-row:not(:last-child) .cell:nth-child(4){--ink-chain:#805325;--wash:#f3ebdc}
+.chain-head strong {display:flex;align-items:center;gap:.35em;padding:.37em .45em;background:var(--ink-chain);color:#fff;border:0;border-radius:4px;line-height:1.18}
+.chain-head svg {width:.8em;height:.8em;flex:none;opacity:.88}
+.policy-row {border:0}
+.cell {background:var(--wash,#e4e7ea);color:var(--ink-chain,#234158);border-radius:3px}
+.cell.reviewing {background:var(--wash,#e4e7ea);box-shadow:inset 0 3px var(--ink-chain,#45647d)}
+.cell:hover,.cell:focus-visible {background:var(--wash,#e4e7ea);outline:2px solid var(--ink-chain,#45647d);outline-offset:-2px}
+.policy-row h3 {align-self:center;padding:0;color:#334856}
+.policy-row h3 small {color:#65737c}
+.cell img {opacity:.84}
+.story[data-step="10"] .cell {display:flex;align-items:center;gap:0;text-align:left}
+.story[data-step="10"] .cell b,.story[data-step="10"] .cell img {display:none}
+.story[data-step="10"] .cell span {color:var(--ink-chain,#234158);font-weight:600;text-wrap:balance}
+.story[data-step="10"] .story-foot {visibility:hidden}
+.story[data-step="10"] .spotlight {border:0;padding:0;background:#142f47;color:white;display:flex;flex-direction:column;overflow:hidden;border-radius:4px}
+.story[data-step="10"] .paper-copy {padding:24px 30px}
+.story[data-step="10"] .paper-copy small {color:#aacecf}
+.story[data-step="10"] .paper-copy h3 {color:#fff;line-height:1.45}
+.story[data-step="10"] .paper-copy p {color:#deeaec}
+@media screen and (orientation:landscape){
+ h1 {font-size:162px}.subtitle {font-size:43px}.achievements li {font-size:30px}.achievements h3 {font-size:30px}
+ .macro h2 {font-size:59px}.direction>span {font-size:94px}
+ .policy-body {top:229px;bottom:63px;gap:44px}
+ .chain-head,.policy-row {grid-template-columns:140px repeat(3,minmax(0,1fr));column-gap:16px}
+ .chain-head {height:75px;align-items:stretch;margin-bottom:17px}
+ .chain-head strong {font-size:39px}
+ #policy-levels {gap:16px;min-height:0}
+ .policy-row h3 {font-size:29px;line-height:1.4}
+ .policy-row h3 small {font-size:20px}
+ .cell {padding:15px 18px;grid-template-columns:minmax(0,1fr) 38px;gap:9px}
+ .cell img {width:38px;height:52px}.cell b {font-size:34px}.cell span {font-size:26px}
+ .cities {gap:16px}
+ .story[data-step="10"] .cell span {font-size:30px;line-height:1.48}
+ .spotlight {align-self:start;width:100%}
+ .paper-view {height:246px}
+ .paper-copy small {font-size:24px}.paper-copy h3 {font-size:37px}.paper-copy p {font-size:30px}
+ .story[data-step="10"] .spotlight {height:100%}
+ .story[data-step="10"] .paper-view {height:43%;min-height:0}
+ .story[data-step="10"] .paper-copy {flex:1;display:flex;flex-direction:column;justify-content:center}
+ .story[data-step="10"] .paper-copy h3 {font-size:43px}
+}
+@media screen and (orientation:portrait){
+ .chain-head {align-items:stretch;height:auto;margin-bottom:7px}
+ .chain-head strong {font-size:16px;justify-content:center}
+ .chain-head svg {display:none}
+ .policy-row.shown {margin-bottom:7px;min-height:77px}
+ .cell {height:100%;padding:9px 5px}.cell b {font-size:16px}
+ .story[data-step="10"] .cell span {font-size:14px;margin:0}
+ .story[data-step="10"] .paper-copy {padding:16px 18px 20px}
+ .story[data-step="10"] .paper-copy h3 {font-size:22px}
+ .story[data-step="10"] .paper-copy p {font-size:17px}
+}
+.cell em {font-style:normal}
+@media (orientation:landscape){.cell em {white-space:nowrap}}
+.story[data-step="10"] .stage-label {visibility:hidden}
+.story[data-step="10"] .paper-copy h3 {text-wrap:wrap}
+@media screen and (orientation:landscape){.story[data-step="10"] .paper-copy h3 {font-size:39px}}

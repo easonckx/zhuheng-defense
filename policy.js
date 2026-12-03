@@ -31,7 +31,7 @@ const policyDeck = (() => {
     if(gi===2){parent.className='cities';row.append(parent)}
     for(const doc of g.docs){
       const button=document.createElement('button');button.className='cell';button.disabled=true;
-      const b=document.createElement('b'),s=document.createElement('span'),im=new Image();b.textContent=doc[0];s.textContent=doc[1];im.src='assets/'+doc[4]+'.webp';im.alt='';
+      const b=document.createElement('b'),s=document.createElement('span'),im=new Image();b.textContent=doc[0];s.textContent=doc[1];if(doc[4]==='ai-manufacturing-page')s.innerHTML='<em>“人工智能+制造”</em><wbr>专项行动';button.title=doc[6];button.setAttribute('aria-label','查看'+doc[6]);im.src='assets/'+doc[4]+'.webp';im.alt='';
       button.append(b,s,im);button.onclick=()=>detail(doc);parent.append(button);cells.push(button);
     }
     $('#policy-levels').append(row);rows.push(row);
@@ -66,6 +66,7 @@ const policyDeck = (() => {
     cells.forEach((c,i)=>{const seen=n>i+2;c.classList.toggle('seen',seen);c.classList.toggle('reviewing',i+2===n);c.disabled=!seen});
     if(n===10){
       paper('walk','资金有限，制造企业该先改哪个环节？','企业决策 · 智启新程实践队走访','改造会怎样影响订单交付、现金周转和市场回报？',true);
+      $('#paper-title').replaceChildren('资金有限，',document.createElement('br'),'制造企业该先改哪个环节？');
       label.textContent='企业决策';
     }else if(n>=2)showDoc(n-2);else label.textContent=n?'研究问题':'';
     $('#step-back').hidden=!active;
