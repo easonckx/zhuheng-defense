@@ -7,7 +7,7 @@
 <title>铸衡智策 · 新文科实践创新大赛决赛答辩</title>
 <link rel="stylesheet" href="stage.css">
 <link rel="preload" href="assets/smiley-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="cover.css?v=chapters"><link rel="stylesheet" href="policy.css?v=story1">
+<link rel="stylesheet" href="cover.css?v=chapters"><link rel="stylesheet" href="policy.css?v=scroll2">
 
 </head>
 <body>
@@ -50,12 +50,12 @@
     <div class="ledger"><div class="chain-head"><span></span><strong>创新链</strong><strong>生产链</strong><strong>价值链</strong></div><div id="policy-levels"></div></div>
     <aside class="spotlight" aria-label="当前文件"><div class="paper-view"><img id="paper-img" alt=""></div><div class="paper-copy"><small id="paper-meta"></small><h3 id="paper-title"></h3><p id="paper-detail"></p></div></aside>
   </div>
-  <div class="story-foot"><span class="stage-label"></span><div class="policy-tools"><button id="story-pause">暂停</button><button id="story-overview">全览</button><button id="story-replay">重播</button></div></div>
+  <div class="story-foot"><span class="stage-label"></span><div class="policy-tools"><span class="cue">滚动探索 ↓</span><input id="story-position" type="range" min="0" max="10000" value="0" aria-label="政策背景演示进度"><button id="story-pause">播放</button><button id="story-overview">全览</button></div></div>
 </div>
 </section>
 </div></main>
 <dialog id="evidence-dialog"><button id="close-evidence" aria-label="关闭大图">关闭 ×</button><img alt=""><p></p><a target="_blank" rel="noopener">查看原文 ↗</a></dialog>
-<script src="policy.js?v=story1"></script>
+<script src="policy.js?v=scroll2"></script>
 <script>
 const stage = document.querySelector('.deck-stage');
 function fit() {

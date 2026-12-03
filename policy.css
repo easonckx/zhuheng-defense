@@ -54,3 +54,13 @@
 #evidence-dialog::backdrop {background:#0e243be0}
 @media(prefers-reduced-motion:reduce){.deck-stage *{transition:none!important;animation:none!important}}
 @media print {.story .direction {transform:scale(.415);color:#183854}.story .hall,.story .hall-credit,.story-foot {display:none}.story .macro,.story .policy-body,.story .policy-row,.story .cell,.story .spotlight{opacity:1;visibility:visible}}
+/* Scrubbing supplies the exact frame; CSS must not keep moving after the gesture. */
+.story * {transition:none}
+.story {touch-action:pinch-zoom}
+.flying-paper {position:absolute;top:0;left:0;z-index:3;display:none;pointer-events:none;transform-origin:0 0;background:white;object-fit:contain;border:1px solid #becbd5}
+.policy-tools {align-items:center;gap:15px}
+.policy-tools .cue {font-size:19px;color:#4a6377}
+.on-photo .policy-tools .cue {color:white}
+#story-position {width:145px;accent-color:#2459b7;cursor:pointer;touch-action:none}
+.on-photo #story-position {accent-color:#a5c9ff}
+@media print {.flying-paper{display:none!important}}
