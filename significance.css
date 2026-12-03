@@ -4,5 +4,21 @@
 .sig-heading small{display:block;margin:0 0 6px;color:#536e60;font:400 22px/1.25 var(--display);letter-spacing:.12em}.sig-heading h2{font-size:64px;color:#204e42}.sig-heading p{font-size:29px}.sig-rows h3{font-size:37px}
 @media(orientation:portrait){.sig-heading small{font-size:14px}.sig-heading h2{font-size:clamp(27px,6.7vw,43px);text-wrap:balance}.sig-heading p{font-size:17px}.sig-rows h3{font-size:21px}}
 .sig-slogan{margin:0;padding:22px 10px 5px;text-align:center;border-top:1px solid #afbeb0;color:#244f44;font:400 44px/1.35 var(--display)}.sig-slogan span{white-space:nowrap}
-#thanks{background:#f6f5ee;color:#204b40}.thanks-page{height:100%;display:grid;grid-template-columns:.84fr 1.16fr;align-items:center;gap:64px;padding:50px 6.2%}.thanks-copy{border-top:2px solid #9fb6a2;padding:32px 0}.thanks-project{font:400 28px/1.4 var(--display);letter-spacing:.15em;color:#557666}.thanks-copy h2{margin:38px 0 18px;font:400 112px/1.2 var(--display);letter-spacing:.035em}.thanks-invite{font-size:31px;color:#426656}.thanks-team{margin:84px 0 0;font-size:21px;line-height:1.7;color:#5d7368}.thanks-team strong{font:400 27px/1.5 var(--display);color:#244c42}.thanks-photo img{display:block;width:100%;height:auto}.thanks-photo figcaption{padding:10px 0;border-bottom:1px solid #b9c5b8;color:#586e61;font-size:19px;letter-spacing:.05em}
-@media(orientation:portrait){.sig-slogan{padding:16px 0 3px;font-size:24px;text-wrap:balance}.thanks-page{height:auto;min-height:100%;align-content:center;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:24px;padding:30px 22px}.thanks-copy{padding:18px 0 0}.thanks-project,.thanks-team{font-size:15px}.thanks-copy h2{font-size:58px;margin:16px 0 8px}.thanks-invite,.thanks-team strong{font-size:19px}.thanks-team{margin:20px 0 0}.thanks-photo figcaption{font-size:13px}}
+@media(orientation:portrait){.sig-slogan{padding:16px 0 3px;font-size:24px;text-wrap:balance}}
+.deck-stage:has(#thanks.active)>.deck-header{visibility:hidden}
+.deck-stage>#thanks{padding:0;overflow:hidden;background:#101818;color:#fff}
+.thanks-room{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.thanks-wall{position:absolute;left:-24%;top:-52%;width:148%;height:204%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;pointer-events:none;transform:perspective(2600px) rotateX(17deg) rotateY(-7deg) rotateZ(12deg);transform-origin:50% 50%}
+.thanks-lane{min-width:0;animation:wall-drift 145s linear infinite;animation-play-state:paused}
+#thanks.active .thanks-lane{animation-play-state:running}
+.thanks-lane:nth-child(2n){animation-duration:157s;animation-delay:-45s}.thanks-lane:nth-child(3n){animation-delay:-78s}.thanks-lane:nth-child(5){animation-delay:-33s}
+.thanks-strip img{display:block;width:100%;height:auto;max-height:none}.thanks-strip img+img{display:none}
+@keyframes wall-drift{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.thanks-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.69) 0%,rgba(0,0,0,.53) 46%,rgba(0,0,0,.6) 100%);pointer-events:none}
+.thanks-words,.thanks-sign{position:relative;text-align:center;text-shadow:0 2px 18px #000a}
+.thanks-words h2{font:400 132px/1.16 var(--display);letter-spacing:.09em;text-indent:.09em}.thanks-words p{font-size:38px;letter-spacing:.19em;text-indent:.19em;margin-top:21px}
+.thanks-sign{position:absolute;bottom:9%;display:flex;align-items:center;gap:20px;font:400 27px/1.4 var(--display);letter-spacing:.1em}.thanks-sign i{width:36px;height:1px;background:#d8c6a1}
+.thanks-back{position:absolute;left:24px;top:20px;display:grid;place-items:center;width:48px;height:48px;opacity:0;border-radius:50%;background:#152020aa;color:white;text-decoration:none;font-size:23px}.thanks-back:hover,.thanks-back:focus-visible{opacity:1}
+@media(orientation:portrait){.thanks-wall{left:-40%;width:180%;top:-40%;height:180%;grid-template-columns:repeat(3,minmax(0,1fr));transform:perspective(1500px) rotateX(13deg) rotateY(-5deg) rotateZ(10deg)}.thanks-lane:nth-child(n+4){display:none}.thanks-strip img+img{display:block}.thanks-words h2{font-size:clamp(58px,16vw,100px)}.thanks-words p{font-size:clamp(19px,5.2vw,30px);margin-top:16px}.thanks-sign{font-size:19px;gap:10px;bottom:9%}.thanks-sign i{width:24px}.thanks-back{width:40px;height:40px;left:6px;top:6px}}
+@media(hover:none){.thanks-back{opacity:.72}}
+@media(prefers-reduced-motion:reduce){#thanks .thanks-lane{animation:none;transform:translateY(-25%)}}

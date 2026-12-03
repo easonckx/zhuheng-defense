@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="value.css?v=pay2">
 <link rel="stylesheet" href="product.css?v=overview1">
 <link rel="stylesheet" href="outcomes.css?v=inline4">
-<link rel="stylesheet" href="significance.css?v=closing1">
+<link rel="stylesheet" href="significance.css?v=wall1">
 </head>
 <body>
 <main class="deck-viewport"><div class="deck-stage">
@@ -188,8 +188,10 @@
 <p class="sig-slogan">让更多中国制造企业<span>转得起、走得稳。</span></p>
 </div></section>
 <section id="thanks" class="slide" data-chapter="致谢" aria-labelledby="thanks-title">
-<div class="thanks-page"><div class="thanks-copy"><p class="thanks-project">铸衡智策</p><h2 id="thanks-title">感谢聆听</h2><p class="thanks-invite">敬请各位评委老师批评指正。</p><p class="thanks-team">对外经济贸易大学<br><strong>智启新程实践队</strong></p></div>
-<figure class="thanks-photo"><img src="assets/field-route/00.webp" alt="智启新程实践队调研合影"><figcaption>智启新程实践队 · 调研留影</figcaption></figure></div>
+<div class="thanks-room"><div class="thanks-wall" aria-hidden="true"></div><div class="thanks-shade" aria-hidden="true"></div>
+<div class="thanks-words"><h2 id="thanks-title">感谢聆听</h2><p>敬请各位批评指正</p></div>
+<p class="thanks-sign"><span>铸衡智策</span><i aria-hidden="true"></i>让转型有据</p>
+<a class="thanks-back" href="#significance" aria-label="返回项目意义">←</a></div>
 </section></div></main>
 <dialog id="outcome-proof" aria-labelledby="op-proof-title"><div class="pd-dialogbar"><strong id="op-proof-title"></strong><button type="button" autofocus>关闭 ×</button></div><img alt=""><video controls playsinline preload="none" hidden></video><a class="mx-original" target="_blank" rel="noopener" hidden>单独打开视频 ↗</a></dialog>
 <dialog id="pd-figure" aria-labelledby="pd-figure-title"><div class="pd-dialogbar"><strong id="pd-figure-title"></strong><button type="button" autofocus>关闭 ×</button></div><img alt=""></dialog>
@@ -271,6 +273,20 @@ function showSlide() {
   for (const link of links) {
     if (chapter && link.hash === '#' + chapter.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
+  }
+  if(selected.id==='thanks' && !document.querySelector('.thanks-wall').childElementCount){
+    const wall=document.querySelector('.thanks-wall');
+    for(let i=0;i<6;i++){
+      const lane=document.createElement('div');lane.className='thanks-lane';
+      for(let j=0;j<2;j++){
+        const group=document.createElement('div');group.className='thanks-strip';
+        for(const k of [i,(i+3)%6]){
+          const img=document.createElement('img');img.alt='';img.src='assets/closing/wall-'+k+'.webp';img.width=480;img.height=[3168,3168,3168,3168,3168,2880][k];group.append(img);
+        }
+        lane.append(group);
+      }
+      wall.append(lane);
+    }
   }
   outcomeMedia.setActive(selected.id==='media');
   revealCurrentChapter();
