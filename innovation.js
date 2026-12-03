@@ -33,11 +33,6 @@ const innovationDeck = (() => {
       photos:[['09_02','队员通过视频会议访谈海安集团'],['09_01','海安集团与实践队线上交流']]
     }
   ];
-  const findings = [
-    {title:'先找到要解决的生产问题', text:'园区能帮企业找到资源和伙伴，但把展品变成产品，还得明确谁会使用、用在哪道工序、怎样验收。', ids:[1,2], image:'04_06'},
-    {title:'把样机放回系统里验证', text:'从航空结构件到手术机器人，验证对象逐步从部件扩大到整机。工艺能重复、运行够稳定，企业才有采用的依据。', ids:[0,4], image:'08_02'},
-    {title:'让现场经验参与下一轮改进', text:'工业智能体需要工程师解释数据，巨型轮胎需要矿山运行记录。把岗位判断和使用反馈带回研发，方案才有修正的方向。', ids:[3,5], image:'07_08'}
-  ];
   const root = document.querySelector('#innovation');
   const tabs = Array.from(root.querySelectorAll('[data-phase]'));
   const panels = Array.from(root.querySelectorAll('.innovation-panel'));
@@ -54,12 +49,8 @@ const innovationDeck = (() => {
     card.onclick = () => openCase(i);
     board.append(card);
   });
-  findings.forEach(item => {
-    const article = document.createElement('article');
-    const related = item.ids.map(i => `<button data-case="${i}">${cases[i].name} ↗</button>`).join('');
-    article.innerHTML = `<img loading="lazy" src="${photo(item.image)}" alt="${cases.flatMap(c=>c.photos).find(p=>p[0]===item.image)[1]}"><h3>${item.title}</h3><p>${item.text}</p><div class="finding-links">${related}</div>`;
-    root.querySelector('.innovation-findings').append(article);
-    article.querySelectorAll('[data-case]').forEach(btn => btn.onclick = () => openCase(Number(btn.dataset.case)));
+  root.querySelectorAll('.decision-evidence button').forEach(btn => {
+    btn.onclick = () => openCase(Number(btn.dataset.case));
   });
   function openCase(i) {
     currentCase = i;
@@ -118,7 +109,7 @@ const innovationDeck = (() => {
       if (next>=0 && next<cases[currentCase].photos.length) openPhoto(next);
     }
   });
-  const titles = ['一项新技术，怎样走进生产现场？','技术从样品走向应用，要满足哪些条件？','技术成果如何成为企业可用的能力？'];
+  const titles = ['创新链：企业转型，先转什么？','创新受阻的环节不同，优先投入的方向也不同'];
   function show(n) {
     phase = n;
     root.querySelector('#innovation-title').textContent = titles[n];
@@ -128,7 +119,7 @@ const innovationDeck = (() => {
   }
   tabs.forEach((tab,i) => tab.onclick = () => show(i));
   return {
-    enter(){ show(0); },
+    enter(){ show(new URLSearchParams(location.search).get('scene') === 'findings' ? 1 : 0); },
     close(){ if (dialog.open) dialog.close(); },
     move(dir){ const n = phase+dir; if(n<0 || n>=panels.length) return false; show(n); return true; }
   };

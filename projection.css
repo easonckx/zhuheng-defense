@@ -134,3 +134,7 @@
 .story[data-step="10"] .stage-label {visibility:hidden}
 .story[data-step="10"] .paper-copy h3 {text-wrap:wrap}
 @media screen and (orientation:landscape){.story[data-step="10"] .paper-copy h3 {font-size:39px}}
+@media screen and (orientation:landscape){
+ .macro {right:62px}
+ .macro #policy-title {font-size:48px;line-height:1.35;text-wrap:balance}
+}
