@@ -18,19 +18,13 @@ const policyDeck = (() => {
   const $=s=>document.querySelector(s), story=$('.story'), panel=$('.spotlight'), dialog=$('#evidence-dialog');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)'), docs=groups.flatMap(g=>g.docs), cells=[], rows=[];
   const pauseButton=$('#story-pause'), overview=$('#story-overview'), label=$('.stage-label');
-  let active=false, playing=false, progress=0, frame=0, last=0, lastPaper=-2, geometry=null;
-  const slider=$('#story-position'), direction=$('.direction'), hall=$('.hall'), credit=$('.hall-credit'), macro=$('.macro'), body=$('.policy-body');
-  const img=$('#paper-img'), fly=new Image();fly.alt='';fly.className='flying-paper';story.append(fly);
-  const clamp=x=>Math.min(1,Math.max(0,x)), ease=x=>{x=clamp(x);return x*x*(3-2*x)};
-  const OPEN=.16, SLOT=.1, END=OPEN+8*SLOT, DURATION=37000;
-  function stop(){playing=false;cancelAnimationFrame(frame);last=0}
-
+  let started=false, active=false, paused=true, finished=false, timer=0, remaining=0, due=0, cursor=0, fly=null, dialogHold=false;
   function detail(doc){
     dialog.querySelector('img').src='assets/'+doc[4]+'.webp';dialog.querySelector('img').alt=doc[4]==='beijing-field'?'实践队在北汽极狐园调研':doc[6];
     dialog.querySelector('p').textContent=doc[6]+' · '+doc[2];dialog.querySelector('a').href=doc[5];
-    stop();render();dialog.showModal();
+    dialogHold=true;hold();dialog.showModal();
   }
-  $('#close-evidence').onclick=()=>dialog.close();
+  $('#close-evidence').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{dialogHold=false;resume()});
   groups.forEach((g,gi)=>{
     const row=document.createElement('section');row.className='policy-row';row.innerHTML='<h3><small>0'+(gi+1)+'</small>'+g.title+'</h3>';
     const parent=gi===2?document.createElement('div'):row;
@@ -42,93 +36,70 @@ const policyDeck = (() => {
     }
     $('#policy-levels').append(row);rows.push(row);
   });
+  const events=[];
+  function at(time,fn){events.push([time,fn])}
   function paper(image,title,meta,body,photo){
     panel.classList.toggle('photo',photo);$('#paper-img').src='assets/'+image+'.webp';$('#paper-img').alt=photo?meta:title+'原文图';
     $('#paper-meta').textContent=meta;$('#paper-title').textContent=title;$('#paper-detail').textContent=body;
   }
-  function bounds(){
-    const base=story.getBoundingClientRect(), k=base.width/story.offsetWidth;
-    const box=el=>{const r=el.getBoundingClientRect();return [(r.left-base.left)/k,(r.top-base.top)/k,r.width/k,r.height/k]};
-    geometry={from:box($('.paper-view')),to:cells.map(c=>box(c.querySelector('img')))};
+  function showDoc(i){
+    let g=i<3?0:i<6?1:2;rows[g].classList.add('shown');story.classList.add('has-file');
+    cells[i].classList.add('reviewing');
+    const d=docs[i];paper(d[4],d[6],d[2],d[3],d[4]==='beijing-field');
+    label.textContent=groups[g].title+'　/　'+d[0];
+    if(!reduced.matches)panel.animate([{opacity:.2,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:350});
   }
-  function fade(el,v){el.style.opacity=v;el.style.visibility=v>0?'visible':'hidden'}
-  function render(){
-    const t=progress, calm=reduced.matches;
-    const dock=ease(t/.125), q=ease((t-.073)/.065), framework=ease((t-.115)/.045);
-    const d=calm?Number(dock>=.5):dock;
-    direction.style.transform='translate('+26*(1-d)+'px,'+190*(1-d)+'px) scale('+(1.02-.605*d)+')';
-    direction.style.color='rgb('+[24,56,84].map(v=>Math.round(255+(v-255)*dock)).join(',')+')';
-    fade(hall,1-dock);fade(credit,1-ease(t/.04));fade(macro,q);fade(body,framework);
-    macro.style.transform='translateY('+(calm?0:15*(1-q))+'px)';
-    const n=t>=END?8:t<OPEN?-1:Math.min(7,Math.floor((t-OPEN)/SLOT));
-    const phase=n<0?0:clamp((t-OPEN-n*SLOT)/SLOT), g=n<3?0:n<6?1:2;
-    if(n!==lastPaper){
-      lastPaper=n;
-      if(n===8)paper('walk','资金有限，制造企业该先改哪个环节？','企业决策 · 智启新程实践队走访','改造会怎样影响订单交付、现金周转和市场回报？',true);
-      else if(n>=0){const v=docs[n];paper(v[4],v[6],v[2],v[3],v[4]==='beijing-field');fly.src=img.src}
-    }
-    label.textContent=n===8?'企业决策':n<0?'研究问题':groups[g].title+'　/　'+docs[n][0];
-    fade(label,q);
-    const arrival=ease(phase/.15),travel=ease((phase-.59)/.38),departure=ease((phase-.81)/.19);
-    const finalFade=ease((t-END)/(1-END));
-    fade(panel,n===8?finalFade:n<0?0:arrival*(1-departure));
-    img.style.opacity=n===8?1:1-ease((phase-.59)/.07);
-    img.style.transform=calm||n===8?'none':'scale('+(.955+.045*ease(phase/.59))+')';
-    rows.forEach((r,i)=>fade(r,ease((t-OPEN-[0,3,6][i]*SLOT)/.016)));
-    cells.forEach((c,i)=>{
-      const seen=i<n||i===n&&travel>=.98, reading=i===n&&!seen;
-      c.classList.toggle('reviewing',reading);c.classList.toggle('seen',seen);
-      c.disabled=!seen;fade(c,i<n?1:i===n?arrival:0);
-      c.querySelector('img').style.opacity=i<n?1:i===n?ease((travel-.86)/.14):0;
-    });
-    fly.style.display='none';
-    if(!calm && n>=0 && n<8 && phase>.59 && phase<.98){
-      if(!geometry)bounds();
-      const a=geometry.from,b=geometry.to[n],x=travel, mix=i=>a[i]+(b[i]-a[i])*x;
-      Object.assign(fly.style,{display:'block',width:a[2]+'px',height:a[3]+'px',transform:'translate('+mix(0)+'px,'+mix(1)+'px) scale('+mix(2)/a[2]+','+mix(3)/a[3]+')',opacity:1-ease((phase-.95)/.03)});
-    }
-    slider.value=Math.round(t*10000);slider.setAttribute('aria-valuetext',Math.round(t*100)+'%');
-    story.classList.toggle('on-photo',dock<.68);pauseButton.textContent=playing?'暂停':t===1?'重播':'播放';
-    pauseButton.setAttribute('aria-pressed',String(playing));overview.disabled=t===1;
+  function clearFly(){if(fly){fly.anim.cancel();fly.el.remove();fly=null}}
+  function file(i){
+    clearFly();const c=cells[i];c.classList.remove('reviewing');c.disabled=false;c.classList.add('seen');
+    if(reduced.matches)return;
+    const src=$('#paper-img'),target=c.querySelector('img'),s=story.getBoundingClientRect(),a=src.getBoundingClientRect(),b=target.getBoundingClientRect(),scale=s.width/story.offsetWidth;
+    const el=src.cloneNode();el.removeAttribute('id');el.alt='';el.style.cssText='position:absolute;z-index:3;pointer-events:none;transform-origin:0 0;background:#fff;object-fit:contain;border:1px solid #bccbd7;left:'+((a.left-s.left)/scale)+'px;top:'+((a.top-s.top)/scale)+'px;width:'+a.width/scale+'px;height:'+a.height/scale+'px';
+    story.append(el);const anim=el.animate([{transform:'none',opacity:1},{transform:'translate('+((b.left-a.left)/scale)+'px,'+((b.top-a.top)/scale)+'px) scale('+b.width/a.width+','+b.height/a.height+')',opacity:.8}],{duration:560,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+    fly={el,anim};anim.onfinish=()=>{if(fly?.el===el)clearFly()};
   }
-  function seek(v){stop();progress=clamp(v);render()}
-  function tick(time){
-    if(!active||!playing)return;
-    if(last)progress=clamp(progress+(time-last)/DURATION);last=time;
-    if(progress>=1)stop();render();if(playing)frame=requestAnimationFrame(tick);
+  function final(){
+    clearTimeout(timer);timer=0;clearFly();finished=true;story.classList.add('docked','framed','has-file');
+    rows.forEach(r=>r.classList.add('shown'));cells.forEach(c=>{c.classList.remove('reviewing');c.classList.add('seen');c.disabled=false});
+    paper('walk','资金有限，制造企业该先改哪个环节？','企业决策 · 智启新程实践队走访','改造会怎样影响订单交付、现金周转和市场回报？',true);
+    label.textContent='企业决策';sync();
   }
-  function toggle(){
-    if(!active||dialog.open)return;
-    if(playing)stop();else{if(progress===1)progress=0;last=0;playing=true;frame=requestAnimationFrame(tick)}
-    render();
+  at(5100,()=>{story.classList.add('docked');label.textContent='国家方向'});
+  at(6900,()=>{story.classList.add('framed')});
+  docs.forEach((_,i)=>{at(7400+i*3650,()=>showDoc(i));at(7400+i*3650+3000,()=>file(i))});
+  at(37000,final);
+  function sync(){
+    const ready=!started&&!finished;
+    story.classList.toggle('ready',ready);
+    pauseButton.disabled=overview.disabled=finished;
+    $('#story-replay').disabled=ready;
+    pauseButton.textContent=ready?'▶ 点击播放':paused?'继续':'暂停';
   }
-  function enter(){active=true;geometry=null;seek(reduced.matches?1:0)}
-  function close(){active=false;stop();if(dialog.open)dialog.close()}
-  pauseButton.onclick=toggle;overview.onclick=()=>seek(1);slider.oninput=()=>seek(Number(slider.value)/10000);
-  // Normalize browser wheel units while preserving distance and direction.
-  function scrollDelta(e){return e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)}
-  window.addEventListener('wheel',e=>{
-    if(!active||dialog.open||e.ctrlKey||e.metaKey||Math.abs(e.deltaY)<Math.abs(e.deltaX)||!e.deltaY)return;
-    e.preventDefault();seek(progress+scrollDelta(e)/5200);
-  },{passive:false});
-  let touch=null;
-  story.addEventListener('touchstart',e=>{
-    touch=e.touches.length===1&&!e.target.closest('input,button,a')?e.touches[0].clientY:null;
-  },{passive:true});
-  story.addEventListener('touchmove',e=>{
-    if(!active||dialog.open||e.touches.length!==1){touch=null;return}
-    if(touch===null)return;
-    const y=e.touches[0].clientY;e.preventDefault();seek(progress+(touch-y)/(Math.max(350,innerHeight)*4));touch=y;
-  },{passive:false});
-  for(const type of ['touchend','touchcancel'])story.addEventListener(type,()=>{touch=null});
-  document.addEventListener('keydown',e=>{
-    if(!active||dialog.open||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,button,a'))return;
-    if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}
-    else if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();seek(e.key==='End'?1:e.key==='Home'?0:progress+(e.key==='ArrowDown'?.017:-.017))}
+  function hold(){
+    if(timer){clearTimeout(timer);timer=0;remaining=Math.max(0,due-performance.now())}
+    fly?.anim.pause();
+  }
+  function resume(){
+    if(!active||paused||finished||document.hidden||dialogHold||timer)return;
+    fly?.anim.play();due=performance.now()+remaining;timer=setTimeout(()=>{
+      timer=0;const [time,fn]=events[cursor++];fn();
+      if(!finished&&cursor<events.length){remaining=events[cursor][0]-time;resume()}
+    },remaining);
+  }
+  function enter(){
+    hold();clearFly();active=true;finished=started=false;paused=true;cursor=0;remaining=events[0][0];
+    story.className='story';label.textContent='';cells.forEach(c=>{c.classList.remove('seen','reviewing');c.disabled=true});rows.forEach(r=>r.classList.remove('shown'));sync();
+
+  }
+  function close(){active=false;hold();clearFly();if(dialog.open)dialog.close()}
+  function toggle(){if(!active||finished)return;started=true;paused=!paused;if(paused)hold();else resume();sync()}
+  pauseButton.onclick=toggle;overview.onclick=final;$('#story-replay').onclick=()=>{enter();toggle()};
+  story.addEventListener('click',e=>{
+    if(active&&!started&&!finished&&!e.target.closest('a,button,input')&&!getSelection()?.toString())toggle();
   });
-  addEventListener('resize',()=>{geometry=null;if(active)render()});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&active){stop();render()}});
-  reduced.addEventListener('change',()=>{if(active)seek(reduced.matches?1:progress)});
-  let printAt=0;addEventListener('beforeprint',()=>{printAt=progress;seek(1)});addEventListener('afterprint',()=>seek(printAt));
+  document.addEventListener('visibilitychange',()=>document.hidden?hold():resume());
+  document.addEventListener('keydown',e=>{if(active&&!dialog.open&&e.code==='Space'&&!e.repeat&&!e.target.closest('button,a,input')){e.preventDefault();toggle()}});
+
+  addEventListener('beforeprint',final);
   return {enter,close};
 })();
