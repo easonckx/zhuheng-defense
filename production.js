@@ -19,11 +19,11 @@ const productionDeck = (() => {
   const quadrants=[{"title":"实际排多少","x":"可用库存","xl":"少","xh":"多","y":"订单量","yl":"少","yh":"多","tag":"按交期核对缺口","cells":["按交期加排","先发库存，再补缺口","按单小批生产","减排，优先去库存"]},{"title":"产线怎么调","x":"单品批量","xl":"小","xh":"大","y":"产品品种","yl":"少","yh":"多","tag":"看换型与工位利用","cells":["共用工位，快速换型","按产品族分线","共线间歇生产","专线连续生产"]},{"title":"设备要不要添","x":"需求持续时间","xl":"短","xh":"长","y":"设备总成本","yl":"低","yh":"高","tag":"以节省的人工费核算回收期","cells":["调班或外协调峰","先测回收期，再投资","优先用现有设备","按订单分批添设备"]},{"title":"改造何时做","x":"可用停线窗口","xl":"短","xh":"长","y":"交付压力","yl":"低","yh":"高","tag":"停线与复产一起算","cells":["先保交付，推迟切换","留出产能，分段改造","分批调整工位","集中改造，预留试产"]}];
   const chart=$('.arc-chart'),tabs=$('.arc-tabs'),run=$('.arc-run');
   const portrait=matchMedia('(orientation: portrait)');
-  const arcPeriod=9000;
+  const arcPeriod=5000;
   let arcIndex=0,arcTimer,arcPaused=true;
   quadrants.forEach((q,i)=>{
     const btn=document.createElement('button');btn.type='button';btn.textContent=['排产量','调产线','添设备','定时机'][i];
-    btn.setAttribute('aria-label',q.title);btn.onclick=()=>{arcPaused=true;drawArc(i,true)};tabs.append(btn);
+    btn.setAttribute('aria-label',q.title);btn.onclick=()=>{arcPaused=motion.matches;drawArc(i,true)};tabs.append(btn);
   });
   function arcClock(){
     clearTimeout(arcTimer);
@@ -72,6 +72,13 @@ const productionDeck = (() => {
     arcClock();
   }
   run.onclick=()=>{arcPaused=!arcPaused;arcClock()};
+  root.addEventListener('click',e=>{
+    if(!active || view!==1 || gallery.open || e.defaultPrevented || e.target.closest('button,a,input,select,textarea,summary,.prod-reel') || getSelection()?.toString())return;
+    // Handle the plot and the surrounding slide once, without also advancing the deck.
+    e.stopPropagation();
+    arcPaused=motion.matches;
+    drawArc((arcIndex+1)%quadrants.length,true);
+  });
   new ResizeObserver(()=>{if(active && view===1)drawArc(arcIndex,false)}).observe(chart);
   document.addEventListener('visibilitychange',arcClock);gallery.addEventListener('close',arcClock);
   const reel=$('.prod-reel'),reelImage=$('.reel-open img'),reelPlay=$('[data-rplay]');
