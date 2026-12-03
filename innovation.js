@@ -50,45 +50,50 @@ const innovationDeck = (() => {
     board.append(card);
   });
   const evidence = root.querySelector('.decision-evidence');
-  const openEvidence = evidence.querySelector('.evidence-open');
+  const windowEl = evidence.querySelector('.evidence-window');
   const play = evidence.querySelector('[data-play]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const pairSize = 2, groupCount = Math.ceil(cases.length / pairSize);
   let active = false, paused = motion.matches, current = 0, timer;
   function schedule() {
     clearTimeout(timer);
     play.textContent = paused ? '播放轮播' : '暂停轮播';
     if (active && phase===1 && !paused && !document.hidden && !dialog.open &&
-        !openEvidence.matches(':hover, :focus-visible')) {
-      timer = setTimeout(() => selectEvidence(current+1,1), 6500);
+        !windowEl.matches(':hover, :focus-within')) {
+      timer = setTimeout(() => selectEvidence(current+1,1), 4000);
     }
   }
   function selectEvidence(index,direction=0) {
-    current = (index + cases.length) % cases.length;
-    const item = cases[current];
+    current = (index + groupCount) % groupCount;
+    const first = current * pairSize, items = cases.slice(first, first + pairSize);
     root.querySelectorAll('.decision-steps article').forEach((gate,i) => {
-      gate.classList.toggle('current-evidence',i===item.gate);
+      gate.classList.toggle('current-evidence',items.some(item => item.gate===i));
     });
-    const old = openEvidence.lastElementChild;
-    const card = document.createElement('span');
-    card.className = 'evidence-card';
-    card.innerHTML = `<img src="${photo(item.photos[0][0])}" alt="${item.photos[0][1]}"><span class="evidence-copy"><small>${item.date} · ${item.place}</small><strong>${item.name}</strong><b>${item.role}</b><em>${item.link}</em><span>${item.observation}</span></span>`;
-    openEvidence.replaceChildren(card);
-    openEvidence.setAttribute('aria-label','打开'+item.name+'调研相册');
-    evidence.querySelector('.evidence-count').textContent=String(current+1).padStart(2,'0')+' / 06';
+    const old = windowEl.lastElementChild;
+    const group = document.createElement('div');
+    group.className = 'evidence-pair';
+    items.forEach((item,j) => {
+      const card = document.createElement('button');
+      card.className = 'evidence-card'; card.type = 'button';
+      card.setAttribute('aria-label', '打开'+item.name+'调研相册，共'+item.photos.length+'张');
+      card.innerHTML = `<span class="evidence-cover"><img src="${photo(item.photos[0][0])}" alt="${item.photos[0][1]}"><span class="case-count">${item.photos.length} 张 ↗</span></span><span class="evidence-copy"><small>${item.date} · ${item.place}</small><strong>${item.name}</strong><b>${item.role}</b><em>${item.link}</em><span>${item.observation}</span></span>`;
+      card.onclick = () => openCase(first+j);
+      group.append(card);
+    });
+    windowEl.replaceChildren(group);
+    evidence.querySelector('.evidence-count').textContent = '第 '+(current+1)+' / '+groupCount+' 组';
     if (old && direction && !motion.matches) {
-      old.setAttribute('aria-hidden','true');
-      openEvidence.prepend(old);
-      const options={duration:950,easing:'cubic-bezier(.35,.05,.16,1)'};
-      old.animate([{transform:'translateY(0)'},{transform:`translateY(${-direction*100}%)`}],options).onfinish=()=>old.remove();
-      card.animate([{transform:`translateY(${direction*100}%)`},{transform:'translateY(0)'}],options);
+      old.inert = true; old.setAttribute('aria-hidden','true'); windowEl.prepend(old);
+      const opts = {duration:480,easing:'cubic-bezier(.25,.7,.25,1)'};
+      old.animate([{transform:'translateY(0)'},{transform:`translateY(${-direction*100}%)`}],opts).onfinish=()=>old.remove();
+      group.animate([{transform:`translateY(${direction*100}%)`},{transform:'translateY(0)'}],opts);
     }
     schedule();
   }
-  openEvidence.onclick=()=>openCase(current);
   evidence.querySelector('[data-previous]').onclick=()=>selectEvidence(current-1,-1);
   evidence.querySelector('[data-next-case]').onclick=()=>selectEvidence(current+1,1);
   play.onclick=()=>{paused=!paused;schedule();};
-  for(const event of ['pointerenter','pointerleave','focus','blur']) openEvidence.addEventListener(event,schedule);
+  for(const event of ['pointerenter','pointerleave','focusin','focusout']) windowEl.addEventListener(event,()=>queueMicrotask(schedule));
   document.addEventListener('visibilitychange',schedule);
   dialog.addEventListener('close',schedule);
   motion.addEventListener('change',()=>{paused=motion.matches;schedule();});

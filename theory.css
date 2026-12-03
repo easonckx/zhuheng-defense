@@ -68,3 +68,9 @@
  .framework-decisions>div {padding:8px 12px}.framework-decisions>div+div {border:0;border-top:1px solid #c3d0cd}
  .framework-decisions small {font-size:12px}.framework-decisions p {font-size:15px}
 }
+@media screen and (orientation:landscape) {
+ .framework-summary {row-gap:28px}
+ .framework-figure {grid-template-rows:minmax(0,1fr)}
+ .cycle-core {position:relative;width:100%;height:100%;margin:0}
+ .cycle-core img {position:absolute;inset:8px 0;width:100%;height:calc(100% - 16px);min-height:0}
+}
