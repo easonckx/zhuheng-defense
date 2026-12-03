@@ -4,56 +4,91 @@
   font-display: swap;
 }
 :root {
-  --stage-bg: #0a192b;
-  --slide-bg: #102a48;
-  --orange: #ffa55d;
-  --muted: #cedcea;
-  --rule: #e2ecfa50;
+  --stage-bg: #172533;
+  --slide-bg: #fff;
+  --deep: #102a48;
+  --ink: #172533;
+  --blue: #134cd3;
+  --orange: #ff9e50;
+  --line: #cdd4dc;
   --display: "Smiley Sans", "PingFang SC", "Microsoft YaHei UI", sans-serif;
 }
 * { box-sizing: border-box }
-body { color: white; font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif }
+body { color: var(--ink); font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif }
 h1,h2,h3,figure,p,dl,dd,ul { margin: 0 }
-ul { padding: 0; list-style: none }
-.slide { isolation: isolate }
-.backdrop {
-  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
-  object-fit: cover; object-position: center 44%;
-}
-.slide::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(0deg, #061a2cf2 0%, #071e31d6 21%, transparent 58%),
-              linear-gradient(90deg, #091f35ed 0%, #102841bf 32%, #0d23374a 51%, #0d213680 83%, #091f35a6 100%);
-}
-.identity { position: absolute; left: 86px; top: 43px; display: flex; align-items: center; gap: 30px }
-.identity img { filter: brightness(0) invert(1) }
-.identity i { width: 1px; height: 43px; background: var(--rule) }
-.contest { width: 330px }.university { width: 259px }
-.hero { position: absolute; inset: 160px 86px auto; display: grid; grid-template-columns: 1.04fr 1fr; gap: 65px; align-items: start }
-.intro { padding-top: 32px }
-.team { display: flex; align-items: center; gap: 18px; color: #e0e9f6; font-size: 26px; letter-spacing: .07em }
-.team::before { content: ""; width: 40px; height: 3px; background: var(--orange) }
-h1 { margin: 20px 0 18px -6px; font: 400 160px/1.12 var(--display) }
+header,.identity,.brand-pair,.team,dl,dl div,.foot-head,.atlas,.city summary { display: flex; align-items: center }
+header { height: 114px; padding: 0 86px; justify-content: space-between; border-bottom: 1px solid var(--line) }
+.identity { gap: 30px }
+.contest { width: 344px }
+.university { width: 265px }
+.identity i { height: 40px; width: 1px; background: var(--line) }
+.edition b { border-right: 1px solid var(--line); padding-right: 18px; font: 400 30px var(--display); color: var(--blue) }
+.hero { height: 620px; display: grid; grid-template-columns: 46% 54% }
+.intro { padding: 56px 34px 50px 86px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; color: white; background: var(--deep) }
+.team { gap: 18px; color: #dae6f3; font-size: 26px; letter-spacing: .07em }
+.team i { height: 3px; width: 42px; background: var(--orange) }
+h1 { margin: 21px 0 20px -6px; font: 400 164px/1.12 var(--display); white-space: nowrap }
 h1 span { color: var(--orange) }
-.subtitle { font-size: 39px; line-height: 1.48; color: #f5f9ff }
-.school { margin: 36px 0 16px; font-size: 30px; font-weight: 600 }
-dl,dl div { display: flex; align-items: center }
-dl { gap: 38px } dl div { gap: 12px }
-dt { font-size: 23px; color: var(--muted) } dd { font-size: 25px; font-weight: 600 }
-.atlas { display: grid; grid-template-columns: repeat(2,1fr); column-gap: 40px; padding-top: 22px }
-.city img { display: block; width: 100%; height: 263px; object-fit: contain; filter: drop-shadow(0 9px 9px #06142577) }
-.city figcaption { margin: 9px 18px 0; border-top: 1px solid #d2e3f2a8; padding: 17px 0 0; text-shadow: 0 1px 5px #06172b }
-.city h2 { font: 400 50px/1.15 var(--display); margin: 0 0 14px }
-.city li { display: flex; gap: 13px; align-items: center; font-size: 25px; line-height: 1.6 }
-.city li::before { content: ""; width: 5px; height: 5px; background: var(--orange); border-radius: 50% }
-footer { position: absolute; inset: auto 86px 40px; }
-.foot-head { display: flex; align-items: center; gap: 28px; margin-bottom: 17px }
-.foot-head h2 { font: 400 40px/1.2 var(--display) }
-.foot-head span { height: 1px; background: var(--rule); flex: 1 }
+.subtitle { color: #f0f4f9; font-size: 38px; line-height: 1.48 }
+dl { margin-top: 50px; gap: 40px }
+dl div { gap: 12px }
+dt { font-size: 22px; color: #bccddd }
+dd { font-size: 25px; font-weight: 600 }
+.field { min-width: 0; display: grid; grid-template-rows: 455px 165px }
+.field-photo { position: relative; overflow: hidden; background: #344652 }
+.field-photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 53%; transition: opacity .42s ease-out }
+.atlas { background: #eef3f9; padding: 0 50px; justify-content: space-between; gap: 16px }
+.city { gap: 10px }
+.city img { width: 188px; height: 158px; object-fit: contain }
+.city b,.city small { display: block; white-space: nowrap }
+.city b { color: var(--deep); font: 400 42px/1.2 var(--display) }
+.city small { margin-top: 4px; color: #486382; font-size: 16px; letter-spacing: .12em }
+.connection { flex: 1; height: 2px; background: #bacbe0; position: relative }
+.connection i { display: block; width: 100%; height: 100%; background: var(--blue); transform-origin: left; animation: trace 1s ease-out both }
+.connection:after { content: ""; position: absolute; width: 8px; height: 8px; border-right: 2px solid var(--blue); border-top: 2px solid var(--blue); right: 0; top: -4px; transform: rotate(45deg) }
+footer { height: 346px; padding: 31px 86px 24px; background: #fff }
+.foot-head { gap: 27px; margin-bottom: 18px }
+.foot-head h2 { font: 400 43px/1.2 var(--display) }
+.foot-head span { height: 1px; flex: 1; background: var(--line) }
 .achievements { display: grid; grid-template-columns: 1.02fr 1.13fr .85fr; gap: 35px }
-.achievements section + section { padding-left: 38px; border-left: 1px solid var(--rule) }
-.achievements h3 { margin-bottom: 9px; color: #ffc392; font-size: 23px; font-weight: 600 }
-.achievements li { margin-top: 8px; color: #e2eaf3; font-size: 25px; line-height: 1.38 }
-strong { color: #fff; font-weight: 650 }
-.press { font: 700 28px/1 Georgia,serif }
+.achievements section + section { padding-left: 38px; border-left: 1px solid var(--line) }
+.achievements h3 { margin-bottom: 10px; color: var(--blue); font-size: 23px; font-weight: 600 }
+ul { list-style: none; padding: 0 }
+li { margin-top: 8px; color: #3a4b5c; font-size: 25px; line-height: 1.38 }
+strong { color: var(--ink); font-weight: 650 }
+.press { font: 700 28px/1 Georgia,serif; color: var(--deep) }
 .deck-stage { transition: none!important }
+@keyframes trace { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@media (prefers-reduced-motion: reduce) {
+  .connection i { animation: none }
+  .field-photo img { transition: none!important }
+}
+
+.hero { position: relative; display: block; isolation: isolate; background: var(--deep) }
+.field { display: contents }
+.field-photo { position: absolute; inset: 0; z-index: 0 }
+.field-photo img { object-position: center 36%; filter: brightness(1.26) }
+.field-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #091c32f5 0%, #0c2542d9 28%, #0d29467d 48%, #09213b14 69%, transparent 88%),
+              linear-gradient(0deg, #091d32b3, transparent 27%);
+}
+.intro { position: relative; z-index: 1; height: 100%; width: 47%; background: transparent }
+.atlas { position: absolute; z-index: 1; bottom: 23px; right: 51px; width: 520px; height: 86px; padding: 0 17px; gap: 14px; background: #102a48e8; border-top: 2px solid #9bb2cc }
+.city { gap: 7px }
+.city img { width: 97px; height: 82px }
+.city b { font-size: 29px; color: white }
+.city small { font-size: 12px; color: #d7e4f2 }
+.connection i { background: var(--orange) }
+.connection::after { border-color: var(--orange) }
+
+.brand-pair { gap: 30px; height: 100% }
+.brand-pair img { display: block; width: auto; height: 82px }
+.brand-pair img:last-child { height: 90px }
+.school { margin: 26px 0 10px; color: #fff; font-size: 27px; font-weight: 600 }
+dl { margin-top: 0 }
+.city summary { list-style: none; cursor: pointer; gap: 7px }
+.city summary::-webkit-details-marker { display: none }
+.city summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px }
+.city summary:hover b { color: #ffcd9f }
+.city p { position: absolute; right: 0; left: 0; bottom: 100%; background: #102a48f7; padding: 15px 18px; color: white; font-size: 21px }
