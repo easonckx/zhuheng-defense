@@ -7,7 +7,7 @@
 <title>铸衡智策 · 新文科实践创新大赛决赛答辩</title>
 <link rel="stylesheet" href="stage.css">
 <link rel="preload" href="assets/smiley-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="cover.css?v=chapters">
+<link rel="stylesheet" href="cover.css?v=chapters"><link rel="stylesheet" href="policy.css">
 
 </head>
 <body>
@@ -39,7 +39,45 @@
 <section><h3>专项与案例</h3><ul><li>全国暑期大学生“三下乡”社会实践<br><strong>“财经报国”专项团队</strong></li><li>2026 年“小我融入大我，青春献给祖国”<br>高校师生主题社会实践<strong>优秀案例</strong></li></ul></section>
 <section><h3>媒体报道</h3><ul><li><strong class="press">CHINA DAILY</strong><br>中国日报报道团队</li><li><strong>齐鲁晚报</strong>报道团队</li></ul></section>
 </div></footer>
-</section></div></main>
+</section>
+<section id="policy" class="slide policy" data-chapter="政策背景" aria-labelledby="policy-title">
+  <div class="policy-heading"><h2 id="policy-title">制造业数智转型的政策路径</h2></div>
+  <div class="policy-body">
+    <figure class="speech">
+      <div class="speech-photo"><img src="assets/harbin-forum.webp" alt="习近平在哈尔滨主持召开新时代推动东北全面振兴座谈会并发表讲话"><span>新华社记者 谢环驰 摄</span></div>
+      <figcaption>
+        <p class="policy-level">战略方向</p>
+        <blockquote>“加快传统制造业数字化、<br>网络化、智能化改造”</blockquote>
+        <a href="https://app.www.gov.cn/govdata/gov/202309/09/507130/article.html" target="_blank" rel="noopener">习近平在新时代推动东北全面振兴座谈会上的讲话 ↗</a>
+        <p class="speech-date">2023 年 9 月 7 日 · 哈尔滨</p>
+      </figcaption>
+    </figure>
+    <div class="policy-tree" aria-label="政策框架，国家专项行动与两地实施重点">
+      <div class="national-policy">
+        <div><p class="policy-level">国家专项行动</p>
+          <h3><a href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_01010414608a4226b30687773bb21bdf.html" target="_blank" rel="noopener">《“人工智能+制造”专项行动实施意见》</a></h3>
+          <p class="policy-summary">从制造场景出发，让人工智能进入研发设计、生产作业和经营管理。</p>
+          <p class="document-id">工业和信息化部等八部门 · 工信部联科〔2025〕279号</p>
+        </div>
+        <a class="facsimile" href="https://gxt.fujian.gov.cn/jdhy/zxzcfg/gjzcfg/202601/P020260119563373675711.pdf" target="_blank" rel="noopener" aria-label="查看专项行动实施意见原件"><img src="assets/ai-manufacturing-page.webp" alt="专项行动实施意见原件首页"></a>
+      </div>
+      <div class="policy-branches">
+        <article><p class="policy-level">地方实施 · 北京</p>
+          <h3><a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202403/t20240304_3579955.html" target="_blank" rel="noopener">《北京市制造业数字化转型实施方案（2024—2026年）》</a></h3>
+          <p class="policy-summary">推动制造企业数字化转型，把改造落实到生产环节。</p>
+          <p class="document-id">北京市经济和信息化局 · 京经信发〔2024〕8号</p>
+        </article>
+        <article><p class="policy-level">地方实施 · 黑龙江</p>
+          <h3><a href="https://www.hlj.gov.cn/hlj/c108372/202602/c00_31915429.shtml" target="_blank" rel="noopener">《黑龙江省深入实施“人工智能+”行动的实施方案》</a></h3>
+          <p class="policy-summary">分级培育智能工厂，推动工业智能体在企业应用。</p>
+          <p class="document-id">黑龙江省人民政府 · 黑政规〔2026〕1号</p>
+        </article>
+      </div>
+    </div>
+  </div>
+  <div class="research-question"><p>我们的调研问题</p><h3>企业应该先改哪个环节？怎样判断改造对订单、交付和现金流的影响？</h3></div>
+</section>
+</div></main>
 <script>
 const stage = document.querySelector('.deck-stage');
 function fit() {
@@ -80,8 +118,17 @@ function showSlide() {
 }
 showSlide();
 addEventListener('hashchange', showSlide);
+addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const step = {ArrowLeft: -1, PageUp: -1, ArrowRight: 1, PageDown: 1}[event.key];
+  if (!step || event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+  const index = slides.findIndex(slide => slide.classList.contains('active'));
+  const next = slides[index + step];
+  if (next) { event.preventDefault(); location.hash = next.id; }
+});
 
 </script>
 </body>
 </html>
+
 
