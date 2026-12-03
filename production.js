@@ -116,5 +116,5 @@ const productionDeck = (() => {
   }
   g('[data-dismiss]').onclick=()=>gallery.close();g('[data-back]').onclick=()=>photo(frame-1);g('[data-forward]').onclick=()=>photo(frame+1);
   gallery.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const n=frame+(e.key==='ArrowRight'?1:-1);if(n>=0&&n<sites[site].p.length)photo(n)}});
-  return {enter(){active=true;show(0)},close(){active=false;clearTimeout(timer);clearTimeout(arcTimer);if(gallery.open)gallery.close()},move(dir){const next=view+dir;if(next<0||next>1)return false;show(next);return true}};
+  return {enter(last=false){active=true;show(last?1:0)},close(){active=false;clearTimeout(timer);clearTimeout(arcTimer);if(gallery.open)gallery.close()},move(dir){const next=view+dir;if(next<0||next>1)return false;show(next);return true}};
 })();

@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="field-route.css?v=citywide2">
 <link rel="stylesheet" href="innovation.css?v=pairs5">
 <link rel="stylesheet" href="production.css?v=arc5">
+<link rel="stylesheet" href="value.css?v=value1">
 </head>
 <body>
 <main class="deck-viewport"><div class="deck-stage">
@@ -116,10 +117,34 @@
   <div class="arc-picks" role="group" aria-label="选择生产决策象限"><div class="arc-tabs"></div><button class="arc-run" type="button" aria-label="暂停象限轮播"></button></div>
   <div class="arc-stage"><div class="arc-heading"><h3></h3><p></p></div><svg class="arc-chart" role="img" aria-labelledby="arc-title arc-desc"></svg></div>
   <div class="arc-base" aria-label="技术与需求决定生产安排"><div class="arc-in"><small>技术供给</small><b>工艺、节拍、良品率</b><span>整线能稳定生产多少</span></div><i aria-hidden="true">→</i><div class="arc-hub"><b>供需匹配</b><span>企业生产决策</span></div><i aria-hidden="true">←</i><div class="arc-in market"><small>市场需求</small><b>订单、品种、交期</b><span>要交什么、交多少</span></div></div>
-  <div class="arc-feedback"><b>试产反馈</b><span>核对节拍、良品率与交期，修正排产和改造范围。</span></div>
+  <div class="arc-feedback"><b>试产反馈</b><span>核对节拍、良品率与交期，修正排产和改造范围。</span><a class="val-next" href="#value">价值链 →</a></div>
 </div><aside class="prod-reel" aria-label="生产现场影像轮播"><div class="reel-head"><h3>现场影像</h3></div><button class="reel-open" type="button"><img alt=""></button><div class="reel-note"><small></small><h4></h4><p></p></div><div class="reel-stops" aria-label="选择现场"></div><div class="reel-controls"><button type="button" data-rprev aria-label="上一张现场照片">←</button><button type="button" data-rplay class="photo-motion-access" aria-label="暂停轮播"></button><button type="button" data-rnext aria-label="下一张现场照片">→</button></div></aside></div>
 </div></section>
+<section id="value" class="slide value" data-chapter="价值链" aria-labelledby="value-title"><div class="val-layout">
+<div class="val-heading"><p>实践发现　／　价值链</p><h2 id="value-title">从销售现场到使用现场，客户看重什么？</h2></div>
+<div class="val-wall" aria-label="价值链调研照片总览"></div>
+<div class="val-model" hidden>
+  <div class="val-flow">
+    <div class="val-streams">
+      <article class="val-stream"><small>企业内部</small><h3>自己省下多少钱？</h3><p>少返工 · 少报废 · 少付质保费</p><div>与原方案比，实际少付的成本</div></article>
+      <article class="val-stream external"><small>客户选择</small><h3>客户肯下单、肯付费吗？</h3><p>新增订单 · 复购 · 有偿服务</p><div>收到款，才计入新增现金流</div></article>
+    </div>
+    <svg class="val-merge" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-width="3"><path d="M0 100 C60 100 28 200 78 200" stroke="#42746a"/><path d="M0 300 C60 300 28 200 78 200" stroke="#9b6442"/><path d="M75 200 H98" stroke="#355963"/></g><path d="m88 194 10 6-10 6" fill="#355963"/></svg>
+    <div class="val-net"><small>两笔收益合起来</small><div class="val-ledger"><span><i>+</i>实际节支</span><span><i>+</i>新增回款</span><span><i>−</i>新增支出</span></div><p>生产、交付、运维</p><h3>每期新增净现金流</h3></div>
+    <div class="val-to-chart" aria-hidden="true">→</div>
+    <div class="val-pay"><div class="val-pay-head"><small>回收期示意</small><h3>多久能收回投入？</h3></div>
+      <div class="val-scenarios" role="group" aria-label="比较回款情境"><button type="button" data-payment="0" aria-pressed="true">按期回款</button><button type="button" data-payment="1" aria-pressed="false">回款推迟</button></div>
+      <svg class="val-curve" viewBox="0 0 540 304" role="img" aria-labelledby="vc-title vc-desc"><title id="vc-title">累计净现金流与回本时点</title><desc id="vc-desc"></desc>
+       <g fill="none"><path d="M48 254V43m-5 9 5-10 5 10 M48 164H506m-9-5 9 5-9 5" stroke="#8ea7a0" stroke-width="2"/><path d="M48 104H505M48 222H505" stroke="#45636a" stroke-dasharray="3 7"/></g>
+       <g class="val-axis"><text x="15" y="26">累计净现金流</text><text x="36" y="172" text-anchor="end">0</text><text x="506" y="193" text-anchor="end">时间</text></g>
+       <path class="vc-line" fill="none" stroke="#f5c385" stroke-width="5" stroke-linecap="round"/><circle cx="64" cy="242" r="5" fill="#e5ece3"/><text x="58" y="277" class="val-axis">期初投入</text><g class="vc-mark"><circle r="8" fill="#f5c385" stroke="#193b44" stroke-width="3"/><text x="0" y="-15" text-anchor="middle">回本</text></g>
+      </svg><p class="val-chart-note" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="val-verdict"><div><small>回收期可承受</small><b>可以投入</b></div><div><small>客户付费尚待验证</small><b>先做试点</b></div><div><small>回款过慢或难以回本</small><b>缩小或暂缓投入</b></div></div>
+</div></div></section>
 </div></main>
+<dialog id="val-gallery" aria-labelledby="vg-title"><div class="vg-bar"><h2 id="vg-title"></h2><button type="button" data-dismiss autofocus>关闭 ×</button></div><figure><img alt=""><figcaption></figcaption></figure><div class="vg-bar"><button type="button" data-back aria-label="上一张">←</button><button type="button" data-forward aria-label="下一张">→</button></div></dialog>
 <dialog id="prod-gallery" aria-labelledby="prod-gallery-name"><header><h2 id="prod-gallery-name"></h2><button data-dismiss autofocus>关闭 ×</button></header><figure><img alt=""><figcaption></figcaption></figure><footer><button data-back aria-label="上一张">←</button><button data-forward aria-label="下一张">→</button></footer></dialog>
 <dialog id="innovation-dialog" aria-labelledby="album-title">
   <div class="album-head"><div><p class="album-meta"></p><h2 id="album-title"></h2></div><button type="button" data-close autofocus>关闭相册 ×</button></div>
@@ -132,7 +157,7 @@
 <script src="theory.js?v=cycle4"></script>
 <script src="policy.js?v=mast2"></script>
 <script src="innovation.js?v=quad4"></script>
-<script src="production-data.js?v=supply2"></script><script src="production.js?v=arc6b"></script>
+<script src="production-data.js?v=supply2"></script><script src="production.js?v=value1"></script><script src="value.js?v=value1"></script>
 <script>
 const stage = document.querySelector('.deck-stage');
 function fit() {
@@ -151,11 +176,12 @@ const links = slides.filter(slide => slide.dataset.chapter).map(slide => {
   link.href = '#' + slide.id;
   link.textContent = slide.dataset.chapter;
   if(slide.id==='production')link.addEventListener('click',()=>{if(slide.classList.contains('active'))productionDeck.enter()});
+  if(slide.id==='value')link.addEventListener('click',()=>{if(slide.classList.contains('active'))valueDeck.enter()});
   chapters.append(link);
   return link;
 });
 
-let returnToPolicy=false, returnToField=false, returnToFindings=false;
+let returnToPolicy=false, returnToField=false, returnToFindings=false,returnToProduction=false;
 function showSlide() {
   const current = document.getElementById(location.hash.slice(1));
   const selected = slides.includes(current) ? current : slides[0];
@@ -167,6 +193,8 @@ function showSlide() {
   const enteringInnovation = selected.id === 'innovation' && !selected.classList.contains('active');
   if (selected.id !== 'production') productionDeck.close();
   const enteringProduction = selected.id === 'production' && !selected.classList.contains('active');
+  const enteringValue=selected.id==='value'&&!selected.classList.contains('active');
+  if(selected.id!=='value')valueDeck.close();
   let chapter;
   for (const slide of slides) {
     slide.classList.toggle('active', slide === selected);
@@ -180,14 +208,25 @@ function showSlide() {
   returnToPolicy=false;
   if(enteringInnovation)innovationDeck.enter(returnToFindings);
   returnToFindings=false;
-  if(enteringProduction)productionDeck.enter();
+  if(enteringProduction)productionDeck.enter(returnToProduction);
+  returnToProduction=false;
+  if(enteringValue)valueDeck.enter();
   if(enteringTheory)theoryDeck.enter(returnToField);
   returnToField=false;
   for (const link of links) {
     if (chapter && link.hash === '#' + chapter.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
+  revealCurrentChapter();
 }
+function revealCurrentChapter(){
+  if(chapters.scrollWidth<=chapters.clientWidth)return;
+  const link=chapters.querySelector('[aria-current]');if(!link)return;
+  const box=chapters.getBoundingClientRect(),item=link.getBoundingClientRect();
+  const delta=item.right>box.right?item.right-box.right:item.left<box.left?item.left-box.left:0;
+  if(delta)chapters.scrollLeft+=delta*chapters.clientWidth/box.width;
+}
+addEventListener('resize',revealCurrentChapter);
 showSlide();
 addEventListener('hashchange', showSlide);
 function advance(dir){
@@ -196,7 +235,8 @@ function advance(dir){
   if(slides[index].id==='theory'&&theoryDeck.move(dir))return;
   if(slides[index].id==='innovation'&&innovationDeck.move(dir))return;
   if(slides[index].id==='production'&&productionDeck.move(dir))return;
-  if(slides[index+dir]){returnToFindings=slides[index].id==='production'&&dir<0;returnToField=slides[index].id==='innovation'&&dir<0;returnToPolicy=slides[index].id==='theory'&&dir<0;location.hash=slides[index+dir].id;}
+  if(slides[index].id==='value'&&valueDeck.move(dir))return;
+  if(slides[index+dir]){returnToProduction=slides[index].id==='value'&&dir<0;returnToFindings=slides[index].id==='production'&&dir<0;returnToField=slides[index].id==='innovation'&&dir<0;returnToPolicy=slides[index].id==='theory'&&dir<0;location.hash=slides[index+dir].id;}
 }
 stage.addEventListener('click',e=>{
   if(!e.target.closest('.slide.active')||e.target.closest('a,button,details,input,header')||getSelection()?.toString())return;
