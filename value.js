@@ -31,23 +31,10 @@ const valueDeck=(()=>{
   gallery.addEventListener('keydown',e=>{
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const n=frame+(e.key==='ArrowLeft'?-1:1);if(n>=0&&n<sites[site].photos.length)photo(n)}
   });
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  function compare(late){
-    root.querySelectorAll('[data-payment]').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===late)));
-    // Illustrative cash flows: same initial outlay, operating savings and final receipts;
-    // only collection timing differs. The highlighted point lies exactly on the zero line.
-    const curve=$('.vc-line'),cross=late?390:267;
-    curve.setAttribute('d',late?'M64 242 L137 219 L225 207 L318 197 L390 164 L448 107 L498 67':'M64 242 L137 219 L207 202 L267 164 L350 114 L430 85 L498 67');
-    $('.vc-mark').setAttribute('transform','translate('+cross+' 164)');
-    $('#vc-desc').textContent=late?'相同投入与总回款，回款推迟使累计净现金流更晚回到零。':'期初投入使累计净现金流为负，首次回到零时收回投入。';
-    $('.val-chart-note').textContent=late?'款晚到账，回本时点后移。':'累计净现金流首次回到零，即收回投入。';
-    if(!motion.matches){const len=curve.getTotalLength();curve.animate([{strokeDasharray:len,strokeDashoffset:len},{strokeDasharray:len,strokeDashoffset:0}],{duration:520,easing:'ease-out'})}
-  }
-  root.querySelectorAll('[data-payment]').forEach(btn=>btn.onclick=()=>compare(Number(btn.dataset.payment)));
   function show(n){
     phase=n;$('.val-wall').hidden=!!n;$('.val-model').hidden=!n;
     $('#value-title').textContent=n?'这次转型，值不值得投？':'从销售现场到使用现场，客户看重什么？';
-    if(n)compare(0);root.scrollTop=0;
+    root.scrollTop=0;
   }
   return {enter(){show(0)},close(){if(gallery.open)gallery.close()},move(dir){const n=phase+dir;if(n<0||n>1)return false;show(n);return true}};
 })();

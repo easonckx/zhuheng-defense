@@ -33,10 +33,11 @@
 .val-to-chart {text-align:center;font-size:34px;color:#6c8882}
 .val-pay {align-self:stretch;background:#183b44;color:#f2f3e8;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:23px 25px}
 .val-pay-head small {color:#d0dcd1}.val-pay-head h3 {font-size:39px;color:white}
-.val-scenarios {display:flex;align-self:flex-start;gap:0;border:1px solid #87a59c}
-.val-scenarios button {font:inherit;font-size:19px;cursor:pointer;padding:6px 12px;border:0;background:transparent;color:#e1e8dc}
-.val-scenarios button[aria-pressed=true]{background:#e2e8d9;color:#21433f}
-.val-curve {display:block;width:100%;flex:0 1 auto;min-height:0;max-height:55%;margin-top:15px;overflow:visible}
+.val-comparison {flex:1;min-height:0;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
+.val-scenario {padding-top:8px;border-top:1px solid transparent;margin:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);align-content:center}
+.val-scenario+figure {border-color:#526d71}
+.val-scenario figcaption {font:400 24px/1.3 var(--display);color:#eef2e8}
+.val-curve {display:block;width:100%;height:100%;min-height:0}
 .val-axis {fill:#d9e6de;font:21px 'Microsoft YaHei UI',sans-serif}
 .vc-mark text {fill:#f5cf9a;font:600 23px 'Microsoft YaHei UI',sans-serif;paint-order:stroke;stroke:#183b44;stroke-width:5px}
 .val-chart-note {font-size:20px;color:#e5ede5;margin-top:5px}
@@ -68,6 +69,6 @@
  .val-stream h3,.val-net h3,.val-pay-head h3 {font-size:20px}.val-stream p,.val-stream>div {font-size:14px;line-height:1.45}.val-stream>div {padding-top:5px;margin-top:7px}
  .val-merge {display:none}.val-net {position:relative;padding:8px 9px;background:#e4ebe2}.val-ledger {display:flex;flex-wrap:wrap;gap:3px 8px;margin:4px 0}.val-ledger span {font-size:19px;gap:3px}.val-ledger i {font-size:17px}
  .val-net>p {font-size:12px;padding:0}.val-net h3 {padding-top:5px;margin-top:5px}.val-to-chart {display:none}
- .val-pay {padding:12px 14px}.val-pay-head h3 {margin:3px 0 7px;font-size:23px}.val-scenarios button {font-size:14px;padding:4px 9px}.val-curve {max-height:none;margin:8px auto 0;max-width:480px}.val-chart-note {font-size:14px}
+ .val-pay {padding:12px 14px}.val-pay-head h3 {margin:3px 0 7px;font-size:23px}.val-comparison {flex:none;grid-template-rows:auto auto}.val-scenario {grid-template-rows:auto auto}.val-scenario figcaption {font-size:16px}.val-curve {height:auto;max-width:540px;margin-inline:auto}.val-chart-note {font-size:14px}
  .val-verdict {margin-top:11px;grid-template-columns:1fr}.val-verdict>div {padding:6px 11px;justify-content:space-between}.val-verdict>div+div {border-left:0;border-top:1px solid #bdc9be}.val-verdict small {font-size:13px}.val-verdict b {font-size:18px}
 }
