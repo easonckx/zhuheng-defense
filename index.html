@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="projection.css?v=ink2">
 <link rel="stylesheet" href="theory.css?v=motion2">
 <link rel="stylesheet" href="field-route.css?v=citywide2">
+<link rel="stylesheet" href="innovation.css?v=chain1">
 </head>
 <body>
 <main class="deck-viewport"><div class="deck-stage">
@@ -65,13 +66,32 @@
  <div class="route-boards" aria-label="实践地点分布"></div><div class="visit-index" aria-label="实践地点与现场照片"></div><p class="visit-related"></p></div>
  <div class="field-details"><div><strong data-count="12">12</strong><span>天集中调研</span></div><div><strong data-count="2">2</strong><span>座城市 · 北京与哈尔滨</span></div><div><strong data-count="16">16</strong><span>个实践地点</span></div><div><strong data-count="8">8</strong><span>场专家访谈与企业座谈</span></div><div><strong data-count="15">15</strong><span>名项目成员</span></div></div></div>
 </div></div></section>
+<section id="innovation" class="slide innovation" data-chapter="创新链" aria-labelledby="innovation-title">
+<div class="innovation-layout">
+  <div class="innovation-head"><div><p>实践发现　/　创新链</p><h2 id="innovation-title">一项新技术，怎样走进生产现场？</h2></div>
+    <div class="innovation-tabs" role="group" aria-label="创新链讲解顺序"><button data-phase="0">调研现场</button><button data-phase="1">研究发现</button><button data-phase="2">转化机制</button></div></div>
+  <div class="innovation-panel innovation-wall" aria-label="调研现场相册"></div>
+  <div class="innovation-panel innovation-findings" aria-label="创新链研究发现" hidden></div>
+  <div class="innovation-panel innovation-mechanism" hidden>
+    <figure class="mechanism-art"><img loading="lazy" src="assets/innovation/mechanism.webp" alt="需求识别、工程验证、组织吸收、系统集成、场景运行、标准扩散。场景运行反馈给工程验证，推广中的新需求和经验返回需求识别。"></figure>
+    <div class="mechanism-copy"><small>创新链向生产链传导</small><h3>现场反馈回到研发</h3>
+    <p>试用中出现偏差，工程师就要回到验证环节，调整工艺或软件。方案换到另一条产线，新的设备和任务又会带来新的需求。</p>
+    <p>在铸衡智策中，我们据此把企业的设备、人才和数据条件纳入推演，比较不同投入选择。</p>
+    <a href="assets/innovation/mechanism.webp" target="_blank" rel="noopener">查看机制大图 ↗</a></div>
+  </div>
+</div></section>
 </div></main>
+<dialog id="innovation-dialog" aria-labelledby="album-title">
+  <div class="album-head"><div><p class="album-meta"></p><h2 id="album-title"></h2></div><button type="button" data-close autofocus>关闭相册 ×</button></div>
+  <div class="album-content"></div><div class="album-viewer" hidden><img alt=""><p></p><div class="album-controls"><button data-prev>上一张</button><button data-album>返回相册</button><button data-next>下一张</button></div></div>
+</dialog>
 <dialog id="evidence-dialog"><button id="close-evidence" aria-label="关闭大图">关闭 ×</button><img alt=""><p></p><a target="_blank" rel="noopener">查看原文 ↗</a></dialog>
 <script src="assets/vendor/d3-ease-3.0.1.min.js"></script>
 <script src="route-geography.js?v=citywide2"></script>
 <script src="field-route.js?v=citywide2"></script>
-<script src="theory.js?v=route1"></script>
+<script src="theory.js?v=chain1"></script>
 <script src="policy.js?v=graph1"></script>
+<script src="innovation.js?v=chain1"></script>
 <script>
 const stage = document.querySelector('.deck-stage');
 function fit() {
@@ -93,7 +113,7 @@ const links = slides.filter(slide => slide.dataset.chapter).map(slide => {
   return link;
 });
 
-let returnToPolicy=false;
+let returnToPolicy=false, returnToField=false;
 function showSlide() {
   const current = document.getElementById(location.hash.slice(1));
   const selected = slides.includes(current) ? current : slides[0];
@@ -101,6 +121,8 @@ function showSlide() {
   if(selected.id!=='theory')theoryDeck.close();
   const entering = selected.id === 'policy' && !selected.classList.contains('active');
   if (selected.id !== 'policy') policyDeck.close();
+  if (selected.id !== 'innovation') innovationDeck.close();
+  const enteringInnovation = selected.id === 'innovation' && !selected.classList.contains('active');
   let chapter;
   for (const slide of slides) {
     slide.classList.toggle('active', slide === selected);
@@ -112,7 +134,9 @@ function showSlide() {
   }
   if (entering){policyDeck.enter();if(returnToPolicy)policyDeck.end();}
   returnToPolicy=false;
-  if(enteringTheory){theoryDeck.enter();document.querySelector('#step-back').hidden=false;}
+  if(enteringInnovation){innovationDeck.enter();document.querySelector('#step-back').hidden=false;}
+  if(enteringTheory){theoryDeck.enter(returnToField);document.querySelector('#step-back').hidden=false;}
+  returnToField=false;
   for (const link of links) {
     if (chapter && link.hash === '#' + chapter.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -124,7 +148,8 @@ function advance(dir){
   const index=slides.findIndex(s=>s.classList.contains('active'));
   if(slides[index].id==='policy'&&policyDeck.move(dir))return;
   if(slides[index].id==='theory'&&theoryDeck.move(dir))return;
-  if(slides[index+dir]){returnToPolicy=slides[index].id==='theory'&&dir<0;location.hash=slides[index+dir].id;}
+  if(slides[index].id==='innovation'&&innovationDeck.move(dir))return;
+  if(slides[index+dir]){returnToField=slides[index].id==='innovation'&&dir<0;returnToPolicy=slides[index].id==='theory'&&dir<0;location.hash=slides[index+dir].id;}
 }
 stage.addEventListener('click',e=>{
   if(!e.target.closest('.slide.active')||e.target.closest('a,button,details,input,header')||getSelection()?.toString())return;
@@ -142,7 +167,7 @@ for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEve
   fs.title=fullscreen()?'退出全屏':'进入全屏';fs.setAttribute('aria-label',fs.title);fit();
 });
 addEventListener('keydown',e=>{
-  if(document.querySelector('dialog').open||e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.target.closest('input,textarea,select'))return;
+  if(document.querySelector('dialog[open]')||e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.target.closest('input,textarea,select'))return;
   if(e.key===' '&&e.target.closest('a,button,summary'))return;
   const dir={ArrowLeft:-1,PageUp:-1,ArrowRight:1,PageDown:1,' ':1}[e.key];
   if(dir){e.preventDefault();if(!e.repeat)advance(dir)}

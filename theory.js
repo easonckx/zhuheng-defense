@@ -128,7 +128,7 @@ const theoryDeck=(()=>{
   function run(now){const t=Math.min(1,(now-start)/duration);draw(t===1?target:blend(before,target,t));if(t<1)frame=requestAnimationFrame(run)}
   run(start)
  }
- function enter(){active=true;paint(new URLSearchParams(location.search).get('scene')==='field'?12:0,false)}
+ function enter(atFieldEnd=false){active=true;paint(atFieldEnd?16:new URLSearchParams(location.search).get('scene')==='field'?12:0,false)}
  function close(){active=false;cancelAnimationFrame(frame);cancelAnimationFrame(countFrame)}
  function move(dir){if(!active||step+dir<0||step+dir>16)return false;paint(step+dir);return true}
  portrait.addEventListener('change',()=>{if(active)paint(step,false)});
