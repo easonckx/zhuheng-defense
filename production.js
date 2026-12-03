@@ -17,15 +17,45 @@ const productionDeck = (() => {
     caption.querySelector('button').onclick=()=>{site=i;photo(0);gallery.showModal()};
     group.append(photos,caption);$('.prod-field').append(group);
   });
-  const model={"nodes":[["实际排多少","订单 · 库存","按交期扣除可用库存，","在整线产能内排产。","订单减少时，避免满产积压。"],["产线怎么调","品种 · 业务量","同款持续放量，可优化专线；","多品种小批量，优先缩短换型时间。","看产品组合，也看批量。"],["设备要不要添","需求持续时间 · 成本","短时高峰先比较调班与分批生产；","长期放量再核算购置、用电和维护。","节省的人工能否覆盖设备总成本？"],["改造何时做","停线时间 · 在手订单","把停线和复产爬坡算入工期，","比较分段改造与集中切换。","给已承诺的交期留出余量。"]],"tech":[["设备与工艺","能生产哪些产品"],["自动化与节拍","单个工位能做多快"],["瓶颈与良品率","整线能稳定交付多少"]],"demand":[["订单量与交期","要交多少、什么时候交"],["产品组合","同款放量还是多品种小批量"],["需求持续时间","短时高峰还是长期增长"]]};
-  const input=(title,rows)=>`<section><h3>${title}</h3>${rows.map(([k,v])=>`<p><b>${k}</b>　${v}</p>`).join('')}</section>`;
-  $('.prod-mobile-model').innerHTML='<div class="pm-input">'+input('技术改变供给能力',model.tech)+input('市场需求反馈到生产',model.demand)+'</div><h3 class="pm-center">可用产能与交付任务，共同决定怎样生产</h3><div class="pm-actions">'+model.nodes.map(([title,axis,a,b,tail])=>`<section><small>${axis}</small><h3>${title}</h3><p>${a}${b}</p><p>${tail}</p></section>`).join('')+'</div><p class="pm-return"><b>试产反馈</b>　核对实际节拍、良品率与交期，找出等待或返工的工序，再调整排产或改造范围。</p>';
+  const branches=[{"title":"实际排多少","keys":"订单 × 可用库存","rows":[["库存够交付","优先用库存"],["仍有订单缺口","按整线产能排产"],["需求回落","减产，避免积压"]]},{"title":"产线怎么调","keys":"产品品种 × 批量","rows":[["同款持续放量","优化专线节拍"],["多品种、小批量","共用工位，缩短换型"]]},{"title":"设备要不要添","keys":"持续时间 × 使用成本","rows":[["短时订单高峰","先比较调班、分批"],["长期稳定放量","核算购置、用电、维护"],["省下的人工费能抵成本","再考虑添设备"]]},{"title":"改造何时做","keys":"停线窗口 × 交期","rows":[["在手订单交期紧","分段改，保留交付能力"],["有足够停线窗口","集中改，预留复产时间"]]}];
+  const pairs=arr=>arr.map(([condition,action])=>`<div class="pm-pair"><span>${condition}</span><i aria-hidden="true">→</i><b>${action}</b></div>`).join('');
+  const input=(title,arr)=>`<section><h3>${title}</h3>${pairs(arr)}</section>`;
+  $('.prod-mobile-model').innerHTML='<div class="pm-input">'+input('技术决定供给能力',[['工艺与装备','能做哪些产品'],['工位节拍','工位速度'],['瓶颈与良率','整线产能']])+input('市场提出交付要求',[['订单与交期','数量和时间'],['产品组合','品种和批量'],['需求持续时间','短时或长期']])+'</div><h3 class="pm-center">供需匹配 · 生产决策</h3><div class="pm-actions">'+branches.map(n=>`<section><h3>${n.title}</h3><small>${n.keys}</small>${pairs(n.rows)}</section>`).join('')+'</div><p class="pm-return"><b>试产反馈</b>　核对节拍、良品率、交期 → 找出等待或返工 → 修正排产与改造范围</p>';
+  const reel=$('.prod-reel'),reelImage=$('.reel-open img'),reelPlay=$('[data-rplay]');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  // Alternate sites so the first five frames visit all five places.
+  const sequence=Array.from({length:Math.max(...sites.map(s=>s.p.length))},(_,k)=>sites.flatMap((s,i)=>s.p[k]?[[i,k]]:[])).flat();
+  let active=false,rIndex=0,timer=0,paused=motion.matches;
+  function schedule(){
+    clearTimeout(timer);
+    reelPlay.textContent=paused?'播放轮播':'暂停轮播';
+    if(active && view===1 && !paused && !document.hidden && !gallery.open && !reel.querySelector('.reel-open').matches(':hover,:focus-visible'))
+      timer=setTimeout(()=>reelFrame(rIndex+1),4000);
+  }
+  function reelFrame(n){
+    rIndex=(n+sequence.length)%sequence.length;const [i,k]=sequence[rIndex],s=sites[i], [key,caption]=s.p[k];
+    reelImage.src=src(key);reelImage.alt=caption;
+    $('.reel-open').setAttribute('aria-label','放大'+s.n+'现场照片');
+    $('.reel-note small').textContent=s.city+'　·　'+s.date;$('.reel-note h4').textContent=s.n;$('.reel-note p').textContent=caption;
+    $('.reel-count').textContent=String(rIndex+1).padStart(2,'0')+' / '+sequence.length;
+    $('.reel-stops').querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+    if(active && view===1 && !motion.matches)reelImage.animate([{opacity:.55},{opacity:1}],{duration:320});
+    schedule();
+  }
+  sites.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','切换到'+s.n);b.title=s.n;b.innerHTML='<img loading="lazy" alt="" src="'+src(s.p[0][0])+'">';b.onclick=()=>reelFrame(i);$('.reel-stops').append(b)});
+  $('[data-rprev]').onclick=()=>reelFrame(rIndex-1);$('[data-rnext]').onclick=()=>reelFrame(rIndex+1);
+  reelPlay.onclick=()=>{paused=!paused;schedule()};
+  $('.reel-open').onclick=()=>{const [i,k]=sequence[rIndex];site=i;photo(k);gallery.showModal();schedule()};
+  for(const event of ['pointerenter','pointerleave','focus','blur']) $('.reel-open').addEventListener(event,()=>queueMicrotask(schedule));
+  gallery.addEventListener('close',schedule);document.addEventListener('visibilitychange',schedule);
+  motion.addEventListener('change',()=>{paused=motion.matches;schedule()});
   function show(v){
     view=v;$('.prod-field').hidden=!!v;$('.prod-model').hidden=!v;$('.prod-finding').hidden=!v;
     $('#prod-title').textContent=v?'技术与需求怎样共同影响生产决策？':'走进北京与哈尔滨的五处生产现场';
+    if(v)reelFrame(0);else schedule();
     root.scrollTop=0;
   }
   g('[data-dismiss]').onclick=()=>gallery.close();g('[data-back]').onclick=()=>photo(frame-1);g('[data-forward]').onclick=()=>photo(frame+1);
   gallery.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const n=frame+(e.key==='ArrowRight'?1:-1);if(n>=0&&n<sites[site].p.length)photo(n)}});
-  return {enter(){show(new URLSearchParams(location.search).get('scene')==='production-model'?1:0)},close(){if(gallery.open)gallery.close()},move(dir){const next=view+dir;if(next<0||next>1)return false;show(next);return true}};
+  return {enter(){active=true;show(0)},close(){active=false;clearTimeout(timer);if(gallery.open)gallery.close()},move(dir){const next=view+dir;if(next<0||next>1)return false;show(next);return true}};
 })();
