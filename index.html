@@ -7,7 +7,7 @@
 <title>铸衡智策 · 新文科实践创新大赛决赛答辩</title>
 <link rel="stylesheet" href="stage.css">
 <link rel="preload" href="assets/smiley-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="cover.css?v=chapters"><link rel="stylesheet" href="policy.css?v=layers2">
+<link rel="stylesheet" href="cover.css?v=chapters"><link rel="stylesheet" href="policy.css?v=story1">
 
 </head>
 <body>
@@ -41,27 +41,21 @@
 </div></footer>
 </section>
 <section id="policy" class="slide policy" data-chapter="政策背景" aria-labelledby="policy-title">
-  <div class="policy-shell">
-    <div class="policy-top"><h2 id="policy-title">制造业转型，政策如何落到企业？</h2>
-      <div class="build-controls" aria-label="政策分层演示">
-        <button id="policy-back" aria-label="上一层">←</button><span id="build-position" aria-live="polite"></span><button id="policy-next">下一层 →</button>
-      </div>
-    </div>
-    <div class="policy-columns"><div class="framework">
-      <blockquote>“加强人工智能和产业发展融合，为高质量发展提供新动能。”<cite><a href="https://www.xinhuanet.com/politics/2018-10/31/c_1123643321.htm" target="_blank" rel="noopener">习近平 · 十九届中央政治局第九次集体学习 · 2018 年 10 月 31 日 ↗</a></cite></blockquote>
-      <p class="chain-line"><b>创新链</b> 技术落地 <i>→</i> <b>生产链</b> 协同交付 <i>→</i> <b>价值链</b> 市场回报</p><div id="policy-levels"></div>
-      <section class="enterprise build-row"><h3>企业决策</h3><div class="enterprise-text"><b>资金有限，制造企业该先改哪一道工序？</b><p>改造对交付、现金流和出海订单的影响，能否提前推演？</p></div></section>
-    </div>
-    <aside class="policy-evidence" aria-label="政策文件与实践影像">
-      <button class="media-open" aria-label="放大当前图片"><img id="evidence-image" alt=""><span aria-hidden="true">⤢</span></button>
-      <div class="evidence-copy"><span id="evidence-source"></span><h3 id="evidence-title"></h3><p id="evidence-text"></p><a id="evidence-link" target="_blank" rel="noopener">查看原文 ↗</a></div>
-      <div class="image-controls"><div id="evidence-choices" aria-label="本层图片"></div><button id="image-play" aria-pressed="false">播放图片</button></div>
-    </aside></div>
+<div class="story">
+  <div class="hall"></div>
+  <a class="hall-credit" href="https://www.news.cn/20260305/e74e851928bd4df3b31da3bf8fad196e/c.html" target="_blank" rel="noopener">背景影像 · 十四届全国人大四次会议开幕，2026 年 3 月 5 日｜新华社记者 王晔 摄 ↗</a>
+  <blockquote class="direction"><span>“推动制造业高端化、<br>智能化、绿色化发展。”</span><cite><a href="https://app.www.gov.cn/govdata/gov/202210/25/493662/article.html" target="_blank" rel="noopener">习近平 · 党的二十大报告 · 2022 年 10 月 16 日 ↗</a></cite></blockquote>
+  <div class="macro"><div class="kicker">研究问题</div><h2 id="policy-title">科技创新如何转化为制造业的整体竞争力？</h2></div>
+  <div class="policy-body">
+    <div class="ledger"><div class="chain-head"><span></span><strong>创新链</strong><strong>生产链</strong><strong>价值链</strong></div><div id="policy-levels"></div></div>
+    <aside class="spotlight" aria-label="当前文件"><div class="paper-view"><img id="paper-img" alt=""></div><div class="paper-copy"><small id="paper-meta"></small><h3 id="paper-title"></h3><p id="paper-detail"></p></div></aside>
   </div>
+  <div class="story-foot"><span class="stage-label"></span><div class="policy-tools"><button id="story-pause">暂停</button><button id="story-overview">全览</button><button id="story-replay">重播</button></div></div>
+</div>
 </section>
 </div></main>
-<dialog id="evidence-dialog"><button id="close-evidence" aria-label="关闭大图">关闭 ×</button><img alt=""><p></p></dialog>
-<script src="policy.js?v=layers2"></script>
+<dialog id="evidence-dialog"><button id="close-evidence" aria-label="关闭大图">关闭 ×</button><img alt=""><p></p><a target="_blank" rel="noopener">查看原文 ↗</a></dialog>
+<script src="policy.js?v=story1"></script>
 <script>
 const stage = document.querySelector('.deck-stage');
 function fit() {
@@ -86,7 +80,7 @@ const links = slides.filter(slide => slide.dataset.chapter).map(slide => {
 function showSlide() {
   const current = document.getElementById(location.hash.slice(1));
   const selected = slides.includes(current) ? current : slides[0];
-  if (selected.id === 'policy' && !selected.classList.contains('active')) policyDeck.reset();
+  const entering = selected.id === 'policy' && !selected.classList.contains('active');
   if (selected.id !== 'policy') policyDeck.close();
   let chapter;
   for (const slide of slides) {
@@ -97,6 +91,7 @@ function showSlide() {
     if (slide.dataset.chapter) chapter = slide;
     if (slide === selected) break;
   }
+  if (entering) policyDeck.enter();
   for (const link of links) {
     if (chapter && link.hash === '#' + chapter.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -109,10 +104,6 @@ addEventListener('keydown', event => {
   const step = {ArrowLeft: -1, PageUp: -1, ArrowRight: 1, PageDown: 1}[event.key];
   if (!step || event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
   const index = slides.findIndex(slide => slide.classList.contains('active'));
-  if (slides[index].id === 'policy' && policyDeck.move(step)) {
-    event.preventDefault();
-    return;
-  }
   const next = slides[index + step];
   if (next) { event.preventDefault(); location.hash = next.id; }
 });
