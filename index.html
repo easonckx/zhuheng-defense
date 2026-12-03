@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="theory.css?v=pairs5">
 <link rel="stylesheet" href="field-route.css?v=citywide2">
 <link rel="stylesheet" href="innovation.css?v=pairs5">
+<link rel="stylesheet" href="production.css?v=prod1">
 </head>
 <body>
 <main class="deck-viewport"><div class="deck-stage">
@@ -107,7 +108,21 @@
     </div>
   </div>
 </div></section>
+<section id="production" class="slide production" data-chapter="生产链" aria-labelledby="prod-title">
+<div class="prod-layout">
+  <header class="prod-head"><div><p>实践发现 <i>/</i> 生产链</p><h2 id="prod-title">企业转型，生产现场怎么改？</h2></div>
+  <div class="prod-switch" aria-label="生产链视图"><button type="button" data-view="0">01　走进现场</button><button type="button" data-view="1">02　选择改造方式</button></div></header>
+  <div class="prod-field"><div class="prod-lead"><button class="prod-hero" aria-label="打开现场照片"><img alt=""><span class="prod-caption"></span><span class="prod-enlarge">看大图 ↗</span></button>
+  <article class="prod-record"><p class="prod-meta"></p><h3></h3><p class="prod-question"></p><dl></dl><button class="prod-to-route">看这处现场对应的改造方式 →</button></article></div>
+  <div class="prod-index" aria-label="选择调研现场"></div></div>
+  <div class="prod-model" hidden><div class="prod-map-head"><h3>从生产瓶颈选择改造方式</h3><p>选择一条路径，查看对应现场和试点验证方法</p></div>
+  <div class="prod-diagram" aria-label="生产链改造方式选择图"></div>
+  <div class="prod-proof"><div class="prod-proof-title"><small>试点验证</small><h3></h3><div class="prod-related"></div></div><dl></dl></div>
+  <div class="prod-rule"><b>何时扩展？</b><span>本工序改善、下游仍能承接、班组能持续执行 <strong>→ 扩展到相邻工序</strong></span><span>条件未满足 <strong>↺ 回到瓶颈，调整试点</strong></span></div>
+  <small class="prod-source">据《实践调研报告》第五章及“生产链主要问题”归纳。试点与验收方法为团队建议。</small></div>
+</div></section>
 </div></main>
+<dialog id="prod-gallery" aria-labelledby="prod-gallery-name"><header><h2 id="prod-gallery-name"></h2><button data-dismiss autofocus>关闭 ×</button></header><figure><img alt=""><figcaption></figcaption></figure><footer><button data-back>← 上一张</button><span></span><button data-forward>下一张 →</button></footer></dialog>
 <dialog id="innovation-dialog" aria-labelledby="album-title">
   <div class="album-head"><div><p class="album-meta"></p><h2 id="album-title"></h2></div><button type="button" data-close autofocus>关闭相册 ×</button></div>
   <div class="album-content"></div><div class="album-viewer" hidden><img alt=""><p></p><div class="album-controls"><button data-prev>上一张</button><button data-album>返回相册</button><button data-next>下一张</button></div></div>
@@ -118,7 +133,8 @@
 <script src="field-route.js?v=citywide2"></script>
 <script src="theory.js?v=cycle4"></script>
 <script src="policy.js?v=mast2"></script>
-<script src="innovation.js?v=pairs5"></script>
+<script src="innovation.js?v=prod1"></script>
+<script src="production-data.js?v=prod1"></script><script src="production.js?v=prod1"></script>
 <script>
 const stage = document.querySelector('.deck-stage');
 function fit() {
@@ -140,7 +156,7 @@ const links = slides.filter(slide => slide.dataset.chapter).map(slide => {
   return link;
 });
 
-let returnToPolicy=false, returnToField=false;
+let returnToPolicy=false, returnToField=false, returnToFindings=false;
 function showSlide() {
   const current = document.getElementById(location.hash.slice(1));
   const selected = slides.includes(current) ? current : slides[0];
@@ -150,6 +166,8 @@ function showSlide() {
   if (selected.id !== 'policy') policyDeck.close();
   if (selected.id !== 'innovation') innovationDeck.close();
   const enteringInnovation = selected.id === 'innovation' && !selected.classList.contains('active');
+  if (selected.id !== 'production') productionDeck.close();
+  const enteringProduction = selected.id === 'production' && !selected.classList.contains('active');
   let chapter;
   for (const slide of slides) {
     slide.classList.toggle('active', slide === selected);
@@ -161,7 +179,9 @@ function showSlide() {
   }
   if (entering){policyDeck.enter();if(returnToPolicy)policyDeck.end();}
   returnToPolicy=false;
-  if(enteringInnovation)innovationDeck.enter();
+  if(enteringInnovation)innovationDeck.enter(returnToFindings);
+  returnToFindings=false;
+  if(enteringProduction)productionDeck.enter();
   if(enteringTheory)theoryDeck.enter(returnToField);
   returnToField=false;
   for (const link of links) {
@@ -176,7 +196,8 @@ function advance(dir){
   if(slides[index].id==='policy'&&policyDeck.move(dir))return;
   if(slides[index].id==='theory'&&theoryDeck.move(dir))return;
   if(slides[index].id==='innovation'&&innovationDeck.move(dir))return;
-  if(slides[index+dir]){returnToField=slides[index].id==='innovation'&&dir<0;returnToPolicy=slides[index].id==='theory'&&dir<0;location.hash=slides[index+dir].id;}
+  if(slides[index].id==='production'&&productionDeck.move(dir))return;
+  if(slides[index+dir]){returnToFindings=slides[index].id==='production'&&dir<0;returnToField=slides[index].id==='innovation'&&dir<0;returnToPolicy=slides[index].id==='theory'&&dir<0;location.hash=slides[index+dir].id;}
 }
 stage.addEventListener('click',e=>{
   if(!e.target.closest('.slide.active')||e.target.closest('a,button,details,input,header')||getSelection()?.toString())return;

@@ -166,7 +166,7 @@ const innovationDeck = (() => {
   }
   tabs.forEach((tab,i) => tab.onclick = () => show(i));
   return {
-    enter(){ active=true; show(new URLSearchParams(location.search).get('scene') === 'findings' ? 1 : 0); },
+    enter(last=false){ active=true; show(last || new URLSearchParams(location.search).get('scene') === 'findings' ? 1 : 0); },
     close(){ active=false;clearTimeout(timer); if (dialog.open) dialog.close(); },
     move(dir){ const n = phase+dir; if(n<0 || n>=panels.length) return false; show(n); return true; }
   };
