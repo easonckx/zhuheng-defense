@@ -122,3 +122,25 @@ dl { margin-top: 0 }
 }
 .chapters a:hover, .chapters a[aria-current] { color: var(--blue); border-color: var(--blue) }
 .chapters a:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px }
+/* Auditorium edition, measured on the 1920 × 1080 presentation canvas. */
+.chapters a {font-size:32px}
+.hero {height:584px}
+.intro {width:55%;padding:24px 30px 24px 74px}
+.team {font-size:34px;color:#fff}
+h1 {font-size:174px;margin:12px 0}
+.subtitle {font-size:46px;line-height:1.28}
+.school {font-size:36px;margin:22px 0 8px}
+dt {font-size:30px;color:#e1eaf1}
+dd {font-size:34px}
+.atlas {width:630px;height:101px;right:52px}
+.city b {font-size:40px}
+.city small {font-size:21px;letter-spacing:.06em}
+.city p {font-size:30px;line-height:1.35}
+footer {height:382px;padding:21px 68px 18px}
+.foot-head {margin-bottom:12px}
+.foot-head h2 {font-size:52px}
+.achievements {grid-template-columns:1.06fr 1.34fr .70fr;gap:24px}
+.achievements section + section {padding-left:25px}
+.achievements h3 {font-size:32px;margin-bottom:8px}
+.achievements li {font-size:32px;line-height:1.32;color:#233c52}
+.press {font-size:38px}

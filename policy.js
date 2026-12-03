@@ -39,7 +39,7 @@ const policyDeck = (() => {
   const events=[];
   function at(time,fn){events.push([time,fn])}
   function paper(image,title,meta,body,photo){
-    panel.classList.toggle('photo',photo);$('#paper-img').src='assets/'+image+'.webp';$('#paper-img').alt=photo?meta:title+'原文图';
+    panel.classList.toggle('long-title',title.length>35);panel.classList.toggle('photo',photo);$('#paper-img').src='assets/'+image+'.webp';$('#paper-img').alt=photo?meta:title+'原文图';
     $('#paper-meta').textContent=meta;$('#paper-title').textContent=title;$('#paper-detail').textContent=body;
   }
   function showDoc(i){

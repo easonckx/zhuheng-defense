@@ -57,3 +57,34 @@
 
 .story.ready {cursor:pointer}
 .story.ready #story-pause {background:#fff;color:#143858;font-weight:600}
+/* Projection typography. Keep original evidence separate from the readable takeaway. */
+.hall-credit {font-size:24px;bottom:37px;left:62px}
+.direction {left:62px;top:34px}
+.direction>span {font-size:100px}
+.direction cite {font-size:40px;line-height:1.24}
+.story.docked .direction cite {font-size:55px}
+.macro {top:39px;left:586px;padding-left:31px}
+.kicker,.stage-label {font-size:28px;color:#324f66}
+.macro h2 {font-size:65px;line-height:1.15}
+.policy-body {left:62px;right:62px;top:218px;bottom:89px;grid-template-columns:1fr 535px;gap:30px}
+.chain-head,.policy-row {grid-template-columns:144px repeat(3,minmax(0,1fr))}
+.chain-head {height:87px}
+.chain-head strong {font-size:52px}
+.policy-row {height:177px}
+.policy-row h3 {font-size:34px;color:#2b4459}
+.policy-row h3 small {font-size:23px;color:#486076}
+.cell {grid-template-columns:minmax(0,1fr) 48px;gap:9px;padding-left:13px}
+.cell b {font-size:40px}
+.cell span {font-size:30px;line-height:1.23;color:#233d52}
+.cell img {width:48px;height:66px}
+.spotlight {padding-left:24px}
+.paper-view {height:265px}
+.paper-copy {padding:14px 0}
+.paper-copy small {font-size:27px;line-height:1.25;color:#304d62}
+.paper-copy h3 {font-size:41px;line-height:1.18;margin:12px 0}
+.paper-copy p {font-size:33px;line-height:1.32;color:#193349}
+.spotlight.long-title .paper-view {height:210px}
+.story-foot {left:62px;right:62px}
+.policy-tools button {font-size:28px;padding:9px 19px}
+#evidence-dialog p,#evidence-dialog a,#evidence-dialog button {font-size:clamp(18px,2.3vh,32px)}
+.story.docked .direction cite {white-space:nowrap;font-size:52px}.paper-copy h3,.paper-copy p {text-wrap:balance}
