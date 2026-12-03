@@ -1,37 +1,68 @@
-.policy { background: #f6f8fa; color: var(--ink) }
-.policy-heading { margin: 32px 86px 22px }
-.policy-heading h2 { font: 400 65px/1.18 var(--display) }
-.policy-body { margin: 0 86px; display: grid; grid-template-columns: 554px 1fr; gap: 52px; height: 619px }
-.speech { margin: 0; background: var(--deep); color: white }
-.speech-photo { height: 325px; position: relative }
-.speech-photo img { height: 100%; width: 100%; object-fit: cover; object-position: 50% 39%; display: block }
-.speech-photo span { position: absolute; bottom: 0; right: 0; color: white; background: #0b1f32d9; font-size: 17px; padding: 4px 12px }
-.speech figcaption { padding: 23px 27px }
-.policy-level { font-size: 23px; font-weight: 650; color: var(--blue); letter-spacing: .04em }
-.speech .policy-level { color: #ffb375 }
-.speech blockquote { margin: 17px 0 25px; font: 400 40px/1.34 var(--display) }
-.speech a, .speech-date { color: #e0e9f3; font-size: 19px; line-height: 1.5 }
-.speech-date { margin-top: 4px }
-.policy a { color: inherit; text-decoration: none }
-.policy a:hover { text-decoration: underline; text-underline-offset: .14em }
-.policy a:focus-visible { outline: 3px solid #fc9026; outline-offset: 2px }
-.policy-tree { display: grid; grid-template-rows: 252px 1fr; gap: 46px; min-width: 0 }
-.national-policy { background: #e7eef9; border-top: 4px solid var(--blue); padding: 25px 32px; display: grid; grid-template-columns: 1fr 133px; gap: 25px; align-items: center; position: relative }
-.policy-tree h3 { margin: 13px 0; font-weight: 650; font-size: 33px; line-height: 1.35; color: var(--deep); overflow-wrap: anywhere }
-.policy-summary { color: #33495b; font-size: 26px; line-height: 1.42 }
-.document-id { color: #50606e; font-size: 19px; margin-top: 14px; line-height: 1.4 }
-.facsimile img { width: 130px; display: block; box-shadow: 0 4px 12px #29496933 }
-.national-policy::after { content: ""; position: absolute; height: 24px; width: 2px; background: #789bc4; top: 100%; left: 50% }
-.policy-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; position: relative }
-.policy-branches::before { content: ""; position: absolute; top: -23px; height: 22px; left: 24.5%; right: 24.5%; border: 2px solid #789bc4; border-bottom: 0 }
-.policy-branches article { background: white; border-top: 3px solid #638abc; padding: 24px 26px }
-.policy-branches h3 { font-size: 31px }
-.research-question { margin: 30px 86px 0; border-left: 6px solid var(--orange); background: var(--deep); color: white; padding: 20px 30px 23px }
-.research-question p { font-size: 22px; font-weight: 600; color: #ffc291 }
-.research-question h3 { font: 400 43px/1.32 var(--display); margin-top: 5px }
-@media (prefers-reduced-motion: no-preference) {
-  .policy.active .policy-branches, .policy.active .research-question { animation: policy-appear .4s ease-out both }
-  .policy.active .research-question { animation-delay: .18s }
-  @keyframes policy-appear { from { opacity: 0; transform: translateY(7px) } to { opacity: 1; transform: none } }
+.policy { background: #f4f6f9 }
+.policy-shell { padding: 30px 80px 28px }
+.policy-top,.build-controls,.chain-line {display:flex;align-items:center}
+.policy-top {justify-content:space-between;margin-bottom:23px}
+.policy-top h2 {font:400 60px/1.16 var(--display)}
+.policy button,#evidence-dialog button {font:inherit;cursor:pointer}
+.policy button:focus-visible,.policy a:focus-visible,#evidence-dialog button:focus-visible {outline:3px solid var(--orange);outline-offset:2px}
+.build-controls {gap:13px;color:#42566b;font-size:21px}
+.build-controls button {border:1px solid #b6c5d4;color:var(--deep);background:white;padding:8px 17px}
+.build-controls button:disabled {color:#667687;background:#e8edf2;cursor:default}
+.build-controls button:last-child:not(:disabled){background:var(--blue);border-color:var(--blue);color:#fff}
+.policy-columns {display:grid;grid-template-columns:minmax(0,1fr) 545px;gap:34px;align-items:start}
+.framework blockquote {margin:0;padding:22px 27px;background:var(--deep);color:white;font:400 36px/1.35 var(--display);border-left:5px solid var(--orange)}
+.framework cite {display:block;margin:10px 0 0;font:normal 20px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;color:#d5e1ed}
+.policy a {color:inherit;text-decoration:none}
+.policy a:hover {text-decoration:underline}
+.chain-line {height:64px;gap:12px;font-size:21px;color:#536677;margin:0}
+.chain-line b {color:#173957}.chain-line i {font-style:normal;color:#a3b2c3;margin:0 7px}
+.build-row {margin:0 0 16px;position:relative;padding:0 0 0 124px;min-height:132px;display:flex;align-items:center}
+.build-row h3 {position:absolute;left:0;top:20px;font-size:24px;color:#778899;font-weight:600}
+.build-row h3:after {content:"";display:block;width:27px;height:3px;margin-top:10px;background:#c5ced8}
+.build-row.built h3 {color:#183d61}.build-row.current-layer h3:after {background:var(--orange)}
+.build-row:not(:first-child):before,.enterprise:before {content:"";position:absolute;left:calc(50% + 55px);top:-16px;width:2px;height:16px;background:#9eb0c1}
+.policy-blocks {width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.build-row:not(.built) .policy-blocks,.enterprise:not(.built) .enterprise-text {visibility:hidden}
+.build-row:not(.built):after {content:"";height:1px;background:repeating-linear-gradient(90deg,#c7d1db 0 5px,transparent 5px 10px);position:absolute;left:124px;right:25px;top:48%}
+.policy-blocks button {position:relative;height:132px;text-align:left;overflow:hidden;padding:17px 68px 14px 17px;border:1px solid #bccbd9;border-top:3px solid #28587d;background:#fff;color:#1b354a}
+.policy-blocks button:hover {background:#eef4fb;border-color:var(--blue)}
+.policy-blocks b {display:block;font:400 33px/1.15 var(--display);margin-bottom:8px}
+.policy-blocks span {display:block;font-size:22px;line-height:1.25}
+.policy-blocks img {position:absolute;right:9px;top:20px;width:50px;height:76px;object-fit:cover;object-position:top;box-shadow:0 1px 5px #1e385736}
+.enterprise {min-height:120px;margin-bottom:0}
+.enterprise-text {background:var(--deep);color:#fff;border-left:4px solid var(--orange);width:100%;padding:17px 22px}
+.enterprise-text b {font:400 35px/1.22 var(--display)}
+.enterprise-text p {font-size:23px;color:#d8e5f2;margin-top:5px}
+.policy-evidence {background:#fff;border:1px solid #c6d1dd;display:flex;flex-direction:column;min-height:722px}
+.media-open {position:relative;display:grid;place-items:center;width:100%;height:339px;border:0;background:#dce5ee;overflow:hidden;padding:12px}
+.media-open img {width:100%;height:100%;min-height:0;object-fit:contain}
+.photographic .media-open {padding:0}.photographic .media-open img {object-fit:cover}
+.media-open span {position:absolute;bottom:8px;right:10px;padding:2px 9px;font-size:23px;background:#102a48dd;color:white}
+.evidence-copy {padding:19px 24px 9px}
+#evidence-source {font-size:19px;color:#486276}
+.evidence-copy h3 {margin:9px 0 8px;font:400 35px/1.22 var(--display);color:var(--deep)}
+.evidence-copy p {font-size:24px;line-height:1.44;color:#374e61}
+#evidence-link {display:inline-block;font-size:20px;color:var(--blue);margin-top:10px}
+#evidence-link[hidden]{display:none}
+#evidence-choices {margin:auto 22px 18px;border-top:1px solid #d3dce6;display:flex;flex-wrap:wrap;gap:3px 13px;padding-top:10px}
+#evidence-choices button {font-size:20px;border:0;border-bottom:2px solid transparent;padding:4px 0;background:none;color:#425769}
+#evidence-choices button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+#evidence-dialog {padding:16px;background:#f3f6f9;border:0;max-width:95vw;max-height:95dvh;text-align:center}
+#evidence-dialog::backdrop {background:#071528de}
+#evidence-dialog img {display:block;width:auto;height:auto;max-width:88vw;max-height:76dvh;margin:auto}
+#evidence-dialog p {margin-top:8px;color:var(--ink);font-size:16px}
+#close-evidence {display:block;margin:0 0 8px auto;border:0;background:var(--deep);color:white;padding:7px 13px}
+@media (prefers-reduced-motion:no-preference) {
+ .deck-stage>.slide {transition:opacity .38s ease,visibility 0s linear .38s}
+ .deck-stage>.slide.active {transition:opacity .38s ease,visibility 0s}
+ .slide.active .policy-shell {animation:enter-page .48s cubic-bezier(.2,.75,.25,1) both}
+ .policy.active .build-row.built .policy-blocks button,.policy.active .enterprise.built .enterprise-text {animation:set-block .44s cubic-bezier(.22,.75,.25,1) var(--delay,0s) both}
+ @keyframes enter-page {from{transform:translateY(14px)}to{transform:translateY(0)}}
+ @keyframes set-block {0%{opacity:0;transform:translateY(-18px)}75%{opacity:1;transform:translateY(2px)}100%{transform:translateY(0)}}
 }
-@media (prefers-reduced-motion: reduce) { .deck-stage *, .deck-stage *::before, .deck-stage *::after { transition: none !important } }
+@media (prefers-reduced-motion:reduce){.deck-stage *,.deck-stage *::before,.deck-stage *::after{transition:none!important;animation:none!important}}
+@media print {.build-row .policy-blocks,.enterprise .enterprise-text{visibility:visible!important}.build-controls,.build-row::after{display:none}}
+.image-controls {margin:auto 20px 16px;border-top:1px solid #d3dce6;display:flex;align-items:center;justify-content:space-between;gap:7px;padding-top:8px}
+#evidence-choices {margin:0;padding:0;border:0;gap:2px 10px}
+#evidence-choices button {font-size:18px}
+#image-play {flex:none;background:white;color:var(--blue);border:1px solid #c3d2e2;font-size:18px;padding:4px 8px}
