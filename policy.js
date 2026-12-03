@@ -72,5 +72,5 @@ const policyDeck = (() => {
   function enter(){active=true;paint(0)}
   function close(){active=false;clearFly();$('#step-back').hidden=true;if(dialog.open)dialog.close()}
   let printAt=0;addEventListener('beforeprint',()=>{printAt=step;paint(10)});addEventListener('afterprint',()=>paint(printAt));
-  return {enter,close,move};
+  return {enter,close,move,end:()=>paint(10)};
 })();
