@@ -33,5 +33,5 @@ const productDeck=(()=>{
     const b=e.target.closest('[data-go]');if(b){show(+b.dataset.go);if(e.detail===0)title.focus({preventScroll:true});return}
     if(e.target.closest('[data-figure]')){const m=modules[pos-1];figureTitle.textContent=m.figure+'　·　'+m.source;figureImage.src='assets/product/figures/'+m.key+'.webp';figureImage.alt=m.alt;dialog.showModal()}
   });
-  return {enter(){show(0)},close(){closeFigure();canvas.querySelector('video')?.pause()},move(dir){const n=pos+dir;if(n<0||n>=modules.length+1)return false;show(n);return true}};
+  return {enter(last=false){show(last?modules.length:0)},close(){closeFigure();canvas.querySelector('video')?.pause()},move(dir){const n=pos+dir;if(n<0||n>=modules.length+1)return false;show(n);return true}};
 })();
