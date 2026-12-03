@@ -17,7 +17,7 @@ const policyDeck = (() => {
   ];
   const $=s=>document.querySelector(s), story=$('.story'), panel=$('.spotlight'), dialog=$('#evidence-dialog');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)'), docs=groups.flatMap(g=>g.docs), cells=[], rows=[];
-  let active=false, step=0, fly=null;
+  let active=false, step=0, outgoing=null;
   function detail(doc){
     dialog.querySelector('img').src='assets/'+doc[4]+'.webp';dialog.querySelector('img').alt=doc[4]==='beijing-field'?'实践队在北汽极狐园调研':doc[6];
     dialog.querySelector('p').textContent=doc[6]+' · '+doc[2];dialog.querySelector('a').href=doc[5];
@@ -43,21 +43,25 @@ const policyDeck = (() => {
     let g=i<3?0:i<6?1:2;rows[g].classList.add('shown');story.classList.add('has-file');
     cells[i].classList.add('reviewing');
     const d=docs[i];paper(d[4],d[6],d[2],d[3],d[4]==='beijing-field');
-    if(!reduced.matches)panel.animate([{opacity:.2,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:350});
   }
-  function clearFly(){if(fly){fly.anim.cancel();fly.el.remove();fly=null}}
-  function file(i){
-    clearFly();const c=cells[i];c.classList.remove('reviewing');c.disabled=false;c.classList.add('seen');
-    if(reduced.matches||matchMedia('(orientation:portrait)').matches)return;
-    const src=$('#paper-img'),target=c.querySelector('img'),s=story.getBoundingClientRect(),a=src.getBoundingClientRect(),b=target.getBoundingClientRect(),scale=s.width/story.offsetWidth;
-    const el=src.cloneNode();el.removeAttribute('id');el.alt='';el.style.cssText='position:absolute;z-index:3;pointer-events:none;transform-origin:0 0;background:#fff;object-fit:contain;border:1px solid #bccbd7;left:'+((a.left-s.left)/scale)+'px;top:'+((a.top-s.top)/scale)+'px;width:'+a.width/scale+'px;height:'+a.height/scale+'px';
-    story.append(el);const anim=el.animate([{transform:'none',opacity:1},{transform:'translate('+((b.left-a.left)/scale)+'px,'+((b.top-a.top)/scale)+'px) scale('+b.width/a.width+','+b.height/a.height+')',opacity:.8}],{duration:560,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
-    fly={el,anim};anim.onfinish=()=>{if(fly?.el===el)clearFly()};
+  function clearPaperTransition(){
+    if(!outgoing)return;
+    outgoing.animation.cancel();outgoing.image.remove();outgoing=null;
+  }
+  function fadePaper(){
+    if(reduced.matches)return;
+    const current=$('#paper-img'),image=current.cloneNode(false);
+    image.removeAttribute('id');image.alt='';image.setAttribute('aria-hidden','true');
+    image.className='paper-previous';image.style.objectFit=getComputedStyle(current).objectFit;
+    current.parentElement.append(image);
+    const animation=image.animate([{opacity:1},{opacity:0}],{duration:270,easing:'ease-out'});
+    outgoing={image,animation};
+    animation.onfinish=()=>{if(outgoing?.image===image)clearPaperTransition()};
   }
   // 0 opening, 1 research question, 2–9 documents, 10 enterprise decision.
   function paint(n,animate=false){
-    const previous=step;step=n;clearFly();
-    if(animate&&previous>=2&&previous<=9&&n===previous+1)file(previous-2);
+    const previous=step;step=n;clearPaperTransition();
+    if(animate&&previous>=2&&n>=2&&previous!==n)fadePaper();
     story.dataset.step=String(n);
     story.classList.toggle('docked',n>=1);story.classList.toggle('framed',n>=2);story.classList.toggle('has-file',n>=2);
     rows.forEach((r,i)=>r.classList.toggle('shown',n>=[2,5,8][i]));
@@ -69,7 +73,7 @@ const policyDeck = (() => {
   }
   function move(dir){if(!active||dialog.open)return false;const n=step+dir;if(n<0||n>10)return false;paint(n,true);return true}
   function enter(){active=true;paint(0)}
-  function close(){active=false;clearFly();if(dialog.open)dialog.close()}
+  function close(){active=false;clearPaperTransition();if(dialog.open)dialog.close()}
   let printAt=0;addEventListener('beforeprint',()=>{printAt=step;paint(10)});addEventListener('afterprint',()=>paint(printAt));
   return {enter,close,move,end:()=>paint(10)};
 })();

@@ -88,3 +88,7 @@
 .policy-tools button {font-size:28px;padding:9px 19px}
 #evidence-dialog p,#evidence-dialog a,#evidence-dialog button {font-size:clamp(18px,2.3vh,32px)}
 .story.docked .direction cite {white-space:nowrap;font-size:52px}.paper-copy h3,.paper-copy p {text-wrap:balance}
+
+.paper-view{position:relative}
+.paper-view .paper-previous{position:absolute;inset:0;pointer-events:none;background:#e6ebec}
+.cell img{transition:opacity .24s ease-out}
