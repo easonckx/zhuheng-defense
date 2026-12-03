@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 492" role="img" aria-labelledby="title desc">
+ <title id="title">三链循环与企业转型决策</title><desc id="desc">创新经过工程验证进入生产，稳定的质量与交付为客户创造价值，客户需求与使用反馈牵引下一轮研发。</desc>
+ <defs>
+  <marker id="arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 12 6 0 12 3 6Z" fill="#315b69"/></marker>
+  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#809d9e" opacity=".3"/></pattern>
+ </defs>
+ <style>text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;text-anchor:middle;fill:#173d50}.head{font-weight:700;font-size:30px}.small{font-size:18px}.edge{font-size:19px;fill:#365a66;paint-order:stroke;stroke:#f5f4ef;stroke-width:8;stroke-linejoin:round}.label{font-size:19px;font-weight:600}</style>
+ <ellipse cx="420" cy="250" rx="335" ry="222" fill="url(#dots)" stroke="#b5c6c5" stroke-dasharray="3 7"/>
+ <path d="M420 53 717 369 123 369Z" fill="#deebe7" fill-opacity=".64" stroke="#bdd0cb"/>
+ <path d="M420 111 605 325 235 325Z" fill="none" stroke="#a7bfbc" stroke-dasharray="5 6"/>
+ <g fill="none" stroke="#315b69" stroke-width="3" marker-end="url(#arrow)">
+  <path d="M528 76 Q685 86 697 281"/><path d="M606 390 Q420 503 234 390"/><path d="M140 279 Q146 91 310 77"/>
+ </g>
+ <g class="edge"><text x="668" y="178">工程验证</text><text x="668" y="204">工艺适配</text><text x="420" y="449">质量与交付形成客户价值</text><text x="169" y="178">客户需求</text><text x="169" y="204">使用反馈</text></g>
+ <g stroke="#94aead" fill="none" stroke-dasharray="3 5"><path d="M420 125V168 M235 315 317 274 M605 315 523 274"/></g>
+ <ellipse cx="420" cy="239" rx="118" ry="67" fill="#f5f4ef" stroke="#89a6a8"/><ellipse cx="420" cy="239" rx="108" ry="57" fill="#153f50"/>
+ <text x="420" y="236" style="fill:white;font-size:25px;font-weight:700">企业转型决策</text><text x="420" y="264" style="fill:#d3e5df;font-size:17px">比较可行的经营方案</text>
+ <g><rect x="312" y="25" width="216" height="105" rx="51" fill="#dce8f0" stroke="#7696ae"/><text class="head" x="420" y="69">创新链</text><text class="small" x="420" y="101">技术需求与成果转化</text></g>
+ <g><rect x="571" y="286" width="243" height="104" rx="51" fill="#d6e6df" stroke="#739e90"/><text class="head" x="692" y="331">生产链</text><text class="small" x="692" y="363">工序衔接与生产组织</text></g>
+ <g><rect x="26" y="286" width="243" height="104" rx="51" fill="#eee2cb" stroke="#b39a6e"/><text class="head" x="147" y="331">价值链</text><text class="small" x="147" y="363">客户需求与经营回报</text></g>
+</svg>
