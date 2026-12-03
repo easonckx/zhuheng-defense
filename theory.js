@@ -119,18 +119,18 @@ const theoryDeck=(()=>{
  function counts(animated){cancelAnimationFrame(countFrame);const start=performance.now(),els=[...stats.querySelectorAll('[data-count]')];
   const run=now=>{const p=animated?Math.min(1,(now-start)/950):1;els.forEach(e=>e.textContent=Math.round(+e.dataset.count*(1-(1-p)**3)));if(p<1)countFrame=requestAnimationFrame(run)};run(start)}
  function paint(n,animate=true){
-  cancelAnimationFrame(frame);cancelAnimationFrame(countFrame);const before=state;step=n;root.dataset.step=n;
-  const G=geometry();if(layoutMode!==small){layerArt(G);layoutMode=small}textAt(n,G);stats.hidden=n!==12;svg.style.display=n===12?'none':'block';
-  if(n===12){counts(animate&&!reduce.matches);return}
+  cancelAnimationFrame(frame);cancelAnimationFrame(countFrame);const before=state, wasField=step>=12;step=n;root.dataset.step=n;
+  const G=geometry();if(layoutMode!==small){layerArt(G);layoutMode=small}textAt(n,G);stats.hidden=n<12;svg.style.display=n>=12?'none':'block';
+  if(n>=12){if(!wasField||!animate)counts(animate&&!reduce.matches);else if(wasField)counts(false);fieldRoute.show(n-12);return}
   const target=pose(n,G);
   if(!animate||!before||reduce.matches){draw(target);return}
   const start=performance.now(),duration=(n>=9||before.layer>.02)?850:610;
   function run(now){const t=Math.min(1,(now-start)/duration);draw(t===1?target:blend(before,target,t));if(t<1)frame=requestAnimationFrame(run)}
   run(start)
  }
- function enter(){active=true;paint(0,false)}
+ function enter(){active=true;paint(new URLSearchParams(location.search).get('scene')==='field'?12:0,false)}
  function close(){active=false;cancelAnimationFrame(frame);cancelAnimationFrame(countFrame)}
- function move(dir){if(!active||step+dir<0||step+dir>12)return false;paint(step+dir);return true}
+ function move(dir){if(!active||step+dir<0||step+dir>16)return false;paint(step+dir);return true}
  portrait.addEventListener('change',()=>{if(active)paint(step,false)});
  let saved=0;addEventListener('beforeprint',()=>{saved=step;paint(10,false)});addEventListener('afterprint',()=>{if(active)paint(saved,false)});
  return {enter,close,move};

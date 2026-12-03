@@ -11,6 +11,7 @@
 
 <link rel="stylesheet" href="projection.css?v=ink2">
 <link rel="stylesheet" href="theory.css?v=motion2">
+<link rel="stylesheet" href="field-route.css?v=route1">
 </head>
 <body>
 <main class="deck-viewport"><div class="deck-stage">
@@ -58,13 +59,18 @@
 <div class="theory-layout">
 <div class="theory-heading"><p id="theory-eyebrow"></p><h2 id="theory-title"></h2></div>
 <div class="theory-stage"><svg id="theory-graph" aria-labelledby="graph-description" role="img"><desc id="graph-description"></desc></svg>
-<div class="field-stats" hidden><div class="field-main"><div><strong data-count="186">186</strong><b>天</b></div><h3>从前期筹备到持续研究</h3><p>2026.06.01 — 12.03</p></div>
-<div class="field-details"><div><strong data-count="12">12</strong><span>天集中调研</span></div><div><strong data-count="2">2</strong><span>座城市 · 北京与哈尔滨</span></div><div><strong data-count="16">16</strong><span>个实践地点</span></div><div><strong data-count="8">8</strong><span>场专家访谈与企业座谈</span></div><div><strong data-count="15">15</strong><span>名项目成员</span></div></div></div>
+<div class="field-stats" hidden>
+ <div class="route-photo"><figure><img id="visit-photo" src="assets/field-route/00.webp" alt="实践队在中关村软件园座谈后合影"><figcaption id="visit-caption">北京 · 中关村软件园</figcaption></figure><div class="route-duration"><strong data-count="186">186</strong><b>天</b><div>从前期筹备到持续研究<small>2026.06.01 — 12.03</small></div></div></div>
+ <div class="route-atlas"><div class="route-title"><h3 id="route-period">北京与哈尔滨</h3><span>城区局部 · 街区示意</span></div>
+ <div class="route-boards" aria-label="实践地点分布"></div><div class="visit-index" aria-label="实践地点与现场照片"></div><p class="visit-related"></p></div>
+ <div class="field-details"><div><strong data-count="12">12</strong><span>天集中调研</span></div><div><strong data-count="2">2</strong><span>座城市 · 北京与哈尔滨</span></div><div><strong data-count="16">16</strong><span>个实践地点</span></div><div><strong data-count="8">8</strong><span>场专家访谈与企业座谈</span></div><div><strong data-count="15">15</strong><span>名项目成员</span></div></div></div>
 </div></div></section>
 </div></main>
 <dialog id="evidence-dialog"><button id="close-evidence" aria-label="关闭大图">关闭 ×</button><img alt=""><p></p><a target="_blank" rel="noopener">查看原文 ↗</a></dialog>
 <script src="assets/vendor/d3-ease-3.0.1.min.js"></script>
-<script src="theory.js?v=motion2"></script>
+<script src="route-geography.js?v=route1"></script>
+<script src="field-route.js?v=route1"></script>
+<script src="theory.js?v=route1"></script>
 <script src="policy.js?v=graph1"></script>
 <script>
 const stage = document.querySelector('.deck-stage');
