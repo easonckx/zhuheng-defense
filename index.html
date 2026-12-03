@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="theory.css?v=pairs5">
 <link rel="stylesheet" href="field-route.css?v=citywide2">
 <link rel="stylesheet" href="innovation.css?v=pairs5">
-<link rel="stylesheet" href="production.css?v=branch3">
+<link rel="stylesheet" href="production.css?v=quad4">
 </head>
 <body>
 <main class="deck-viewport"><div class="deck-stage">
@@ -87,9 +87,9 @@
   <div class="innovation-panel innovation-wall" aria-label="调研现场相册"></div>
   <div class="innovation-panel decision-sheet" hidden>
     <aside class="decision-evidence" aria-label="六组调研现场轮播">
-      <div class="evidence-heading"><h3>现场发现</h3><span class="evidence-count"></span></div>
+      <div class="evidence-heading"><h3>现场发现</h3></div>
       <div class="evidence-window" role="group" aria-label="本组调研现场"></div>
-      <div class="evidence-controls"><button data-previous aria-label="上一组现场">↑</button><button data-play>暂停轮播</button><button data-next-case aria-label="下一组现场">↓</button></div>
+      <div class="evidence-controls"><button data-previous aria-label="上一组现场">↑</button><button data-play class="photo-motion-access" aria-label="暂停轮播"></button><button data-next-case aria-label="下一组现场">↓</button></div>
     </aside>
     <div class="decision-model"><h3>创新投入如何进入生产决策</h3>
       <div class="transfer-track" aria-label="创新链向生产链传导的六个环节"><span>需求识别</span><span>工程验证</span><span>组织吸收</span><span>系统集成</span><span>场景运行</span><span>标准扩散</span></div>
@@ -112,13 +112,13 @@
 <div class="prod-layout">
   <div class="prod-heading"><p>实践发现　／　生产链</p><h2 id="prod-title"></h2><div class="prod-finding" hidden><b>核心发现</b><span>技术决定能产多少，订单决定实际排多少。添设备看需求能持续多久，改产线看交期。</span></div></div>
   <div class="prod-field" aria-label="两城五处调研现场照片总览"></div>
-  <div class="prod-model" hidden><img class="prod-map" src="assets/production-mechanism.svg?v=branch3" alt="技术改变供给能力，市场需求反馈到生产。企业比较可用产能与交付任务，决定产量、产线配置、设备投资和改造时点。试产结果返回下一轮判断。"><div class="prod-mobile-model"></div><aside class="prod-reel" aria-label="生产现场影像轮播"><div class="reel-head"><h3>现场影像</h3><span class="reel-count"></span></div><button class="reel-open" type="button"><img alt=""><span>放大 ↗</span></button><div class="reel-note"><small></small><h4></h4><p></p></div><div class="reel-stops" aria-label="选择现场"></div><div class="reel-controls"><button type="button" data-rprev aria-label="上一张现场照片">←</button><button type="button" data-rplay>暂停轮播</button><button type="button" data-rnext aria-label="下一张现场照片">→</button></div></aside></div>
+  <div class="prod-model" hidden><img class="prod-map" src="assets/production-mechanism.svg?v=quad4" alt="技术改变供给能力，市场需求反馈到生产。企业比较可用产能与交付任务，决定产量、产线配置、设备投资和改造时点。试产结果返回下一轮判断。"><div class="prod-mobile-model"></div><aside class="prod-reel" aria-label="生产现场影像轮播"><div class="reel-head"><h3>现场影像</h3></div><button class="reel-open" type="button"><img alt=""></button><div class="reel-note"><small></small><h4></h4><p></p></div><div class="reel-stops" aria-label="选择现场"></div><div class="reel-controls"><button type="button" data-rprev aria-label="上一张现场照片">←</button><button type="button" data-rplay class="photo-motion-access" aria-label="暂停轮播"></button><button type="button" data-rnext aria-label="下一张现场照片">→</button></div></aside></div>
 </div></section>
 </div></main>
-<dialog id="prod-gallery" aria-labelledby="prod-gallery-name"><header><h2 id="prod-gallery-name"></h2><button data-dismiss autofocus>关闭 ×</button></header><figure><img alt=""><figcaption></figcaption></figure><footer><button data-back>← 上一张</button><span></span><button data-forward>下一张 →</button></footer></dialog>
+<dialog id="prod-gallery" aria-labelledby="prod-gallery-name"><header><h2 id="prod-gallery-name"></h2><button data-dismiss autofocus>关闭 ×</button></header><figure><img alt=""><figcaption></figcaption></figure><footer><button data-back aria-label="上一张">←</button><button data-forward aria-label="下一张">→</button></footer></dialog>
 <dialog id="innovation-dialog" aria-labelledby="album-title">
   <div class="album-head"><div><p class="album-meta"></p><h2 id="album-title"></h2></div><button type="button" data-close autofocus>关闭相册 ×</button></div>
-  <div class="album-content"></div><div class="album-viewer" hidden><img alt=""><p></p><div class="album-controls"><button data-prev>上一张</button><button data-album>返回相册</button><button data-next>下一张</button></div></div>
+  <div class="album-content"></div><div class="album-viewer" hidden><img alt=""><p></p><div class="album-controls"><button data-prev aria-label="上一张">←</button><button data-album>返回相册</button><button data-next aria-label="下一张">→</button></div></div>
 </dialog>
 <dialog id="evidence-dialog"><button id="close-evidence" aria-label="关闭大图">关闭 ×</button><img alt=""><p></p><a target="_blank" rel="noopener">查看原文 ↗</a></dialog>
 <script src="assets/vendor/d3-ease-3.0.1.min.js"></script>
@@ -126,8 +126,8 @@
 <script src="field-route.js?v=citywide2"></script>
 <script src="theory.js?v=cycle4"></script>
 <script src="policy.js?v=mast2"></script>
-<script src="innovation.js?v=prod1"></script>
-<script src="production-data.js?v=supply2"></script><script src="production.js?v=branch3"></script>
+<script src="innovation.js?v=quad4"></script>
+<script src="production-data.js?v=supply2"></script><script src="production.js?v=quad4"></script>
 <script>
 const stage = document.querySelector('.deck-stage');
 function fit() {

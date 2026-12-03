@@ -45,7 +45,7 @@ const innovationDeck = (() => {
   cases.forEach((item,i) => {
     const card = document.createElement('button');
     card.className = 'case-card';
-    card.innerHTML = `<img loading="lazy" src="${photo(item.photos[0][0])}" alt=""><span class="case-overlay"><small>${item.date} · ${item.place} · ${i===0 || i===3 ? item.role : item.method}</small><strong>${item.name}</strong><span>${item.issue}</span></span><span class="case-count">${item.photos.length} 张 ↗</span>`;
+    card.innerHTML = `<img loading="lazy" src="${photo(item.photos[0][0])}" alt=""><span class="case-overlay"><small>${item.date} · ${item.place} · ${i===0 || i===3 ? item.role : item.method}</small><strong>${item.name}</strong><span>${item.issue}</span></span>`;
     card.onclick = () => openCase(i);
     board.append(card);
   });
@@ -57,7 +57,7 @@ const innovationDeck = (() => {
   let active = false, paused = motion.matches, current = 0, timer;
   function schedule() {
     clearTimeout(timer);
-    play.textContent = paused ? '播放轮播' : '暂停轮播';
+    play.setAttribute('aria-label',paused ? '播放轮播' : '暂停轮播');play.dataset.paused=String(paused);
     if (active && phase===1 && !paused && !document.hidden && !dialog.open &&
         !windowEl.matches(':hover, :focus-within')) {
       timer = setTimeout(() => selectEvidence(current+1,1), 4000);
@@ -75,13 +75,12 @@ const innovationDeck = (() => {
     items.forEach((item,j) => {
       const card = document.createElement('button');
       card.className = 'evidence-card'; card.type = 'button';
-      card.setAttribute('aria-label', '打开'+item.name+'调研相册，共'+item.photos.length+'张');
-      card.innerHTML = `<span class="evidence-cover"><img src="${photo(item.photos[0][0])}" alt="${item.photos[0][1]}"><span class="case-count">${item.photos.length} 张 ↗</span></span><span class="evidence-copy"><small>${item.date} · ${item.place}</small><strong>${item.name}</strong><b>${item.role}</b><em>${item.link}</em><span>${item.observation}</span></span>`;
+      card.setAttribute('aria-label', '打开'+item.name+'调研相册');
+      card.innerHTML = `<span class="evidence-cover"><img src="${photo(item.photos[0][0])}" alt="${item.photos[0][1]}"></span><span class="evidence-copy"><small>${item.date} · ${item.place}</small><strong>${item.name}</strong><b>${item.role}</b><em>${item.link}</em><span>${item.observation}</span></span>`;
       card.onclick = () => openCase(first+j);
       group.append(card);
     });
     windowEl.replaceChildren(group);
-    evidence.querySelector('.evidence-count').textContent = '第 '+(current+1)+' / '+groupCount+' 组';
     if (old && direction && !motion.matches) {
       old.inert = true; old.setAttribute('aria-hidden','true'); windowEl.prepend(old);
       const opts = {duration:480,easing:'cubic-bezier(.25,.7,.25,1)'};
@@ -105,7 +104,7 @@ const innovationDeck = (() => {
     album.innerHTML = `<h3>${item.issue}</h3><p>${item.work}</p><div class="album-grid"></div><h3>现场发现</h3><p>${item.finding}</p><small>材料依据　${item.source}</small>`;
     item.photos.forEach(([key,caption],index) => {
       const btn = document.createElement('button');
-      btn.innerHTML = `<img src="${photo(key)}" alt=""><span>${caption} ↗</span>`;
+      btn.innerHTML = `<img src="${photo(key)}" alt=""><span>${caption}</span>`;
       btn.onclick = () => openPhoto(index);
       album.querySelector('.album-grid').append(btn);
     });
@@ -122,7 +121,7 @@ const innovationDeck = (() => {
     const img = viewer.querySelector('img');
     img.src = photo(key);
     img.alt = caption;
-    viewer.querySelector('p').textContent = `${index+1} / ${list.length}　${caption}`;
+    viewer.querySelector('p').textContent = caption;
     viewer.querySelector('[data-prev]').disabled = index === 0;
     viewer.querySelector('[data-next]').disabled = index === list.length-1;
     viewer.hidden = false;
