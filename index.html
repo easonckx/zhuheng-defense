@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="innovation.css?v=pairs5">
 <link rel="stylesheet" href="production.css?v=arc5">
 <link rel="stylesheet" href="value.css?v=pay2">
+<link rel="stylesheet" href="product.css?v=arch1">
 </head>
 <body>
 <main class="deck-viewport"><div class="deck-stage">
@@ -148,6 +149,7 @@
   </div>
   <div class="val-verdict"><div><small>回收期可承受</small><b>可以投入</b></div><div><small>客户付费尚待验证</small><b>先做试点</b></div><div><small>回款过慢或难以回本</small><b>缩小或暂缓投入</b></div></div>
 </div></div></section>
+<section id="product" class="slide product" data-chapter="产品" aria-labelledby="product-title"><div class="pd-wrap"><div class="pd-top"><p class="pd-kicker"></p><h2 id="product-title"></h2></div><div class="pd-canvas"></div><nav class="pd-nav" aria-label="产品内容"></nav></div></section>
 </div></main>
 <dialog id="val-gallery" aria-labelledby="vg-title"><div class="vg-bar"><h2 id="vg-title"></h2><button type="button" data-dismiss autofocus>关闭 ×</button></div><figure><img alt=""><figcaption></figcaption></figure><div class="vg-bar"><button type="button" data-back aria-label="上一张">←</button><button type="button" data-forward aria-label="下一张">→</button></div></dialog>
 <dialog id="prod-gallery" aria-labelledby="prod-gallery-name"><header><h2 id="prod-gallery-name"></h2><button data-dismiss autofocus>关闭 ×</button></header><figure><img alt=""><figcaption></figcaption></figure><footer><button data-back aria-label="上一张">←</button><button data-forward aria-label="下一张">→</button></footer></dialog>
@@ -162,7 +164,7 @@
 <script src="theory.js?v=cycle4"></script>
 <script src="policy.js?v=mast2"></script>
 <script src="innovation.js?v=quad4"></script>
-<script src="production-data.js?v=supply2"></script><script src="production.js?v=value1"></script><script src="value.js?v=pay2"></script>
+<script src="production-data.js?v=supply2"></script><script src="production.js?v=value1"></script><script src="value.js?v=product1"></script><script src="product.js?v=arch1"></script>
 <script>
 const stage = document.querySelector('.deck-stage');
 function fit() {
@@ -182,11 +184,12 @@ const links = slides.filter(slide => slide.dataset.chapter).map(slide => {
   link.textContent = slide.dataset.chapter;
   if(slide.id==='production')link.addEventListener('click',()=>{if(slide.classList.contains('active'))productionDeck.enter()});
   if(slide.id==='value')link.addEventListener('click',()=>{if(slide.classList.contains('active'))valueDeck.enter()});
+  if(slide.id==='product')link.addEventListener('click',()=>{if(slide.classList.contains('active'))productDeck.enter()});
   chapters.append(link);
   return link;
 });
 
-let returnToPolicy=false, returnToField=false, returnToFindings=false,returnToProduction=false;
+let returnToValue=false, returnToPolicy=false, returnToField=false, returnToFindings=false,returnToProduction=false;
 function showSlide() {
   const current = document.getElementById(location.hash.slice(1));
   const selected = slides.includes(current) ? current : slides[0];
@@ -200,6 +203,8 @@ function showSlide() {
   const enteringProduction = selected.id === 'production' && !selected.classList.contains('active');
   const enteringValue=selected.id==='value'&&!selected.classList.contains('active');
   if(selected.id!=='value')valueDeck.close();
+  const enteringProduct=selected.id==='product'&&!selected.classList.contains('active');
+  if(selected.id!=='product')productDeck.close();
   let chapter;
   for (const slide of slides) {
     slide.classList.toggle('active', slide === selected);
@@ -215,7 +220,9 @@ function showSlide() {
   returnToFindings=false;
   if(enteringProduction)productionDeck.enter(returnToProduction);
   returnToProduction=false;
-  if(enteringValue)valueDeck.enter();
+  if(enteringValue)valueDeck.enter(returnToValue);
+  returnToValue=false;
+  if(enteringProduct)productDeck.enter();
   if(enteringTheory)theoryDeck.enter(returnToField);
   returnToField=false;
   for (const link of links) {
@@ -241,14 +248,15 @@ function advance(dir){
   if(slides[index].id==='innovation'&&innovationDeck.move(dir))return;
   if(slides[index].id==='production'&&productionDeck.move(dir))return;
   if(slides[index].id==='value'&&valueDeck.move(dir))return;
-  if(slides[index+dir]){returnToProduction=slides[index].id==='value'&&dir<0;returnToFindings=slides[index].id==='production'&&dir<0;returnToField=slides[index].id==='innovation'&&dir<0;returnToPolicy=slides[index].id==='theory'&&dir<0;location.hash=slides[index+dir].id;}
+  if(slides[index].id==='product'&&productDeck.move(dir))return;
+  if(slides[index+dir]){returnToValue=slides[index].id==='product'&&dir<0;returnToProduction=slides[index].id==='value'&&dir<0;returnToFindings=slides[index].id==='production'&&dir<0;returnToField=slides[index].id==='innovation'&&dir<0;returnToPolicy=slides[index].id==='theory'&&dir<0;location.hash=slides[index+dir].id;}
 }
 stage.addEventListener('click',e=>{
-  if(!e.target.closest('.slide.active')||e.target.closest('a,button,details,input,header')||getSelection()?.toString())return;
+  if(!e.target.closest('.slide.active')||e.target.closest('a,button,details,input,header,video')||getSelection()?.toString())return;
   advance(1);
 });
 addEventListener('keydown',e=>{
-  if(document.querySelector('dialog[open]')||e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.target.closest('input,textarea,select'))return;
+  if(document.querySelector('dialog[open]')||e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.target.closest('input,textarea,select,video'))return;
   if(e.key===' '&&e.target.closest('a,button,summary'))return;
   const dir={ArrowLeft:-1,PageUp:-1,ArrowRight:1,PageDown:1,' ':1}[e.key];
   if(dir){e.preventDefault();if(!e.repeat)advance(dir)}

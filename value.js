@@ -36,5 +36,5 @@ const valueDeck=(()=>{
     $('#value-title').textContent=n?'这次转型，值不值得投？':'从销售现场到使用现场，客户看重什么？';
     root.scrollTop=0;
   }
-  return {enter(){show(0)},close(){if(gallery.open)gallery.close()},move(dir){const n=phase+dir;if(n<0||n>1)return false;show(n);return true}};
+  return {enter(last=false){show(last?1:0)},close(){if(gallery.open)gallery.close()},move(dir){const n=phase+dir;if(n<0||n>1)return false;show(n);return true}};
 })();
